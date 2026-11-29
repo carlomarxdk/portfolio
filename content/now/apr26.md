@@ -4,7 +4,7 @@ sitemap:
   disable: false
   priority: 0.8
 title: What am I doing now?
-description: Here I write about the things that I am doing in the meantime (away from work).
+description: "April 2025 update from Boston: sand volleyball, wrapping up a project on veracity tracking in LLMs, and restarting work on gene-mutation foundation models and epistemic stability."
 date: 2025-04-14
 hidden: false
 ---
