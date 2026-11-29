@@ -69,8 +69,14 @@ defaultContentLanguage = "en"
 	orcid = "https://orcid.org/0000-0002-5811-3230"
 	googleScholar = "https://scholar.google.com/citations?user=60I1M-oAAAAJ&hl=en"
 	jobTitle = "Postdoctoral Research Associate"
+	# Third-person bio for the Person node in JSON-LD (schema.html + blog-schema.html)
+	personDescription = "Germans Savcisens is a computational social scientist at Northeastern University. He is studying the stability of beliefs and knowledge in large language models. Known for life2vec, a transformer model of human life trajectories."
 	scopusID = "58312119300"
 	wikidata = "https://www.wikidata.org/wiki/Q124519652"
+	# Google Knowledge Graph entity ID (MID); emitted as sameAs + identifier on #person
+	googleKgMID = "/g/11vqm4v2qm"
+	# Google profile page for the same MID (path = base64 of the MID); emitted as sameAs
+	googleProfile = "https://profile.google.com/cp/Cg0vZy8xMXZxbTR2MnFt"
 	# Square portrait used as Person.image in JSON-LD
 	avatarImage = "images/avatar-442.jpg"
 	affiliation = "Northeastern University"

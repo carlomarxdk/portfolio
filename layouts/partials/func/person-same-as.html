@@ -6,6 +6,9 @@
 {{- $sameAs := slice -}}
 {{- with site.Params.structuredData.orcid -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
 {{- with site.Params.structuredData.wikidata -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+{{- with site.Params.structuredData.googleKgMID -}}{{- $sameAs = $sameAs | append (printf "https://www.google.com/search?kgmid=%s" .) -}}{{- end -}}
+{{- with site.Params.structuredData.googleProfile -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+{{- with site.Params.structuredData.scopusID -}}{{- $sameAs = $sameAs | append (printf "https://www.scopus.com/authid/detail.uri?authorId=%s" .) -}}{{- end -}}
 {{- with site.Params.structuredData.googleScholar -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
 {{- with site.Params.social.github -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
 {{- with site.Params.social.bluesky -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}

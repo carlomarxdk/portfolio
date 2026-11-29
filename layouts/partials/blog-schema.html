@@ -20,6 +20,9 @@
   "sameAs" $sameAs
   "jobTitle" (.Site.Params.structuredData.jobTitle | default "Researcher")
 -}}
+{{- with .Site.Params.structuredData.personDescription -}}
+  {{- $person = merge $person (dict "description" .) -}}
+{{- end -}}
 
 {{- with .Site.Params.structuredData.affiliation -}}
   {{- $person = merge $person (dict "affiliation" (dict "@type" "Organization" "name" .)) -}}

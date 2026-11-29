@@ -3,9 +3,11 @@
   "@type" "Person"
   "@id" (printf "%s#person" (.Site.BaseURL | absURL))
   "name" (.Site.Params.author | default "Germans Savcisens")
+  "givenName" "Germans"
+  "familyName" "Savcisens"
   "alternateName" (slice "Germans Šavcišens" "Герман Савчишен")
   "jobTitle" (.Site.Params.structuredData.jobTitle | default "Postdoctoral Associate Researcher")
-  "description" (.Site.Params.description | default "Germans Savcisens is a postdoctoral researcher at Northeastern University. His research focuses on enhancing the transparency and safety of machine learning algorithms.")
+  "description" (.Site.Params.structuredData.personDescription | default .Site.Params.description)
   "url" (.Site.BaseURL | absURL)
   "email" "mailto:germans@savcisens.com"
   "image" ((.Site.Params.structuredData.avatarImage | default "images/avatar-442.jpg") | absURL)
@@ -16,6 +18,31 @@
 {{- if gt (len $sameAs) 0 -}}
   {{- $person = merge $person (dict "sameAs" $sameAs) -}}
 {{- end -}}
+
+{{- /* Machine-readable IDs: help Google reconcile #person with its Knowledge Graph entity */ -}}
+{{- $pids := slice -}}
+{{- with .Site.Params.structuredData.googleKgMID -}}
+  {{- $pids = $pids | append (dict "@type" "PropertyValue" "propertyID" "Google Knowledge Graph ID" "value" . "url" (printf "https://www.google.com/search?kgmid=%s" .)) -}}
+{{- end -}}
+{{- with .Site.Params.structuredData.orcid -}}
+  {{- $pids = $pids | append (dict "@type" "PropertyValue" "propertyID" "ORCID" "value" (replace . "https://orcid.org/" "") "url" .) -}}
+{{- end -}}
+{{- with .Site.Params.structuredData.wikidata -}}
+  {{- $pids = $pids | append (dict "@type" "PropertyValue" "propertyID" "Wikidata" "value" (path.Base .) "url" .) -}}
+{{- end -}}
+{{- with .Site.Params.structuredData.scopusID -}}
+  {{- $pids = $pids | append (dict "@type" "PropertyValue" "propertyID" "Scopus Author ID" "value" . "url" (printf "https://www.scopus.com/authid/detail.uri?authorId=%s" .)) -}}
+{{- end -}}
+{{- if gt (len $pids) 0 -}}
+  {{- $person = merge $person (dict "identifier" $pids) -}}
+{{- end -}}
+
+{{- /* Occupation */ -}}
+{{- $person = merge $person (dict "hasOccupation" (dict
+  "@type" "Occupation"
+  "name" "Computational Social Scientist"
+  "occupationalCategory" "19-3099.00"
+)) -}}
 
 {{- /* Add address if available */ -}}
 {{- $person = merge $person (dict "address" (dict
@@ -67,7 +94,7 @@
 
 {{- /* WebPage schema for specific pages */ -}}
 {{- $webpage := dict
-  "@type" "WebPage"
+  "@type" (cond .IsHome "ProfilePage" "WebPage")
   "@id" .Permalink
   "url" .Permalink
   "name" (.Title | default .Site.Title)
@@ -75,6 +102,10 @@
   "isPartOf" (dict "@id" (printf "%s#website" (.Site.BaseURL | absURL)))
   "inLanguage" (.Site.Language.Locale | default "en-us")
 -}}
+
+{{- if .IsHome -}}
+  {{- $webpage = merge $webpage (dict "mainEntity" (dict "@id" (printf "%s#person" (.Site.BaseURL | absURL))) "about" (dict "@id" (printf "%s#person" (.Site.BaseURL | absURL)))) -}}
+{{- end -}}
 
 {{- if not .IsHome -}}
   {{- $webpage = merge $webpage (dict "breadcrumb" (dict "@id" (printf "%s#breadcrumb" .Permalink))) -}}
