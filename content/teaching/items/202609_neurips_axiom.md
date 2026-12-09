@@ -1,11 +1,11 @@
 ---
-date: 2026-01-01 # TODO: confirm date
+date: 2026-09-20
 run_date: 2026
 hidden: true
 
 title: "NeurIPS 2026 AXIOM Workshop"
 url:
-course_url:
+course_url: https://axiom-neurips2026.github.io/
 course_type: service
 
 role: Reviewer

@@ -1,10 +1,10 @@
 ---
-date: 2026-01-15
-run_date: Winter 2026
+date: 2026-12-07
+run_date: 2026
 hidden: true
 
 title: "Scientific Reports"
-url:
+url: 
 course_url: https://www.nature.com/srep/
 course_type: service
 
