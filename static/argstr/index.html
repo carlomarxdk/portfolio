@@ -130,28 +130,46 @@
 body{margin:0}
 #poster *,#poster *::before,#poster *::after{box-sizing:border-box}
 #poster main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;--colw:41.5rem}
-#poster h1{font-weight:700;font-size:clamp(2.2rem,6.5vw,3.6rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 .75rem;text-wrap:balance}
+#poster h1{font-weight:700;font-size:clamp(2.4rem,1.2rem + 4.6vw,4.25rem);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
 #poster h2{--h2fs:clamp(1.75rem,1.2rem + 1.6vw,2.375rem);font-weight:700;font-size:var(--h2fs);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.25rem;text-wrap:balance}
 #poster p{margin:0 0 1rem;max-width:40em}
 #poster .lede{font-size:1.2rem;color:var(--muted)}
-#poster h1 .subtitle{display:block;margin-top:.5rem;font-size:clamp(1.25rem,1rem + 1vw,1.75rem);font-weight:500;line-height:1.25;letter-spacing:-.015em}
-#poster header .lede{margin-top:1.25rem}
-#poster header .byline{font-size:1rem;font-weight:550;margin:1.25rem 0 .35rem}
-#poster header .links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:1rem;margin:0 0 .5rem}
+/* the masthead: a two-line display title; the subtitle names the two scores in their own colours; a compact byline */
+#poster header#top{padding:0}
+#poster header#top .back{margin:0 0 1rem}
+#poster h1 .ttl{display:block}
+@media (min-width:40rem){ #poster h1 .ttl>span{white-space:nowrap} }
+#poster h1 .subtitle{display:block;margin-top:.7rem;font-size:clamp(1.25rem,1rem + 1vw,1.75rem);font-weight:500;line-height:1.22;letter-spacing:-.018em;text-wrap:balance}
+#poster h1 .subtitle :is(.rw,.pw){font-weight:650}
+#poster h1 .subtitle .vs{color:var(--label);font-weight:400}
+#poster header .lede{margin:.9rem 0 0}
+#poster header p.byline{margin:1.25rem 0 0;font-size:1rem;font-weight:600;line-height:1.45}
+#poster header .nm{white-space:nowrap}
+#poster header p.dates{margin:.15rem 0 0;font-size:.9375rem;color:var(--muted);line-height:1.45}
+#poster header .dates time{color:var(--ink);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+#poster header .dates span+span::before{content:"·";margin:0 .55em;color:var(--label)}
+#poster header .links{display:flex;flex-wrap:wrap;gap:0 1.75rem;font-size:1rem;font-weight:550;margin:.6rem 0 0}
+#poster header .links a{display:inline-flex;align-items:center;gap:.2rem;min-height:2rem}
+#poster header .links svg{width:1em;height:1em;flex:none;color:var(--label);transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s}
+#poster header .links a:hover svg{color:var(--ink);transform:translate(2px,-2px)}
+/* from 64rem the masthead starts where the part rules and numerals start, 4.5rem left of the text column */
+@media (min-width:64rem){ #poster header#top,#poster nav.toc{margin-left:-4.5rem} }
+/* Abstract and Contents: two compact rows, no rules */
+#poster header .more.abs,#poster .more.toc-d{margin:0;padding:0;border:0}
+#poster header .more.abs{margin-top:.75rem}
+#poster header .more.abs>summary,#poster .more.toc-d>summary{min-height:2.25rem;font-size:1rem;font-weight:600;color:var(--ink);gap:.6rem}
+#poster header .more.abs>summary::before,#poster .more.toc-d>summary::before{transition:transform .2s cubic-bezier(.16,1,.3,1)}
+#poster header .more.abs[open],#poster .more.toc-d[open]{padding-bottom:.75rem}
+@media (prefers-reduced-motion:reduce){ #poster header .links svg,#poster header .more>summary::before,#poster .more.toc-d>summary::before{transition:none} }
 #poster .toc a{color:var(--ink);text-decoration:none}
 #poster .toc a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 #poster .links a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
 #poster .links a:hover{text-decoration-color:var(--ink)}
 #poster .links a:focus-visible,#poster .toc a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
-#poster .more.abs{border-top:0;margin:.5rem 0 0;padding-top:0}
-#poster .more.abs summary{font-size:1rem;font-weight:550;color:var(--ink)}
 #poster header .abs p{font-size:1rem;line-height:1.6;margin:.6rem 0 0;max-width:none}
-#poster .abs[open]{padding-bottom:.25rem}
 /* contents: the three parts, each with its subsection */
 #poster .toc{margin:0}
-#poster .more.toc-d{border-top:0;margin:0;padding-top:0}
-#poster .more.toc-d summary{font-size:1rem;font-weight:550;color:var(--ink)}
-#poster .more.toc-d>ol{margin-top:.5rem}
+#poster .more.toc-d>ol{margin-top:.25rem}
 #poster .toc ol{list-style:none;margin:0;padding:0;counter-reset:part}
 #poster .toc-d>ol>li{counter-increment:part;padding-left:1.75rem;position:relative;margin:0 0 .45rem;font-size:1.0625rem;font-weight:550}
 #poster .toc-d>ol>li::before{content:counter(part);position:absolute;left:0;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
@@ -940,10 +958,11 @@ body{margin:0}
 <main>
 <header id="top">
   <a class="back" href="/blog/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to blog</a>
-  <h1>Argument Strength at Scale <span class="subtitle">Bayesian Relevance vs. Conditional Probability in LLMs</span></h1>
+  <h1><span class="ttl"><span>Argument Strength</span> <span>at Scale</span></span> <span class="subtitle"><span class="rw">Bayesian Relevance</span> <span class="vs">vs.</span> <span class="pw">Conditional Probability</span> in&nbsp;LLMs</span></h1>
   <p class="lede">An interactive explainer of the paper.</p>
-  <p class="byline">Germans Savcisens, Branden Fitelson and Tina Eliassi-Rad</p>
-  <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint</a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code and data</a></p>
+  <p class="byline"><span class="nm">Germans Savcisens</span>, <span class="nm">Branden Fitelson</span> and <span class="nm">Tina Eliassi-Rad</span></p>
+  <p class="dates"><span>Published <time datetime="2026-12-11">11 Dec 2026</time></span><span>Updated <time datetime="2026-12-11">11 Dec 2026</time></span></p>
+  <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code and data<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   <p class="narrow-note">Designed for a wider screen. On a phone, the game shows 4 of its 10 clues.</p>
   <details class="more abs">
     <summary>Abstract</summary>
