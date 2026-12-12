@@ -126,7 +126,7 @@ body{margin:0}
 #poster *,#poster *::before,#poster *::after{box-sizing:border-box}
 #poster main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;--colw:41.5rem}
 #poster h1{font-weight:700;font-size:clamp(2.2rem,6.5vw,3.6rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 .75rem;text-wrap:balance}
-#poster h2{font-weight:700;font-size:clamp(1.75rem,1.2rem + 1.6vw,2.375rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.25rem;text-wrap:balance}
+#poster h2{--h2fs:clamp(1.75rem,1.2rem + 1.6vw,2.375rem);font-weight:700;font-size:var(--h2fs);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.25rem;text-wrap:balance}
 #poster p{margin:0 0 1rem;max-width:40em}
 #poster .lede{font-size:1.2rem;color:var(--muted)}
 #poster h1 .subtitle{display:block;margin-top:.5rem;font-size:clamp(1.25rem,1rem + 1vw,1.75rem);font-weight:500;line-height:1.25;letter-spacing:-.015em}
@@ -399,6 +399,8 @@ body{margin:0}
 @media (min-width:64rem){ #poster .lims li{font-size:1.1875rem} }
 #poster .back{display:inline-flex;align-items:center;gap:.35rem;font-size:.95rem;font-weight:550;color:var(--muted);text-decoration:none;margin:0 0 1.5rem}
 #poster .back:hover{color:var(--ink)}
+#poster .narrow-note{font-size:.8125rem;line-height:1.45;color:var(--muted);margin:.25rem 0 .75rem;max-width:34em}
+@media (min-width:36.01rem){ #poster .narrow-note{display:none} }
 #poster .back svg{display:inline-block;width:1em;height:1em;flex:none;overflow:visible}
 #poster .back:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
 #poster .comments h2{margin-bottom:1.25rem}
@@ -426,11 +428,17 @@ body{margin:0}
   box-shadow:var(--shadow-well)}
 /* each part's number, set like the game's step numerals: in the left margin on desktop, beside the heading below that */
 #poster h2:has(.pn){display:flow-root}
-#poster h2 .pn{float:left;margin:.05em .65rem 0 0;text-align:center;font-weight:300;font-size:1.5em;line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#poster h2 .pn small{display:block;font-size:.75rem;font-weight:650;letter-spacing:0;color:var(--muted);line-height:1;margin-bottom:.3rem}
+#poster h2 .pn{float:left;display:flex;flex-direction:column-reverse;align-items:center;margin:.08em .65rem 0 0;text-align:center;font-weight:300;font-size:1.5em;line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#poster h2 .pn small{display:block;font-size:.75rem;font-weight:650;letter-spacing:0;color:var(--muted);line-height:1;margin:.3rem 0 0}
+@media (max-width:36rem){
+  /* phones: "Part 1" on its own line above the heading */
+  #poster h2 .pn{float:none;flex-direction:row;align-items:baseline;gap:.25em;margin:0 0 .5rem;font-size:.75rem;font-weight:650;letter-spacing:0;line-height:1;color:var(--muted)}
+  #poster h2 .pn small{margin:0}
+}
 @media (min-width:64rem){
   #poster h2:has(.pn){position:relative}
-  #poster h2 .pn{float:none;position:absolute;right:calc(100% + 1.5rem);top:-.1em;margin:0;text-align:right;font-size:3.5rem}
+  #poster h2 .pn{float:none;display:block;position:absolute;right:calc(100% + 1.5rem);top:calc(var(--h2fs) * .1915 - 1.05rem - .031em);margin:0;text-align:right;font-size:3.5rem}
+  #poster h2 .pn small{margin:0 0 .3rem}
 }
 @media (min-width:62.5rem){
   #poster :is(.jeo,.xfig){width:min(54rem,calc(100vw - 3rem));margin-left:calc((100% - min(54rem,calc(100vw - 3rem)))/2)}
@@ -448,10 +456,10 @@ body{margin:0}
 /* steps: a numbered rail joins them, so the page reads as one sequence */
 #poster .jstep{display:grid;grid-template-columns:3.25rem minmax(0,1fr);column-gap:1.25rem;position:relative;padding-bottom:3rem}
 #poster .jstep[hidden]{display:none}
-#poster .jstep::before{content:"";position:absolute;left:calc(2.25rem - .5px);top:5.25rem;bottom:.5rem;width:1px;background:var(--rule)}
+#poster .jstep::before{content:"";position:absolute;left:calc(2.25rem - .5px);top:5.7rem;bottom:.5rem;width:1px;background:var(--rule)}
 #poster .jstep.last{padding-bottom:0}
 #poster .jstep.last::before{display:none}
-#poster .jn{display:block;font-size:3.5rem;font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+#poster .jn{display:block;padding-top:.4625rem;font-size:3.5rem;font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 #poster .jn small{display:block;font-size:.75rem;font-weight:650;letter-spacing:0;color:var(--muted);margin-top:.35rem}
 #poster .jstep.done .jn{color:var(--label)}
 #poster .jbody{min-width:0}
@@ -565,10 +573,14 @@ body{margin:0}
 #poster .call{font-weight:650}
 #poster .jrule{margin:2.5rem 0 0;max-width:52em}
 @media (max-width:36rem){
-  #poster .jstep{grid-template-columns:2.25rem minmax(0,1fr);column-gap:.8rem}
-  #poster .jn{font-size:2.5rem}
-  #poster .jn small{font-size:.6875rem}
-  #poster .jstep::before{left:calc(1.5rem - .5px);top:4.1rem}
+  /* phones: the step number sits above its title, so the step body gets the full width */
+  #poster .jstep{grid-template-columns:minmax(0,1fr);padding-bottom:2.5rem}
+  #poster .jstep::before{display:none}
+  /* phones: the step label matches the parts' "Part 1": small, grey, one line ("Step 1 out of 4") */
+  #poster .jn{display:flex;align-items:baseline;gap:.25em;padding:0;text-align:left;font-size:.75rem;font-weight:650;letter-spacing:0;line-height:1;color:var(--muted)}
+  #poster .jn::before{content:"Step"}
+  #poster .jn small{font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+  #poster .jn small::before{content:"out "}
   #poster .eqn .katex{font-size:.82em}
 }
 
@@ -927,6 +939,7 @@ body{margin:0}
   <p class="lede">An interactive explainer of the paper.</p>
   <p class="byline">Germans Savcisens, Branden Fitelson and Tina Eliassi-Rad</p>
   <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint</a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code and data</a></p>
+  <p class="narrow-note">Designed for a wider screen. On a phone, the game shows 4 of its 10 clues.</p>
   <details class="more abs">
     <summary>Abstract</summary>
     <p>Given an input <i>X</i>, a large language model (LLM) outputs the probability <span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span> that an output <i>Y</i> will follow. An LLM uses such probabilities to generate text, and a user may interpret a high probability as confidence that the output is correct. Yet <span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span> can be high even when <i>X</i> <i>is not relevant to</i> the truth of <i>Y</i>.</p>
@@ -1787,12 +1800,22 @@ function dist(svg, col, score, color){
   sv("text", {x:19, y:25, "font-size":11.5, style:"fill:var(--ink)"}, lg, "incorrect answers");
 }
 // ---------- steps
+// On phones the board shows 4 clues: the first, plus 3 others drawn at random once per visit.
+const SHOWN = (() => {
+  const all = J.examples.map((_, i) => i);
+  if (!matchMedia("(max-width:36rem)").matches || all.length <= 4) return new Set(all);
+  const rest = all.slice(1);
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+  return new Set([0, ...rest.slice(0, 3).sort((a, b) => a - b)]);
+})();
 function board(){
   const b = $("j-board");
   b.replaceChildren();
   J.examples.forEach((t, i) => {
+    if (!SHOWN.has(i)) return;
     const li = h("li"), btn = h("button", "jtile"), q = h("span", "jq"), res = h("span", "res");
     btn.type = "button";
+    btn.dataset.i = i;
     btn.setAttribute("aria-pressed", String(i === JS.cur));
     fill(q, t.clue_fwd, {X:t.x});
     btn.classList.toggle("played", !!JS.compared[t.id]);
@@ -1800,7 +1823,7 @@ function board(){
     btn.setAttribute("aria-label", clueText(t) + (JS.compared[t.id] ? ` Picked: ${t.y}, ${t.sound ? "correct" : "incorrect"}.` : ""));
     btn.addEventListener("click", () => {
       pick(i);
-      const again = document.querySelectorAll("#j-board .jtile")[i];   // board() rebuilt the tiles: keep focus on the same one
+      const again = document.querySelector(`#j-board .jtile[data-i="${i}"]`);   // board() rebuilt the tiles: keep focus on the same one
       if (again) again.focus({preventScroll:true});
       // no scroll here: the reader stays on the clue and its candidate answer; only "Next" moves the page
       const t = J.examples[i];
@@ -2139,9 +2162,23 @@ function render(entering){
   if (JS.stage >= 2) step3(t);
   if (JS.stage >= 3) step4(t);
 }
+// Scroll so the step's top sits just under the dock. The target is computed, not left to scrollIntoView,
+// and re-checked after the step's entrance settles, so content that grows above it cannot push the page past it.
 function reveal(node){
   const r = node.getBoundingClientRect();
-  if (r.top > innerHeight * .6 || r.top < 0) node.scrollIntoView({behavior:reduce() ? "auto" : "smooth", block:"start"});
+  if (!(r.top > innerHeight * .6 || r.top < 0)) return;
+  const gap = () => parseFloat(getComputedStyle(node).scrollMarginTop) || 0;
+  const docTop = () => { let y = 0; for (let e = node; e; e = e.offsetParent) y += e.offsetTop; return y; };   // layout position: ignores the entrance transform
+  const target = () => Math.max(0, docTop() - gap());
+  window.scrollTo({top:target(), behavior:reduce() ? "auto" : "smooth"});
+  let moved = false;   // the reader took over: never pull the page back
+  const took = () => { moved = true; }, ev = ["wheel", "touchstart", "keydown"];
+  ev.forEach(e => addEventListener(e, took, {once:true, passive:true}));
+  setTimeout(() => {
+    ev.forEach(e => removeEventListener(e, took));
+    const off = docTop() - scrollY - gap();
+    if (!moved && Math.abs(off) > 8) window.scrollTo({top:target(), behavior:"auto"});
+  }, 700);
 }
 const focusStep = id => document.querySelector(`#${id} h4`).focus({preventScroll:true});
 $("j-go1").addEventListener("click", () => { advance(1); focusStep("j-s2"); requestAnimationFrame(() => reveal($("j-s2"))); say("Step 2: probability."); });
@@ -2161,7 +2198,7 @@ function say(text, wait = 0){ clearTimeout(sayT); sayT = setTimeout(() => { $("j
 document.querySelectorAll(".j-model").forEach(n => n.textContent = J.model);
 {
   const n = JSON.parse(document.getElementById("results-data").textContent).n_holdout.toLocaleString("en-US"), c = J.calib.P;   // the paper's held-out count, as in Part 3
-  $("j-rule").textContent = `How the board was built. The ${J.examples.length} clues are clear, natural-reading cases hand-picked from ${n} held-out arguments scored by ${J.model}. They over-represent disagreements on purpose, so the board is not an accuracy estimate. ` +
+  $("j-rule").textContent = `How the board was built. ${SHOWN.size < J.examples.length ? `On a phone, the board shows ${SHOWN.size} of the ${J.examples.length} clues: the first, plus ${SHOWN.size - 1} drawn at random. ` : ""}The ${J.examples.length} clues are clear, natural-reading cases hand-picked from ${n} held-out arguments scored by ${J.model}. They over-represent disagreements on purpose, so the board is not an accuracy estimate. ` +
     `A score looks correct when it is more typical of correct than of incorrect answers in the ${J.cal_split} split (${c.true.length} correct, ${c.false.length} incorrect), judged by class-conditional conformal p-values.`;
 }
 typeset(document.getElementById("llms"));
