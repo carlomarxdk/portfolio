@@ -26,7 +26,7 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
+    
       "@type": "Article",
       "@id": "https://savcisens.com/argstr/#article",
       "headline": "Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models",
@@ -114,9 +114,6 @@
   --radius:14px;
   --shade:16,20,24;                                    /* Ink as an rgb triplet: every shadow is rgba(var(--shade), a) */
   --lift:0 1px 2px rgba(var(--shade),.06),0 4px 14px rgba(var(--shade),.06);
-  --shadow-button:0 1px 2px rgba(var(--shade),.18),0 6px 18px rgba(var(--shade),.16);
-  --shadow-button-hover:0 2px 4px rgba(var(--shade),.18),0 10px 26px rgba(var(--shade),.2);
-  --shadow-button-press:0 1px 2px rgba(var(--shade),.18);
   --shadow-well:inset 0 1px 0 rgba(var(--shade),.10),inset 0 14px 16px -14px rgba(var(--shade),.20),inset 0 30px 40px -30px rgba(var(--shade),.08),
                 inset 0 -1px 0 rgba(var(--shade),.07),inset 0 -10px 14px -12px rgba(var(--shade),.10);
   --ink-hover:#2a2f36; --label-hover:#5a5f65;
@@ -173,19 +170,14 @@ body{margin:0}
 /* a subsection inside a part: no rule, a smaller heading */
 #poster section.sub{border-top:0;margin-top:2.75rem;padding:0}
 #poster .subh{font-weight:700;font-size:clamp(1.375rem,1.1rem + .8vw,1.75rem);line-height:1.18;letter-spacing:-.02em;margin:0 0 1rem;text-wrap:balance}
-/* every section opens on a rule, with clear air above its heading */
-#poster section{position:relative;border-top:2px solid color-mix(in srgb,var(--ink) 55%,var(--bg));margin-top:3rem;padding:1.75rem 0 0}
-/* from 64rem the part rule reaches left under the hanging part numeral, so a new part reads at a glance */
-@media (min-width:64rem){
-  #poster section:not(.sub){border-top:0}
-  #poster section:not(.sub)::before{content:"";position:absolute;top:0;left:-4.5rem;right:0;border-top:2px solid color-mix(in srgb,var(--ink) 55%,var(--bg))}
-}
+/* sections are set apart by air and their headings alone: no rule */
+#poster section{position:relative;margin-top:4rem;padding:0}
 /* desktop: a wider reading column; text grows with it so the line keeps the same character count */
 @media (min-width:64rem){
   #poster main{max-width:50rem;--colw:47.5rem}
-  #poster header p,#poster section > p:not(.draft,.xprelim),#poster .def p{font-size:1.1875rem}
+  #poster header p,#poster section > p:not(.draft),#poster .def p{font-size:1.1875rem}
   #poster .lede{font-size:1.375rem}
-  #poster section{margin-top:3.5rem;padding-top:2.25rem}
+  #poster section{margin-top:5rem;padding-top:0}
 }
 #poster ::selection{background:color-mix(in srgb,var(--prob) 28%,transparent)}
 #poster .pw{color:var(--prob)}
@@ -486,24 +478,20 @@ body{margin:0}
 #poster .jstep h4{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin:.4rem 0 .3rem}
 #poster .jlead{font-size:.95rem;color:var(--muted);margin:0 0 1.1rem;max-width:46em}
 #poster .jcols{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
-#poster .go{font:inherit;font-size:1.0625rem;font-weight:600;letter-spacing:-.005em;color:var(--bg);background:var(--ink);border:0;border-radius:10px;padding:0 1.5rem 0 1.75rem;min-height:52px;margin-top:1.25rem;cursor:pointer;
-  box-shadow:var(--shadow-button)}
-#poster .go:hover{background:var(--ink-hover);box-shadow:var(--shadow-button-hover)}
-#poster .go:active{box-shadow:var(--shadow-button-press)}
+/* the game's buttons are plates of the board's own material: flat Ink, the board tiles' 10px corners, and the step they open
+   named twice: its numeral (light, as on the steps) in a cell of its own, then the words. No floating shadow, no lift. */
+#poster .go{font:inherit;font-size:1.0625rem;font-weight:600;letter-spacing:-.005em;color:var(--bg);background:var(--ink);border:0;border-radius:10px;
+  padding:0 1.35rem 0 0;min-height:56px;margin-top:1.25rem;cursor:pointer;display:inline-flex;align-items:stretch;gap:1.1rem;overflow:hidden;text-align:left}
+#poster .go .gn{display:grid;place-items:center;min-width:3.5rem;padding:0 .2rem;font-size:1.875rem;font-weight:300;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;
+  background:color-mix(in srgb,var(--bg) 9%,var(--ink));border-right:1px solid color-mix(in srgb,var(--bg) 16%,var(--ink))}
+#poster .go .gl{align-self:center;padding:.85rem 0}
+#poster .go:hover{background:var(--ink-hover)}
+#poster .go:hover .gn{background:color-mix(in srgb,var(--bg) 14%,var(--ink))}
+#poster .go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion: no-preference){
-  #poster .go{transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1),background-color .2s}
-  #poster .go:hover{transform:translateY(-1px)}
-  #poster .go:active{transform:translateY(0)}
-  /* a step's button announces itself once when it appears, with the board hint's grey glow.
-     The ring runs on a pseudo-element so the button's own shadow still answers hover. */
-  #poster .jnext .go{position:relative}
-  #poster .jnext .go::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-    animation:goglow 2.4s ease-out .35s 2 backwards}
-}
-@keyframes goglow{
-  0%{opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 45%,transparent)}
-  30%{opacity:1;box-shadow:0 0 0 6px color-mix(in srgb,var(--ink) 22%,transparent)}
-  80%,100%{opacity:1;box-shadow:0 0 0 14px color-mix(in srgb,var(--ink) 0%,transparent)}
+  #poster .go{transition:background-color .2s,transform .12s ease-out}
+  #poster .go .gn{transition:background-color .2s}
+  #poster .go:active{transform:translateY(1px)}
 }
 #poster .go[hidden]{display:none}
 
@@ -610,9 +598,9 @@ body{margin:0}
 #poster .jeo .cap{font-size:var(--j-small)}
 /* one place for the step's action: under its content, left-aligned with it */
 #poster .jnext{margin-top:1.5rem}
-#poster .jnext .go{display:flex;align-items:center;gap:.55rem;width:fit-content;margin:.15rem auto 0}
+#poster .jnext .go{display:flex;width:fit-content;margin:.15rem auto 0}
 #poster .jnext .go[hidden]{display:none}
-#poster .go svg.dn{display:block;width:16px;height:16px;flex:none;overflow:visible}
+#poster .go svg.dn{display:block;align-self:center;width:16px;height:16px;flex:none;overflow:visible;margin-left:-.45rem}
 @keyframes jnudge{0%,100%{transform:translateY(0)}45%{transform:translateY(4px)}}
 @media (prefers-reduced-motion: no-preference){
   #poster .jnext .go .dn{animation:jnudge .9s cubic-bezier(.45,0,.2,1) .3s 2}
@@ -716,23 +704,31 @@ body{margin:0}
 #poster .xfig>.fig-head{display:block;margin:0 0 1.25rem}
 #poster .xfig svg{display:block;width:100%;height:auto;overflow:visible}
 #poster .xfig svg text{font-family:var(--sans);fill:var(--muted)}
-#poster .xprelim{margin-top:-.25rem;font-size:.8125rem}
 /* every plot's caption opens with a bold sentence saying what the plot is, and runs the full width of its figure */
 #poster :is(.fig,.apfig,.jeo) .cap{max-width:none}
 #poster .cap>b:first-child{color:var(--ink);font-weight:600}
-/* the call to action that closes the page: the primary button's look on a link, with a quiet text link beside it */
-#poster .cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin:2.25rem 0 0}
-#poster .ctab{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.75rem;border-radius:10px;background:var(--ink);color:var(--bg);
-  font-size:1.0625rem;font-weight:600;letter-spacing:-.005em;text-decoration:none;box-shadow:var(--shadow-button)}
-#poster .ctab:hover{background:var(--ink-hover);box-shadow:var(--shadow-button-hover)}
-#poster .ctab{white-space:nowrap}
-#poster .ctab:focus-visible{outline:2px solid var(--prob);outline-offset:3px}
+/* the page closes on the paper itself: a ruled end-matter row, the link in display weight over its full citation,
+   with the header's up-right arrow. Type and rules, not a button */
+#poster .cta{margin:2.5rem 0 0;max-width:none}
+#poster .ctab{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.5rem;row-gap:.35rem;align-items:center;padding:1.25rem 0 1.3rem;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+#poster .ctab .ct{grid-column:1;font-size:clamp(1.375rem,1.1rem + .8vw,1.75rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,var(--ink) 20%,transparent)}
+#poster .ctab .cs{grid-column:1;font-size:.9375rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
+#poster .ctab svg{grid-column:2;grid-row:1 / span 2;width:1.75rem;height:1.75rem;color:var(--label)}
+#poster .ctab:hover .ct{text-decoration-color:var(--ink)}
+#poster .ctab:hover svg{color:var(--ink)}
+#poster .ctab:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
 @media (prefers-reduced-motion: no-preference){
-  #poster .ctab{transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1),background-color .2s}
-  #poster .ctab:hover{transform:translateY(-1px)}
+  #poster .ctab .ct{transition:text-decoration-color .2s}
+  #poster .ctab svg{transition:transform .25s cubic-bezier(.16,1,.3,1),color .2s}
+  #poster .ctab:hover svg{transform:translate(3px,-3px)}
 }
 /* an instruction the reader can act on (hover, click, tap, pick, move): Ink at 600 with a small pointer, so it reads as "you can do this here" */
 #poster .act{font-weight:600;color:var(--ink)}
+/* each hint names the gesture the reader has: hover and click with a mouse, tap on a touch screen */
+#poster .act .tch{display:none}
+@media (hover:none) and (pointer:coarse){ #poster .act .ptr{display:none} #poster .act .tch{display:inline} }
 #poster .act::before{content:"";display:inline-block;width:.62em;height:.86em;margin:0 .32em 0 .05em;vertical-align:-.08em;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 15'%3E%3Cpath d='M.5.5v11.6l3-2.8 2.2 4.9 1.9-.9-2.2-4.8h4.1z'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 15'%3E%3Cpath d='M.5.5v11.6l3-2.8 2.2 4.9 1.9-.9-2.2-4.8h4.1z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -1008,7 +1004,7 @@ body{margin:0}
     <div class="fig-head">
       <div>
         <h3 class="fig-title" id="fig-h">Interactive plot: probability vs. relevance</h3>
-        <p class="hint" id="fig-hint"><span class="act">Hover over a point, or click it,</span> to see the argument and its numbers.</p>
+        <p class="hint" id="fig-hint"><span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see the argument and its numbers.</p>
       </div>
       <div class="modes" role="group" aria-label="Plot mode">
         <button type="button" data-mode="ex" aria-pressed="true">Examples</button>
@@ -1084,7 +1080,7 @@ body{margin:0}
         <ul class="jboard" id="j-board" aria-label="Clues"></ul>
         <div class="jreveal" id="j-pick" hidden></div>
         <div class="jnext" id="j-next1" hidden>
-        <button type="button" class="go" id="j-go1">Next: score its probability<svg class="dn" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="go" id="j-go1"><span class="gn" aria-hidden="true">2</span><span class="gl">Next: Score its probability</span><svg class="dn" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
     </div>
@@ -1098,7 +1094,7 @@ body{margin:0}
           <div class="pwrap" id="j-prompt"></div>
           <div class="jcard" id="j-p1"></div>
         </div>
-        <div class="jnext"><button type="button" class="go" id="j-go2">Next: check relevance<svg class="dn" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="jnext"><button type="button" class="go" id="j-go2"><span class="gn" aria-hidden="true">3</span><span class="gl">Next: Check relevance</span><svg class="dn" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
     </div>
 
@@ -1112,7 +1108,7 @@ body{margin:0}
           <div class="rrow"><div id="j-me"></div><div class="jnum jxy" id="j-mesum"></div></div>
         </div>
         <div class="rsec" id="j-secB">
-          <div class="rsh"><b>Likelihood under other answers <span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span></b><small>One prompt for each of <span id="j-nB">50</span> other answers of the same type, standing in for “not \(Y\)”. Darker tiles mark more probable replies. <span class="act">Click a tile</span> to read its prompt.</small></div>
+          <div class="rsh"><b>Likelihood under other answers <span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span></b><small>One prompt for each of <span id="j-nB">50</span> other answers of the same type, standing in for “not \(Y\)”. Darker tiles mark more probable replies. <span class="act"><span class="ptr">Click a tile</span><span class="tch">Tap a tile</span></span> to read its prompt.</small></div>
           <div class="rrow"><div class="pgrid" id="j-grid" role="list"></div>
             <div class="avgcol"><div class="jnum jxn" id="j-tray"><span class="lab obj">Average of all <span id="j-nB2">50</span></span><span class="num" id="j-trayv"></span><p>The reply’s probability, averaged over the prompts on the left.</p></div></div></div>
         </div>
@@ -1120,7 +1116,7 @@ body{margin:0}
           <div class="rsh"><b>Relevance <span class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span></b><small>The two likelihoods above, plugged into the relevance formula.</small></div>
           <div class="jcard" id="j-p2"></div>
         </div>
-        <div class="jnext"><button type="button" class="go" id="j-go3">Next: compare the two<svg class="dn" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="jnext"><button type="button" class="go" id="j-go3"><span class="gn" aria-hidden="true">4</span><span class="gl">Next: Compare the two</span><svg class="dn" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
     </div>
 
@@ -1129,7 +1125,7 @@ body{margin:0}
       <div class="jbody">
         <h4 tabindex="-1">Compare: which score gets it right?</h4>
         <div id="j-vs"></div>
-        <div class="jnext"><button type="button" class="go" id="j-again">Try another clue</button></div>
+        <div class="jnext"><button type="button" class="go" id="j-again"><span class="gn" aria-hidden="true">1</span><span class="gl">Try another clue</span></button></div>
         <p class="cap jrule" id="j-rule"></p>
       </div>
     </div>
@@ -1145,7 +1141,7 @@ body{margin:0}
   <div class="xfig apfig" id="xa" role="group" aria-labelledby="xa-h">
     <div class="fig-head">
       <h3 class="fig-title" id="xa-h">Interactive plot: does relevance help tell right from wrong?</h3>
-      <p class="hint">Average precision measures how well a score ranks correct answers above incorrect ones: 1 is perfect, and a random order gives about 0.5. <span class="act">Hover over a model, or click it,</span> to see its numbers.</p>
+      <p class="hint">Average precision measures how well a score ranks correct answers above incorrect ones: 1 is perfect, and a random order gives about 0.5. <span class="act"><span class="ptr">Hover over a model, or click it,</span><span class="tch">Tap a model</span></span> to see its numbers.</p>
     </div>
     <p class="aplegend" aria-hidden="true"><span class="li"><span class="k kp"></span><span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span></span> <span class="li"><span class="k kr"></span><span class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span></span> <span class="li"><span class="k kb"></span><span><b>Both</b>, a logistic fit on P and R</span></span></p>
     <div class="apwrap"><svg class="apchart" id="xa-chart" role="group" aria-label="Average precision of probability, relevance and both, for 27 models in six families"></svg></div>
@@ -1159,13 +1155,12 @@ body{margin:0}
   <div class="xfig apfig" id="xg" role="group" aria-labelledby="xg-h">
     <div class="fig-head">
       <h3 class="fig-title" id="xg-h">Interactive plot: how much of the remaining gap does relevance close?</h3>
-      <p class="hint">Each point is a model: the share of the gap between probability’s average precision and a perfect 1 that adding relevance closes. <span class="act">Hover over a point, or tap it,</span> to see its numbers and the rest of its family.</p>
+      <p class="hint">Each point is a model: the share of the gap between probability’s average precision and a perfect 1 that adding relevance closes. <span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see its numbers and the rest of its family.</p>
     </div>
     <div class="xgwrap"><svg class="gapchart" id="xg-chart" role="group" aria-label="Share of the gap to a perfect score closed by adding relevance, by model size, one panel per family"></svg></div>
     <div class="apread" id="xg-read" aria-live="polite"></div>
     <p class="cap" id="xg-cap"></p>
   </div>
-  <p class="cap xprelim" id="x-prelim" hidden>Preliminary numbers, from the preprint’s current tables.</p>
 </section>
 
 <!-- part 4 -->
@@ -1181,7 +1176,7 @@ body{margin:0}
     <li><b>Relevance is estimated.</b> <span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span> comes from a reversed prompt with its own template, and <span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span> from a plain average over at most 50 sampled answers. An LLM’s probabilities need not obey Bayes’ rule across prompts, so our score approximates the relevance of Part 1.</li>
     <li><b>Size trends are associations.</b> Bigger models also differ in training data and recipe, and 27 models cannot separate these from size.</li>
   </ul>
-  <p class="cta"><a class="ctab" href="https://www.alphaxiv.org/abs/2612.12407">Read the full paper</a></p>
+  <p class="cta"><a class="ctab" href="https://www.alphaxiv.org/abs/2612.12407"><span class="ct">Read the full paper</span><span class="cs">Savcisens, Fitelson and Eliassi-Rad (2026). <i>Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models.</i> arXiv:2612.12407</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 
 <section id="comments" class="comments" aria-labelledby="comments-h">
@@ -1599,7 +1594,7 @@ function setMode(m){
   document.getElementById("build").hidden = m !== "build";
   document.getElementById("fig-hint").innerHTML = m === "build"
     ? `<span class="act">Move the sliders</span> to change the drug trial; the dot moves on the plot.`
-    : `<span class="act">Hover over a point, or click it,</span> to see the argument and its numbers.`;
+    : `<span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see the argument and its numbers.`;
   S.pinned = null; S.shown = null; tip.hidden = true;
   if (m === "build") drawBuild(); else drawExamples();
 }
@@ -2223,7 +2218,6 @@ const $ = id => document.getElementById(id);
 const X = JSON.parse(document.getElementById("results-data").textContent);
 const M = X.models, N = M.length;
 $("x-n").textContent = X.n_holdout.toLocaleString("en-US");
-$("x-prelim").hidden = !X.preliminary;
 typeset($("scale"));
 
 // the paper's panel order and family names
@@ -2400,7 +2394,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && G.pin) { G
     `The gain shrinks with size, from ${f2(mean(small, m => m.gain[0]))} under 2 billion parameters to ${f2(mean(large, m => m.gain[0]))} above 13 billion, consistent with a ceiling: larger models leave less room to improve. ` +
     `Relative to that room, the gain shows no detectable trend. Relevance closes ${pct(avgShare)} of the remaining gap on average (<span style="white-space:nowrap">${Math.round(Math.min(...shares) * 100)}–${pct(Math.max(...shares))}</span> across models; plot below). ` +
     `In every model we tested, relevance keeps information that probability lacks.`;
-  $("xg-cap").innerHTML = `<b>Share of the gap to a perfect score that adding relevance closes, for ${N} models.</b> <span class="act">Hover over a point, or tap it,</span> to highlight the other models of its family. ` +
+  $("xg-cap").innerHTML = `<b>Share of the gap to a perfect score that adding relevance closes, for ${N} models.</b> <span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to highlight the other models of its family. ` +
     `The horizontal line is the average over all ${N} models. ` +
     `The paper finds no detectable trend with size (Table&nbsp;A11, <i>p</i>&nbsp;=&nbsp;${hr.p.toFixed(2)}). In every model tested, relevance brings a unique contribution that the probability score does not capture.`;
 }
