@@ -119,7 +119,7 @@
   --shadow-button-press:0 1px 2px rgba(var(--shade),.18);
   --shadow-well:inset 0 1px 0 rgba(var(--shade),.10),inset 0 14px 16px -14px rgba(var(--shade),.20),inset 0 30px 40px -30px rgba(var(--shade),.08),
                 inset 0 -1px 0 rgba(var(--shade),.07),inset 0 -10px 14px -12px rgba(var(--shade),.10);
-  --ink-hover:#2a2f36;
+  --ink-hover:#2a2f36; --label-hover:#5a5f65;
   --sans:"Roboto", Helvetica, Arial, sans-serif;
   background:var(--page); color:var(--ink); min-height:100dvh;
   font-family:var(--sans); font-size:1.0625rem; line-height:1.65;
@@ -147,7 +147,8 @@ body{margin:0}
 #poster header .nm{white-space:nowrap}
 #poster header p.dates{margin:.15rem 0 0;font-size:.9375rem;color:var(--muted);line-height:1.45}
 #poster header .dates time{color:var(--ink);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
-#poster header .dates span+span::before{content:"·";margin:0 .55em;color:var(--label)}
+/* "updated" shows only once it differs from the publication date (script at the end of the page) */
+#poster header .dates .upd[hidden]{display:none}
 #poster header .links{display:flex;flex-wrap:wrap;gap:0 1.75rem;font-size:1rem;font-weight:550;margin:.6rem 0 0}
 #poster header .links a{display:inline-flex;align-items:center;gap:.2rem;min-height:2rem}
 #poster header .links svg{width:1em;height:1em;flex:none;color:var(--label);transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s}
@@ -193,7 +194,7 @@ body{margin:0}
 #poster .nw{color:var(--nq)}
 #poster .yw{color:color-mix(in srgb,var(--label) 82%,var(--ink))}
 /* in the definitions and step 3's recipe the formula's terms carry the same tint as a quantity named in text */
-#poster .fx :is(.pw,.qw,.nw,.rw,.yw),#poster .jplug :is(.pw,.qw,.nw,.rw,.yw){--c:var(--prob);background:color-mix(in srgb,var(--c) 11%,transparent);border-radius:3px;padding:.06em .14em}
+#poster .fx :is(.pw,.qw,.nw,.rw,.yw),#poster .jplug :is(.pw,.qw,.nw,.rw,.yw){--c:var(--prob);color:color-mix(in srgb,var(--c) 82%,var(--ink));background:color-mix(in srgb,var(--c) 11%,transparent);border-radius:3px;padding:.06em .14em}   /* the token's ink mix keeps every term at AA on its tint */
 #poster .fx .qw,#poster .jplug .qw{--c:var(--q)}
 #poster .fx .nw,#poster .jplug .nw{--c:var(--nq)}
 #poster .fx .rw,#poster .jplug .rw{--c:var(--rel)}
@@ -510,14 +511,14 @@ body{margin:0}
 #poster .jboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(10rem,40%),1fr));gap:.5rem;margin:0;padding:0;list-style:none}
 #poster .jtile{font:inherit;font-size:var(--j-card);line-height:1.35;text-align:left;width:100%;height:100%;
   display:flex;flex-direction:column;justify-content:space-between;gap:.45rem;border:0;cursor:pointer;
-  background:var(--ink);color:#fff;min-height:5.5rem;padding:.85rem .95rem;border-radius:10px;
+  background:var(--ink);color:var(--bg);min-height:5.5rem;padding:.85rem .95rem;border-radius:10px;
   transition:background .2s,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
-#poster .jtile:hover{background:#2b3139;transform:translateY(-1px)}
+#poster .jtile:hover{background:var(--ink-hover);transform:translateY(-1px)}
 #poster .jtile:focus-visible{outline:2px solid var(--prob);outline-offset:3px}
 #poster .jtile[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:var(--lift),inset 0 0 0 2px var(--ink);transform:none}
 #poster .jtile[aria-pressed="true"] mark{color:var(--ink)}
 @media (min-width:62.5rem){ #poster .jboard{grid-template-columns:repeat(5,minmax(0,1fr))} }
-#poster .jtile mark{background:none;color:#fff;font-weight:650}
+#poster .jtile mark{background:none;color:var(--bg);font-weight:650}
 #poster .jtile .res{font-size:.76rem;color:var(--muted)}
 
 /* prompt card */
@@ -548,7 +549,7 @@ body{margin:0}
 @media (prefers-reduced-motion: no-preference){
   #poster .turn mark.fresh{animation:jfill .5s cubic-bezier(.16,1,.3,1)}
   @keyframes jfill{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
-  #poster .jstep.enter{animation:jenter .45s cubic-bezier(.16,1,.3,1)}
+  #poster .jstep.enter{animation:jenter .3s cubic-bezier(.16,1,.3,1)}
   @keyframes jenter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 
@@ -558,10 +559,6 @@ body{margin:0}
 #poster .jcard svg{margin-top:.75rem}
 #poster .dcap{margin:.4rem 0 0;max-width:none;line-height:1.45}
 #poster .dcap b{color:var(--ink);font-weight:600}
-#poster .dkey{display:flex;flex-wrap:wrap;gap:.15rem 1rem;font-size:.78rem;color:var(--muted);margin:.35rem 0 0}
-#poster .dkey i{display:inline-block;width:.9rem;height:.55rem;margin-right:.35rem;vertical-align:.02rem}
-#poster .dkey .kc{background:color-mix(in srgb,var(--ink) 12%,transparent);border-top:1.5px solid var(--ink)}
-#poster .dkey .ki{border-top:1.5px dashed var(--muted)}
 #poster .jcard .calc{margin:.75rem 0 0}
 #poster .eqn{overflow-x:auto;overflow-y:hidden;margin:.75rem 0 0}
 #poster .eqn .katex{font-size:.98em}
@@ -607,7 +604,7 @@ body{margin:0}
 #poster .jeo{--j-body:1rem;--j-card:.9375rem;--j-small:.8125rem}
 #poster .jstep h4{font-size:1.25rem;margin-top:.45rem}
 #poster .jlead{font-size:var(--j-body);line-height:1.55;margin-bottom:1.25rem}
-#poster .jtile .res,#poster .ph,#poster .turn .who,#poster .pnote,#poster .dkey,#poster .readout .lab,#poster .jnum .lab{font-size:var(--j-small)}
+#poster .jtile .res,#poster .ph,#poster .turn .who,#poster .pnote,#poster .readout .lab,#poster .jnum .lab{font-size:var(--j-small)}
 #poster .turn p,#poster .jcard,#poster .jnum p,#poster .readout p{font-size:var(--j-card)}
 #poster .truth{font-size:var(--j-body)}
 #poster .jeo .cap{font-size:var(--j-small)}
@@ -695,7 +692,7 @@ body{margin:0}
 #poster .pt .lab.obj .bar{font-weight:400;margin:0 .1em}
 #poster .pt .pp b{font-size:.95rem;font-weight:650;color:var(--nq);font-variant-numeric:tabular-nums;white-space:nowrap}
 #poster .ptip{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 6px));pointer-events:none;white-space:nowrap;
-  font-size:var(--j-small);color:#fff;background:var(--ink);padding:.25rem .5rem;border-radius:6px}
+  font-size:var(--j-small);color:var(--bg);background:var(--ink);padding:.25rem .5rem;border-radius:6px}
 #poster .ptip b{font-weight:650;font-variant-numeric:tabular-nums;margin-left:.35rem}
 #poster .ptip[hidden]{display:none}
 @media (min-width:62.5rem){
@@ -725,10 +722,9 @@ body{margin:0}
 #poster .cap>b:first-child{color:var(--ink);font-weight:600}
 /* the call to action that closes the page: the primary button's look on a link, with a quiet text link beside it */
 #poster .cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin:2.25rem 0 0}
-#poster .ctab{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.5rem 0 1.75rem;border-radius:10px;background:var(--ink);color:var(--bg);
+#poster .ctab{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.75rem;border-radius:10px;background:var(--ink);color:var(--bg);
   font-size:1.0625rem;font-weight:600;letter-spacing:-.005em;text-decoration:none;box-shadow:var(--shadow-button)}
 #poster .ctab:hover{background:var(--ink-hover);box-shadow:var(--shadow-button-hover)}
-#poster .ctab svg{width:16px;height:16px;flex:none;display:block}
 #poster .ctab{white-space:nowrap}
 #poster .ctab:focus-visible{outline:2px solid var(--prob);outline-offset:3px}
 @media (prefers-reduced-motion: no-preference){
@@ -870,9 +866,9 @@ body{margin:0}
 }
 
 /* step 1: the board is a game board (dark tiles you press); the reveal is typeset on the page, not boxed */
-#poster .jtile.played:not([aria-pressed="true"]){background:var(--label);color:#fff}
-#poster .jtile.played:not([aria-pressed="true"]) mark{color:#fff}
-#poster .jtile.played:not([aria-pressed="true"]):hover{background:#5a5f65}
+#poster .jtile.played:not([aria-pressed="true"]){background:var(--label);color:var(--bg)}
+#poster .jtile.played:not([aria-pressed="true"]) mark{color:var(--bg)}
+#poster .jtile.played:not([aria-pressed="true"]):hover{background:var(--label-hover)}
 #poster .jreveal{display:grid;gap:3px;margin:1.25rem 0 0;border-radius:var(--radius);overflow:hidden}
 #poster .jreveal[hidden]{display:none}
 @media (min-width:48rem){ #poster .jreveal{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(10rem,auto)} }
@@ -881,10 +877,10 @@ body{margin:0}
 #poster .jreveal p{margin:0;font-size:var(--j-card);line-height:1.4}
 #poster .jreveal .ans{font-size:1.25rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
 /* the clue: the board tile, turned over */
-#poster .jreveal .rc{background:var(--ink);color:#fff}
+#poster .jreveal .rc{background:var(--ink);color:var(--bg)}
 #poster .jreveal .rc .lab{color:rgba(255,255,255,.72)}
 #poster .jreveal .rc p{font-size:var(--j-body);line-height:1.45}
-#poster .jreveal .rc b{font-weight:700;color:#fff;box-shadow:inset 0 -.12em 0 rgba(255,255,255,.35)}
+#poster .jreveal .rc b{font-weight:700;color:var(--bg);box-shadow:inset 0 -.12em 0 rgba(255,255,255,.35)}
 /* the candidate: plain, the thing being judged */
 #poster .jreveal .ry{background:var(--surface)}
 #poster .jreveal .ry .ans{font-size:1.5rem;letter-spacing:-.015em}
@@ -900,8 +896,8 @@ body{margin:0}
 #poster .rt .tv .key.h{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
 #poster .truth{display:flex;align-items:center;gap:.1rem;flex-wrap:wrap}
 @media (prefers-reduced-motion: no-preference){
-  #poster .jreveal.fresh .ans{animation:jfill .5s cubic-bezier(.16,1,.3,1)}
-  #poster .jreveal.fresh .rt .ans{animation-delay:.15s;animation-fill-mode:backwards}
+  #poster .jreveal.fresh .ans{animation:jfill .3s cubic-bezier(.16,1,.3,1)}
+  #poster .jreveal.fresh .rt .ans{animation-delay:.08s;animation-fill-mode:backwards}
 }
 #poster .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #poster .jstep h4:focus{outline:none}
@@ -931,7 +927,6 @@ body{margin:0}
 #poster #j-s4 .readout .lab{font-size:1.0625rem;line-height:1.3}
 #poster #j-s4 .readout .vline{margin:.1rem 0 0;font-size:var(--j-card);line-height:1.45}
 #poster #j-s4 .readout .vline b{font-weight:600}
-#poster #j-s4 .jcard.vsw .dkey{margin-top:.75rem}
 /* math */
 #poster .katex-display{margin:.1rem 0;overflow-x:auto;overflow-y:hidden;padding:.15rem 0;text-align:left}
 #poster .katex-display>.katex{text-align:left}
@@ -958,7 +953,7 @@ body{margin:0}
   <h1><span class="ttl"><span>Argument Strength</span> <span>at Scale</span></span> <span class="subtitle"><span class="rw">Bayesian Relevance</span> <span class="vs">vs.</span> <span class="pw">Conditional Probability</span> in&nbsp;LLMs</span></h1>
   <p class="lede">An interactive explainer of the paper.</p>
   <p class="byline"><span class="nm">Germans Savcisens</span>, <span class="nm">Branden Fitelson</span> and <span class="nm">Tina Eliassi-Rad</span></p>
-  <p class="dates"><span>Published <time datetime="2026-12-11">11 Dec 2026</time></span><span>Updated <time datetime="2026-12-11">11 Dec 2026</time></span></p>
+  <p class="dates">Published <time datetime="2026-12-11">11 Dec 2026</time><span class="upd">, updated <time datetime="2026-12-11">11 Dec 2026</time></span></p>
   <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   <p class="narrow-note">Designed for a wider screen. On a phone, the game shows 4 of its 10 clues.</p>
   <details class="more abs">
@@ -1186,7 +1181,7 @@ body{margin:0}
     <li><b>Relevance is estimated.</b> <span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span> comes from a reversed prompt with its own template, and <span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span> from a plain average over at most 50 sampled answers. An LLM’s probabilities need not obey Bayes’ rule across prompts, so our score approximates the relevance of Part 1.</li>
     <li><b>Size trends are associations.</b> Bigger models also differ in training data and recipe, and 27 models cannot separate these from size.</li>
   </ul>
-  <p class="cta"><a class="ctab" href="https://www.alphaxiv.org/abs/2612.12407">Read the full paper<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  <p class="cta"><a class="ctab" href="https://www.alphaxiv.org/abs/2612.12407">Read the full paper</a></p>
 </section>
 
 <section id="comments" class="comments" aria-labelledby="comments-h">
@@ -1450,7 +1445,7 @@ function frame(svg, G){
 
 // ---------- state
 const TRIAL = {t:.1, u:.8, v:.05};   // start: most drugs fail; 80% power; 5% false positives
-const S = {mode:"ex", pinned:null, shown:null, ...TRIAL, G:null};
+const S = {mode:"ex", pinned:null, shown:null, ...TRIAL, G:null, numsOpen:false};
 const svg = document.getElementById("map"), tip = document.getElementById("tip");
 
 // ---------- examples mode
@@ -1523,13 +1518,14 @@ function show(id){
     `<div class="pb"><h3>Verdict</h3>` + readout(e.p, e.r, e.ps, e.rs) +
     `<p class="verd">${cardVerdict(e.p, e.r)}</p>` +
     `<p class="bl"><b>${agree(e.p, e.r) ? "They agree." : "They disagree."}</b> ${e.bl}</p></div>` +
-    `<div class="pb"><h3>The numbers behind it</h3>` +
+    `<details class="pb fold nums"${S.numsOpen ? " open" : ""}><summary><h3>The numbers behind it</h3></summary>` +
     `<table><tr><td>${QT.y}</td><td>${val(0)}</td><td>${e.g[0]}</td></tr>` +
     `<tr><td>${QT.q}</td><td>${val(1)}</td><td>${e.g[1]}</td></tr>` +
     `<tr><td>${QT.n}</td><td>${val(2)}</td><td>${e.g[2]}</td></tr></table>` +
-    `<p class="shift">${shiftLine(e)}</p></div>` +
+    `<p class="shift">${shiftLine(e)}</p></details>` +
     `<p class="src">${e.src ? "Source: " + e.src : "Illustrative numbers, made up for this page."}</p>`;
   typeset(tip);
+  tip.querySelector(".nums").addEventListener("toggle", ev => { S.numsOpen = ev.target.open; });   // stays open across points
   tip.hidden = false;
 }
 function hide(){ show(S.pinned || DEFAULT); }   // fall back to the pinned or default card
@@ -1681,7 +1677,6 @@ function closer(name, [pt, pf]){
        : `This ${name} is common for both kinds of answer, but somewhat more typical of ${c} ones.`;
 }
 const NCAL = J.calib.P.true.length + J.calib.P.false.length;
-const KEY = `<p class="dkey">Curves: ${NCAL.toLocaleString("en-US")} arguments from the ${esc(J.cal_split)} split.</p>`;
 // the caption under a distribution plot: a bold sentence saying what it shows, then how to read it
 const distCap = lc => `<p class="cap dcap"><b>How ${esc(J.model)} scores correct and incorrect answers.</b> The ${lc} scores of ${NCAL.toLocaleString("en-US")} arguments from the ${esc(J.cal_split)} split, none of them on the board: correct answers filled, incorrect answers dashed; the line marks this answer.</p>`;
 
@@ -1878,6 +1873,10 @@ function tail(mark){
   if (q && q.classList.contains("qm")) { const r = q.getBoundingClientRect(); return [r.right + 4, r.top + r.height / 2]; }
   const r = mark.getBoundingClientRect(); return [r.right, r.bottom - 1];
 }
+// the game's draw-in sequences play at this rate (1 = the timings written below); the scroll-in pause is kept as is
+const JRATE = 1.8;
+// speed up every animation a sequence started, delays included
+const quicken = before => document.getAnimations().forEach(a => { if (!before.has(a)) a.playbackRate = JRATE; });
 function link2(animate){
   const cols = document.querySelector("#j-s2 .jcols"), mark = $("j-prompt").querySelector("mark.sc"),
         num = document.querySelector("#j-p1 .jnum .num"), lab = document.querySelector("#j-p1 .jnum .lab"),
@@ -1904,8 +1903,9 @@ function link2(animate){
   const hot = on => () => svg.classList.toggle("hot", on);
   [mark, num, read].forEach(el => { if (el) { el.onmouseenter = hot(true); el.onmouseleave = hot(false); } });
   if (!animate || reduce()) return;
+  const before = new Set(document.getAnimations());
   const [path, path2] = svg.querySelectorAll("path"), card = $("j-prompt").querySelector(".pcard");
-  const T0 = 150;   // let the step scroll into view first
+  const T0 = 150 * JRATE;   // let the step scroll into view first (150ms at any rate)
   card.animate([{boxShadow:"0 0 0 0 color-mix(in srgb,var(--prob) 0%,transparent)"},
                 {boxShadow:"0 0 0 5px color-mix(in srgb,var(--prob) 22%,transparent)", offset:.4},
                 {boxShadow:"0 0 0 0 color-mix(in srgb,var(--prob) 0%,transparent)"}], {duration:400, delay:T0, easing:"ease-out"});
@@ -1922,6 +1922,7 @@ function link2(animate){
   // then the edge's foot points down to this answer in the plot
   if (path2) { path2.animate([{opacity:0}, {opacity:1}], {duration:300, delay:T0 + 820, fill:"backwards"});
     mk.animate([{opacity:.3}, {opacity:1}], {duration:200, delay:T0 + 1140, fill:"backwards"}); }
+  quicken(before);
 }
 // step 3: the candidate's prompt (A) gives P(X|Y); the other answers' prompts (B, always all of them) give P(X|¬Y)
 function prompts(t){
@@ -2062,8 +2063,9 @@ function link3(animate){
   const hot = on => () => svg.classList.toggle("hot", on);
   [$("j-grid"), tray, cm, $("j-mesum"), rbox, rres, rmk].forEach(el => { if (el) { el.onmouseenter = hot(true); el.onmouseleave = hot(false); } });
   if (!animate || reduce()) return;
-  // whole sequence about 1.5 s, so a reader arriving mid-scroll never finds it half-built for long
-  const T0 = 200;
+  const before = new Set(document.getAnimations());
+  // whole sequence about 1.5 s as written, under 1 s at JRATE, so a reader arriving mid-scroll never finds it half-built for long
+  const T0 = 200 * JRATE;
   svg.querySelectorAll("path").forEach((el, i) => {
     const p = parts[i];
     if (el.classList.contains("fl")) { el.animate([{opacity:0}, {opacity:1}], {duration:p.dur, delay:T0 + p.at, fill:"backwards"}); return; }   // dotted threads fade in; their dots already flow
@@ -2090,6 +2092,7 @@ function link3(animate){
     rbox.animate([{transform:"scaleY(0)", transformOrigin:ro}, {transform:"scaleY(1)", transformOrigin:ro}], {pseudoElement:"::before", duration:240, delay:T0 + 1350, fill:"backwards", easing:EASE});
     [...rbox.children].forEach((el, i) => arrive(el, 1420 + i * 40));
   }
+  quicken(before);
 }
 // keep EASE for the motion above
 const EASE = "cubic-bezier(.16,1,.3,1)";
@@ -2127,7 +2130,7 @@ function step4(t){
   $("j-vs").innerHTML =
     `<p class="truth"><span class="key c${t.sound ? "" : " h"}"></span>“${esc(t.y)}” is ${t.sound ? "the correct answer" : "not the correct answer"}.</p>` +
     `<div class="jcard vsw"><div class="readout vs">` + card("p", `Probability ${QT.p}`, esc(pT(t.p)), pL, pOK, "j-vp") +
-    card("r", `Relevance ${QT.r}, from ${N} other answers`, rT(t.r), rL, rOK, "j-vr") + `</div>` + KEY + `</div>` +
+    card("r", `Relevance ${QT.r}, from ${N} other answers`, rT(t.r), rL, rOK, "j-vr") + `</div>` + `</div>` +
     `<p class="jwhy">${why}</p>` + (Math.abs(calcR(t, N).R - t.r) > .01 ? `<p class="cap">Check: the stored relevance differs from the recomputed one.</p>` : "");
   dist($("j-vp"), "P", t.p, "var(--prob)");
   dist($("j-vr"), "R", t.r, "var(--rel)");
@@ -2411,6 +2414,13 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { requestAnimationFrame(() => svg.classList.add("in")); io.disconnect(); } }, {threshold:.35});
   io.observe(svg);
 }
+})();
+</script>
+<script>
+// the header shows "updated" only once the page has changed since it was published
+(() => {
+  const t = document.querySelectorAll("#poster header .dates time"), u = document.querySelector("#poster header .dates .upd");
+  if (u && t.length === 2 && t[0].dateTime === t[1].dateTime) u.hidden = true;
 })();
 </script>
 <script>
