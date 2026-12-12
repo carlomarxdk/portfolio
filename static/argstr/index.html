@@ -129,20 +129,20 @@
 :root{color-scheme:light}
 body{margin:0}
 #poster *,#poster *::before,#poster *::after{box-sizing:border-box}
-#poster main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;--colw:41.5rem}
+#poster main{max-width:44rem;margin:0 auto;padding:1.25rem 1.25rem 4rem;--colw:41.5rem}
 #poster h1{font-weight:700;font-size:clamp(2.4rem,1.2rem + 4.6vw,4.25rem);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
 #poster h2{--h2fs:clamp(1.75rem,1.2rem + 1.6vw,2.375rem);font-weight:700;font-size:var(--h2fs);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.25rem;text-wrap:balance}
 #poster p{margin:0 0 1rem;max-width:40em}
 #poster .lede{font-size:1.2rem;color:var(--muted)}
 /* the masthead: a two-line display title; the subtitle names the two scores in their own colours; a compact byline */
 #poster header#top{padding:0}
-#poster header#top .back{margin:0 0 1rem}
+#poster header#top .back{margin:0 0 .75rem}
 #poster h1 .ttl{display:block}
 @media (min-width:40rem){ #poster h1 .ttl>span{white-space:nowrap} }
 #poster h1 .subtitle{display:block;margin-top:.7rem;font-size:clamp(1.25rem,1rem + 1vw,1.75rem);font-weight:500;line-height:1.22;letter-spacing:-.018em;text-wrap:balance}
 #poster h1 .subtitle :is(.rw,.pw){font-weight:650}
 #poster h1 .subtitle .vs{color:var(--label);font-weight:400}
-#poster header .lede{margin:.9rem 0 0}
+#poster header .lede{margin:.5rem 0 0;font-style:italic}
 #poster header p.byline{margin:1.25rem 0 0;font-size:1rem;font-weight:600;line-height:1.45}
 #poster header .nm{white-space:nowrap}
 #poster header p.dates{margin:.15rem 0 0;font-size:.9375rem;color:var(--muted);line-height:1.45}
@@ -153,30 +153,20 @@ body{margin:0}
 #poster header .links svg{width:1em;height:1em;flex:none;color:var(--label);transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s}
 #poster header .links a:hover svg{color:var(--ink);transform:translate(2px,-2px)}
 /* from 64rem the masthead starts where the part rules and numerals start, 4.5rem left of the text column */
-@media (min-width:64rem){ #poster header#top,#poster nav.toc{margin-left:-4.5rem} }
-/* Abstract and Contents: two compact rows, no rules */
-#poster header .more.abs,#poster .more.toc-d{margin:0;padding:0;border:0}
+@media (min-width:64rem){ #poster header#top{margin-left:-4.5rem} }
+/* part 1 follows the masthead closely: the abstract row already carries air below it */
+#poster section#why{margin-top:1.5rem}
+/* Abstract: a compact disclosure row, no rules */
+#poster header .more.abs{margin:0;padding:0;border:0}
 #poster header .more.abs{margin-top:.75rem}
-#poster header .more.abs>summary,#poster .more.toc-d>summary{min-height:2.25rem;font-size:1rem;font-weight:600;color:var(--ink);gap:.6rem}
-#poster header .more.abs>summary::before,#poster .more.toc-d>summary::before{transition:transform .2s cubic-bezier(.16,1,.3,1)}
-#poster header .more.abs[open],#poster .more.toc-d[open]{padding-bottom:.75rem}
-@media (prefers-reduced-motion:reduce){ #poster header .links svg,#poster header .more>summary::before,#poster .more.toc-d>summary::before{transition:none} }
-#poster .toc a{color:var(--ink);text-decoration:none}
-#poster .toc a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+#poster header .more.abs>summary{min-height:2.25rem;font-size:1rem;font-weight:600;color:var(--ink);gap:.6rem}
+#poster header .more.abs>summary::before{transition:transform .2s cubic-bezier(.16,1,.3,1)}
+#poster header .more.abs[open]{padding-bottom:.75rem}
+@media (prefers-reduced-motion:reduce){ #poster header .links svg,#poster header .more>summary::before{transition:none} }
 #poster .links a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
 #poster .links a:hover{text-decoration-color:var(--ink)}
-#poster .links a:focus-visible,#poster .toc a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
+#poster .links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
 #poster header .abs p{font-size:1rem;line-height:1.6;margin:.6rem 0 0;max-width:none}
-/* contents: the three parts, each with its subsection */
-#poster .toc{margin:0}
-#poster .more.toc-d>ol{margin-top:.25rem}
-#poster .toc ol{list-style:none;margin:0;padding:0;counter-reset:part}
-#poster .toc-d>ol>li{counter-increment:part;padding-left:1.75rem;position:relative;margin:0 0 .45rem;font-size:1.0625rem;font-weight:550}
-#poster .toc-d>ol>li::before{content:counter(part);position:absolute;left:0;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
-#poster .toc li li{font-size:.9375rem;font-weight:400;margin:.15rem 0 0}
-#poster .toc li li a{color:var(--muted)}
-#poster .toc li li a:hover{color:var(--ink)}
-#poster .toc p{margin:.6rem 0 0;padding-left:1.75rem;font-size:.9375rem}
 #poster{--dockh:3.25rem}
 #poster :is(section,.jeo,.fig-title,.jstep){scroll-margin-top:calc(var(--dockh) + 1.25rem)}
 /* a subsection inside a part: no rule, a smaller heading */
@@ -220,7 +210,7 @@ body{margin:0}
 #poster .m{white-space:nowrap}
 
 /* definitions */
-/* the example argument: X and Y drop onto their statements, a dotted thread carries "therefore" from premise to conclusion */
+/* the example argument: static, except the dotted thread that carries "therefore" from premise to conclusion */
 #poster .arg{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem minmax(0,1fr);grid-template-rows:auto 1.5rem auto auto;margin:1.5rem auto 2.25rem;max-width:44rem}
 #poster .arg .an{grid-row:1;font-size:.9375rem;color:var(--muted);text-align:center;line-height:1.3}
 #poster .arg .an{position:relative}
@@ -245,15 +235,6 @@ body{margin:0}
 }
 @media (prefers-reduced-motion: no-preference){
   #poster .arg .ath i{animation:argflow .9s linear infinite}
-  #poster .arg.armed :is(.av,.ast,.ath,.anote){transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s cubic-bezier(.16,1,.3,1),clip-path .6s cubic-bezier(.16,1,.3,1)}
-  #poster .arg.armed:not(.on) .av{transform:scaleY(0)}
-  #poster .arg.armed:not(.on) :is(.ast,.anote){opacity:0;transform:translateY(.35rem)}
-  #poster .arg.armed:not(.on) .ath{clip-path:inset(0 100% 0 0)}
-  #poster .arg.on .ast-x{transition-delay:.25s}
-  #poster .arg.on .av-y{transition-delay:.45s}
-  #poster .arg.on .ast-y{transition-delay:.7s}
-  #poster .arg.on .ath{transition-delay:1s}
-  #poster .arg.on .anote{transition-delay:1.5s}
 }
 @keyframes argflow{to{background-position:9px 50%}}
 #poster .defs{display:grid;gap:.75rem;margin:1.5rem 0 1.75rem}
@@ -297,9 +278,9 @@ body{margin:0}
   #poster .side{padding-top:16px}      /* = map top margin M.t, so the panel's top edge meets the plot's */
   #poster .side .srow{grid-template-columns:1fr 3.4rem;padding:.1rem 0;min-height:0}
   #poster .side .srow label{grid-column:1 / -1}
-  #poster .side .srow+.srow{margin-top:.5rem}
-  #poster .side .srow label > b{font-weight:400;font-size:.92rem}
-  #poster .side .srow label small{font-size:.8rem;margin-top:.1rem}
+  #poster .side .srow+.srow{margin-top:.8rem}
+  #poster .side .srow label > b{font-weight:400;font-size:.9375rem}
+  #poster .side .srow label small{font-size:.875rem;line-height:1.35;margin-top:.2rem}
 }
 #poster svg{display:block;width:100%;height:auto;overflow:visible}
 #poster svg text{font-family:var(--sans);fill:var(--label)}
@@ -325,23 +306,38 @@ body{margin:0}
 #poster .readout .p :is(.lab,.num){color:var(--prob)}
 #poster .readout .r :is(.lab,.num){color:var(--rel)}
 #poster .tip[hidden]{display:none}
+#poster :is(.tip,.build) .readout p{font-size:.875rem}
+#poster :is(.tip,.build) .readout .num{font-size:1.75rem}
+#poster .build .cap{font-size:inherit;line-height:inherit}
+/* narrow panels: the symbol drops under the word in both labels, so the two numbers stay level */
+@media (max-width:36rem){ #poster :is(.tip,.build) .readout .lab .qt{display:table;margin-top:.2rem} }
 /* ---- explanation panels (info card, drug-trial panel): one structure, one heading style */
-#poster .tip,#poster .build{background:var(--surface);border-radius:var(--radius);padding:1.25rem 1.25rem 1.3rem;font-size:.9rem;line-height:1.5}
-#poster .pb+.pb,#poster .intro+.pb{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--rule)}
-#poster .pb>h3{font-size:.8rem;font-weight:650;line-height:1.2;letter-spacing:.01em;color:var(--muted);margin:0 0 .55rem}
+#poster .tip,#poster .build{background:var(--surface);border-radius:var(--radius);padding:1.25rem 1.25rem 1.3rem;font-size:.9375rem;line-height:1.5}
+#poster :is(.tip,.build) p{text-wrap:pretty}
+#poster .pb+.pb{margin-top:1.15rem;padding-top:1.05rem;border-top:1px solid var(--rule)}
+#poster .pb>h3,#poster .pb.fold>summary>h3{font-size:.8125rem;font-weight:650;line-height:1.2;letter-spacing:.01em;color:var(--muted);margin:0 0 .65rem}
+/* the drug trial's arithmetic and "Try this" fold away: the heading is the toggle, a chevron before it */
+#poster .pb.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;min-height:2rem;margin:-.35rem 0;border-radius:4px;color:var(--muted)}
+#poster .pb.fold>summary::-webkit-details-marker{display:none}
+#poster .pb.fold>summary::before{content:"";flex:none;width:.4rem;height:.4rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 .1rem}
+#poster .pb.fold[open]>summary::before{transform:rotate(45deg)}
+#poster .pb.fold>summary>h3{margin:0;color:inherit}
+#poster .pb.fold>summary:hover{color:var(--ink)}
+#poster .pb.fold>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#poster .pb.fold[open]>summary{margin-bottom:.4rem}
+@media (pointer:coarse){ #poster .pb.fold>summary{min-height:44px;margin:-.6rem 0} }
 #poster .intro{margin:0;color:var(--muted)}
-#poster .q{font-size:1.05rem;font-weight:650;line-height:1.35;letter-spacing:-.005em;margin:0}
+#poster .q{font-size:1.0625rem;font-weight:650;line-height:1.35;letter-spacing:-.01em;margin:0;text-wrap:balance}
 #poster .xy{display:grid;grid-template-columns:1.35rem 1fr;gap:.4rem .6rem;align-items:start;margin:.6rem 0 0}
-#poster .xy b{display:grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:6px;background:var(--bg);font-size:.72rem;font-weight:700;margin-top:.05rem}
+#poster .xy b{display:grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:6px;background:var(--bg);font-size:.75rem;font-weight:700;margin-top:.1rem}
 #poster .xy i{font-style:normal;color:var(--muted)}
-#poster .verd{font-weight:700;margin:.8rem 0 .15rem}
+#poster .verd{font-weight:700;margin:.9rem 0 .2rem}
 #poster .bl{margin:0;color:var(--muted)}
 #poster .bl b{color:var(--ink)}
 #poster .shift{margin:.6rem 0 0}
 #poster .pb>h3+.shift{margin-top:0}
 #poster .shift b{font-weight:700;font-variant-numeric:tabular-nums}
 #poster .src{margin:1.1rem 0 0;font-size:.8rem;color:var(--muted)}
-#poster .tools{margin:.15rem 0 0;text-align:right}
 #poster .tip table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:0}
 #poster .tip tr:first-child td{border-top:0}
 #poster .tip td{padding:.2rem .4rem .2rem 0;vertical-align:top;border-top:1px solid var(--rule)}
@@ -368,7 +364,7 @@ body{margin:0}
 #poster :is(.srow,.xscrub) input:focus-visible{outline:none}
 #poster :is(.srow,.xscrub) input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--prob);outline-offset:2px}
 #poster :is(.srow,.xscrub) input:focus-visible::-moz-range-thumb{outline:2px solid var(--prob);outline-offset:2px}
-#poster .srow output{text-align:right;font-variant-numeric:tabular-nums}
+#poster .srow output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 #poster .calc{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:.4rem 0 0}
 /* ---- the docking title: once the header has scrolled away, a slim bar holds the short title and the three parts;
    the part you are reading is marked and a 2px line fills with reading progress */
@@ -802,6 +798,7 @@ body{margin:0}
 @media (max-width:44rem){
   #poster .apread,#poster #xg-read{grid-template-columns:repeat(2,minmax(0,1fr))}
   #poster .apread .who{grid-column:1/-1}
+  #poster .apread{margin-bottom:1.25rem}   /* stacked readouts end on a value line: give the caption room */
 }
 @media (prefers-reduced-motion: no-preference){
   #poster .apchart .marks{transition:opacity .18s ease-out}
@@ -962,7 +959,7 @@ body{margin:0}
   <p class="lede">An interactive explainer of the paper.</p>
   <p class="byline"><span class="nm">Germans Savcisens</span>, <span class="nm">Branden Fitelson</span> and <span class="nm">Tina Eliassi-Rad</span></p>
   <p class="dates"><span>Published <time datetime="2026-12-11">11 Dec 2026</time></span><span>Updated <time datetime="2026-12-11">11 Dec 2026</time></span></p>
-  <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code and data<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   <p class="narrow-note">Designed for a wider screen. On a phone, the game shows 4 of its 10 clues.</p>
   <details class="more abs">
     <summary>Abstract</summary>
@@ -974,24 +971,6 @@ body{margin:0}
     <p>LLMs with more parameters tend to show greater overlap between probability and relevance scores. After accounting for similarities within model families, we find no clear evidence that vocabulary size or the LLMs’ width-to-depth ratio explains this additional overlap.</p>
   </details>
 </header>
-
-<nav class="toc" aria-label="Contents">
-  <details class="more toc-d">
-  <summary>Contents</summary>
-  <ol>
-    <li><a href="#why">Why care how strong an argument is?</a>
-      <ol><li><a href="#theory">Two dimensions of argument strength</a></li>
-          <li><a href="#fig-h">Interactive plot: probability vs. relevance</a></li></ol></li>
-    <li><a href="#llms">What about LLMs?</a>
-      <ol><li><a href="#jeopardy">Interactive: let’s play Jeopardy! with LLMs</a></li></ol></li>
-    <li><a href="#scale">Does it hold across models?</a>
-      <ol><li><a href="#xa-h">Interactive plot: does relevance help tell right from wrong?</a></li>
-          <li><a href="#xg-h">Interactive plot: how much of the remaining gap does relevance close?</a></li></ol></li>
-    <li><a href="#conclusion">Conclusion and limitations</a></li>
-  </ol>
-  <p><a href="#refs">References</a></p>
-  </details>
-</nav>
 
 <!-- part 1: the theory (one section, with "Two dimensions" as its subsection) -->
 <section id="why" aria-labelledby="why-h">
@@ -1052,33 +1031,35 @@ body{margin:0}
     <div class="side">
       <div class="tip" id="tip" aria-live="polite"></div>
       <div id="build" class="build" hidden>
-        <p class="intro">Alostat is a made-up drug and hyperampsies a made-up disease (<a class="cite" href="#ref-savcisens2026">Savcisens and Eliassi-Rad, 2026</a>). A clinical trial tests whether Alostat treats hyperampsies. Set the three numbers below and watch probability and relevance change.</p>
         <div class="pb">
           <h3>Argument</h3>
           <p class="q">The trial is positive. Does that mean Alostat works?</p>
           <div class="xy"><b title="premise">X</b><span><i>(premise)</i> The trial finds that patients on Alostat recover more often than patients on a placebo.</span><b title="conclusion">Y</b><span><i>(conclusion)</i> Alostat is effective for treating hyperampsies.</span></div>
         </div>
+        <details class="pb fold">
+          <summary><h3>Full details</h3></summary>
+          <p class="intro">Alostat is a made-up drug and hyperampsies a made-up disease (<a class="cite" href="#ref-savcisens2026">Savcisens and Eliassi-Rad, 2026</a>). A clinical trial tests whether Alostat treats hyperampsies. Set the three numbers below and watch probability and relevance change.</p>
+        </details>
         <div class="pb">
           <h3>Estimates</h3>
         <div class="srow"><label for="s-t"><b><span class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span></b><small>How likely is Alostat to work, before any trial?</small></label><input type="range" id="s-t" min="0.001" max="0.999" step="0.001"><output id="o-t" for="s-t"></output></div>
         <div class="srow"><label for="s-u"><b><span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span></b><small>If Alostat works, how often does a trial show it?</small></label><input type="range" id="s-u" min="0" max="1" step="0.001"><output id="o-u" for="s-u"></output></div>
         <div class="srow"><label for="s-v"><b><span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span></b><small>If Alostat does nothing, how often does a trial still look positive?</small></label><input type="range" id="s-v" min="0" max="1" step="0.001"><output id="o-v" for="s-v"></output></div>
-          <p class="tools"><button type="button" class="reset" id="reset">Reset to the starting world</button></p>
         </div>
         <div class="pb">
           <h3>Verdict</h3>
           <div id="b-verdict" aria-live="polite"></div>
         </div>
-        <div class="pb">
-          <h3>The arithmetic</h3>
+        <details class="pb fold">
+          <summary><h3>The arithmetic</h3></summary>
           <p class="shift" id="b-shift"></p>
           <p class="calc" id="c-p"></p>
           <p class="calc" id="c-r"></p>
-        </div>
-        <div class="pb">
-          <h3>Try this</h3>
+        </details>
+        <details class="pb fold">
+          <summary><h3>Try this</h3></summary>
           <p class="cap">Make Alostat a long shot by setting <span class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span> to 0.01. The dot slides left, but relevance stays at \(+0.88\). Then make the trial sloppy, so that a useless drug looks positive half the time, \(P(X \mid \neg Y) = 0.5\). Relevance drops to \(+0.23\). Set the last two sliders equal and the trial is worthless. Relevance is 0, whatever the odds.</p>
-        </div>
+        </details>
       </div>
     </div>
   </div>
@@ -1610,7 +1591,6 @@ function drawBuild(){
   ["c-p", "c-r", "b-shift", "b-verdict"].forEach(id => typeset(document.getElementById(id)));
 }
 [[sT, "t"], [sU, "u"], [sV, "v"]].forEach(([s, k]) => s.addEventListener("input", () => { S[k] = +s.value; drawBuild(); }));
-document.getElementById("reset").addEventListener("click", () => { Object.assign(S, TRIAL); drawBuild(); });
 
 // ---------- modes
 function setMode(m){
@@ -2431,16 +2411,6 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { requestAnimationFrame(() => svg.classList.add("in")); io.disconnect(); } }, {threshold:.35});
   io.observe(svg);
 }
-})();
-</script>
-<script>
-// the example argument plays once, when most of it is on screen
-(() => {
-  const a = document.querySelector("#poster .arg");
-  if (!a || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  a.classList.add("armed");
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { a.classList.add("on"); io.disconnect(); } }, {threshold:.6});
-  io.observe(a);
 })();
 </script>
 <script>
