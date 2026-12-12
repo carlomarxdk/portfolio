@@ -29,6 +29,8 @@
     {
       "@type": "Article",
       "@id": "https://savcisens.com/argstr/#article",
+      "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25113921", "url": "https://doi.org/10.5281/zenodo.25113921"},
+      "sameAs": ["https://doi.org/10.5281/zenodo.25113921"],
       "headline": "Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in LLMs",
       "alternativeHeadline": "An interactive explainer of the paper",
       "description": "Interactive explainer: does Bayesian relevance tell sound arguments from unsound ones better than conditional probability in 27 large language models?",
@@ -151,6 +153,11 @@ body{margin:0}
 #poster header .dates time{color:var(--ink);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* "updated" shows only once it differs from the publication date (script at the end of the page) */
 #poster header .dates .upd[hidden]{display:none}
+#poster header .dates .doi{white-space:nowrap}
+@media (max-width:36rem){ #poster header .dates .doi{display:block} #poster header .dates .doi .sep{display:none} }
+#poster header .dates .doi a{color:var(--ink);font-weight:550;font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
+#poster header .dates .doi a:hover{text-decoration-color:var(--ink)}
+#poster header .dates .doi a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
 #poster header .links{display:flex;flex-wrap:wrap;gap:0 1.75rem;font-size:1rem;font-weight:550;margin:.6rem 0 0}
 #poster header .links a{display:inline-flex;align-items:center;gap:.2rem;min-height:2rem}
 #poster header .links svg{width:1em;height:1em;flex:none;color:var(--label);transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s}
@@ -954,7 +961,7 @@ body{margin:0}
   <h1><span class="ttl"><span>Argument Strength</span> <span>at Scale</span></span> <span class="subtitle"><span class="rw">Bayesian Relevance</span> <span class="vs">vs.</span> <span class="pw">Conditional Probability</span> in&nbsp;LLMs</span></h1>
   <p class="lede">An interactive explainer of the paper.</p>
   <p class="byline"><span class="nm">Germans Savcisens</span>, <span class="nm">Branden Fitelson</span> and <span class="nm">Tina Eliassi-Rad</span></p>
-  <p class="dates">Published <time datetime="2026-12-11">11 Dec 2026</time><span class="upd">, updated <time datetime="2026-12-11">11 Dec 2026</time></span></p>
+  <p class="dates">Published <time datetime="2026-12-11">11 Dec 2026</time><span class="upd">, updated <time datetime="2026-12-11">11 Dec 2026</time></span><span class="doi"><span class="sep" aria-hidden="true"> · </span>DOI <a href="https://doi.org/10.5281/zenodo.25113921">10.5281/zenodo.25113921</a></span></p>
   <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   <p class="narrow-note">Designed for a wider screen. On a phone, the game shows 4 of its 10 clues.</p>
   <details class="more abs">
