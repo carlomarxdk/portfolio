@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Argument Strength at Scale</title>
 <meta name="description" content="Interactive explainer: does Bayesian relevance tell sound arguments from unsound ones better than conditional probability in 27 large language models?">
 <link rel="canonical" href="https://savcisens.com/argstr/">
@@ -39,7 +40,7 @@
       "image": {"@type": "ImageObject", "url": "https://savcisens.com/argstr/og.png", "width": 1200, "height": 630},
       "inLanguage": "en",
       "datePublished": "2026-12-11T00:00:00-05:00",
-      "dateModified": "2026-12-11T00:00:00-05:00",
+      "dateModified": "2026-12-12T00:00:00-05:00",
       "learningResourceType": "Interactive explainer",
       "author": [
         {"@id": "https://savcisens.com/#person"},
@@ -144,22 +145,22 @@ body{margin:0}
 #poster h1 .ttl{display:block}
 @media (min-width:40rem){ #poster h1 .ttl>span{white-space:nowrap} }
 #poster h1 .subtitle{display:block;margin-top:.7rem;font-size:clamp(1.25rem,1rem + 1vw,1.75rem);font-weight:500;line-height:1.22;letter-spacing:-.018em;text-wrap:balance}
-#poster h1 .subtitle :is(.rw,.pw){font-weight:650}
+#poster h1 .subtitle :is(.rw,.pw){font-weight:600}
 #poster h1 .subtitle .vs{color:var(--label);font-weight:400}
 #poster header .lede{margin:.5rem 0 0;font-style:italic}
-#poster header p.byline{margin:1.25rem 0 0;font-size:1rem;font-weight:600;line-height:1.45}
+#poster header p.byline{margin:1.25rem 0 0;font-size:1rem;font-weight:400;line-height:1.45}
 #poster header .nm{white-space:nowrap}
 #poster header p.dates{margin:.15rem 0 0;font-size:.9375rem;color:var(--muted);line-height:1.45}
-#poster header .dates time{color:var(--ink);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+#poster header .dates time{color:inherit;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* "updated" shows only once it differs from the publication date (script at the end of the page) */
 #poster header .dates .upd[hidden]{display:none}
 #poster header .dates .doi{white-space:nowrap}
 #poster header .dates .doi .sep{color:color-mix(in srgb,var(--label) 55%,var(--bg));margin:0 .15em}
 @media (max-width:36rem){ #poster header .dates .doi{display:block} #poster header .dates .doi .sep{display:none} }
-#poster header .dates .doi a{color:var(--ink);font-weight:550;font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
+#poster header .dates .doi a{color:inherit;font-weight:400;font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
 #poster header .dates .doi a:hover{text-decoration-color:var(--ink)}
 #poster header .dates .doi a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
-#poster header .links{display:flex;flex-wrap:wrap;gap:0 1.75rem;font-size:1rem;font-weight:550;margin:.6rem 0 0}
+#poster header .links{display:flex;flex-wrap:wrap;gap:0 1.75rem;font-size:1rem;font-weight:500;margin:.9rem 0 0}
 #poster header .links a{display:inline-flex;align-items:center;gap:.2rem;min-height:2rem}
 #poster header .links svg{width:1em;height:1em;flex:none;color:var(--label);transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s}
 #poster header .links a:hover svg{color:var(--ink);transform:translate(2px,-2px)}
@@ -168,18 +169,26 @@ body{margin:0}
 /* part 1 follows the masthead closely: the abstract row already carries air below it */
 #poster section#why{margin-top:1.5rem}
 /* Abstract: a compact disclosure row, no rules */
-#poster header .more.abs{margin:0;padding:0;border:0}
-#poster header .more.abs{margin-top:.75rem}
-#poster header .more.abs>summary{min-height:2.25rem;font-size:1rem;font-weight:600;color:var(--ink);gap:.6rem}
-#poster header .more.abs>summary::before{transition:transform .2s cubic-bezier(.16,1,.3,1)}
-#poster header .more.abs[open]{padding-bottom:.75rem}
-@media (prefers-reduced-motion:reduce){ #poster header .links svg,#poster header .more>summary::before{transition:none} }
+#poster header .abs-t{all:unset;display:inline-flex;align-items:center;gap:.2rem;min-height:2rem;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
+#poster header .abs-t:hover{text-decoration-color:var(--ink)}
+#poster header .abs-t:hover svg{color:var(--ink)}
+#poster header .abs-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
+#poster header .abs-t[aria-expanded="true"] svg{transform:rotate(180deg)}
+#poster header .abs{margin:.25rem 0 0;padding-bottom:.75rem}
+#poster header .abs[hidden]{margin:0;padding:0}
+@media (pointer:coarse){ #poster header :is(.links a,.abs-t){min-height:44px} }
+@media (prefers-reduced-motion:reduce){ #poster header .links svg{transition:none} }
 #poster .links a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
 #poster .links a:hover{text-decoration-color:var(--ink)}
 #poster .links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
 #poster header .abs p{font-size:1rem;line-height:1.6;margin:.6rem 0 0;max-width:none}
 #poster{--dockh:3.25rem}
 #poster :is(section,.jeo,.fig-title,.jstep){scroll-margin-top:calc(var(--dockh) + 1.25rem)}
+/* focus moves by keyboard stop below the fixed dock */
+#poster :is(a,button,input,summary,[tabindex]){scroll-margin-top:calc(var(--dockh) + .75rem)}
+#poster :is(a,button,input,summary,.dot,.mg,.jtile){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#poster .skip{position:absolute;left:1rem;top:-4rem;z-index:60;padding:.5rem .9rem;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+#poster .skip:focus-visible{top:calc(env(safe-area-inset-top,0px) + .75rem);outline:2px solid var(--prob);outline-offset:2px}
 /* a subsection inside a part: no rule, a smaller heading */
 #poster section.sub{border-top:0;margin-top:2.75rem;padding:0}
 #poster .subh{font-weight:700;font-size:clamp(1.375rem,1.1rem + .8vw,1.75rem);line-height:1.18;letter-spacing:-.02em;margin:0 0 1rem;text-wrap:balance}
@@ -217,7 +226,7 @@ body{margin:0}
 
 /* definitions */
 /* the example argument: static, except the dotted thread that carries "therefore" from premise to conclusion */
-#poster .arg{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem minmax(0,1fr);grid-template-rows:auto 1.5rem auto auto;margin:1.5rem auto 2.25rem;max-width:44rem}
+#poster .arg{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem minmax(0,1fr);grid-template-rows:auto 1.5rem auto auto;margin:2rem auto;max-width:44rem}
 #poster .arg .an{grid-row:1;font-size:.9375rem;color:var(--muted);text-align:center;line-height:1.3}
 #poster .arg .an{position:relative}
 #poster .arg .an .as{font-size:1.375rem;color:var(--ink)}
@@ -243,7 +252,7 @@ body{margin:0}
   #poster .arg .ath i{animation:argflow .9s linear infinite}
 }
 @keyframes argflow{to{background-position:9px 50%}}
-#poster .defs{display:grid;gap:.75rem;margin:1.5rem 0 1.75rem}
+#poster .defs{display:grid;gap:.75rem;margin:2rem 0}
 #poster .def{display:grid;grid-template-columns:minmax(0,max-content) minmax(12rem,1fr);gap:.4rem 1.5rem;align-items:center;padding:.75rem 0 .75rem 1.25rem;border-left:4px solid var(--prob)}
 #poster .def+.def{border-left-color:var(--rel)}
 /* wider than phones the two definitions share one set of columns, so both formulas end and both texts start at the same x */
@@ -262,7 +271,7 @@ body{margin:0}
 /* mode switch */
 /* figure header: title + how-to on the left, a small mode switch on the right */
 #poster .fig-head{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem 1.5rem}
-#poster .fig-title{font-size:clamp(1.25rem,1rem + .8vw,1.5rem);font-weight:650;letter-spacing:-.015em;line-height:1.2;margin:0 0 .35rem;text-wrap:balance}
+#poster .fig-title{font-size:clamp(1.1875rem,1.05rem + .4vw,1.3125rem);font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0 0 .35rem;text-wrap:balance}
 #poster .hint{font-size:.92rem;color:var(--muted);margin:0}
 #poster .modes{display:inline-flex;gap:.15rem;padding:.2rem;border-radius:999px;background:var(--surface)}
 #poster .modes button{font:inherit;font-size:.82rem;font-weight:500;background:none;border:0;border-radius:999px;
@@ -292,7 +301,8 @@ body{margin:0}
 #poster svg text{font-family:var(--sans);fill:var(--label)}
 #poster .dot{cursor:pointer;outline:none}
 @media (prefers-reduced-motion: no-preference){ #poster .dot{transition:opacity .15s ease} }
-#poster .dot:focus-visible .ring{stroke:var(--prob);stroke-width:2}
+#poster #map .dot:focus-visible{outline:none}   /* a round point takes a round focus ring, not a box */
+#poster #map .halo.foc{stroke:var(--prob);stroke-width:2}
 #poster .key{display:inline-block;width:.65rem;height:.65rem;background:var(--ink);vertical-align:-.02rem;margin-right:.3rem}
 #poster .key.c{border-radius:50%}
 #poster .cap{font-size:.92rem;color:var(--muted);line-height:1.5}
@@ -318,16 +328,16 @@ body{margin:0}
 /* narrow panels: the symbol drops under the word in both labels, so the two numbers stay level */
 @media (max-width:36rem){ #poster :is(.tip,.build) .readout .lab .qt{display:table;margin-top:.2rem} }
 /* ---- explanation panels (info card, drug-trial panel): one structure, one heading style */
-#poster .tip,#poster .build{background:var(--surface);border-radius:var(--radius);padding:1.25rem 1.25rem 1.3rem;font-size:.9375rem;line-height:1.5}
+#poster .tip,#poster .build{background:var(--surface);border-radius:var(--radius);padding:1.25rem;font-size:.9375rem;line-height:1.5}
 #poster :is(.tip,.build) p{text-wrap:pretty}
 #poster .pb+.pb{margin-top:1.15rem;padding-top:1.05rem;border-top:1px solid var(--rule)}
-#poster .pb>h3,#poster .pb.fold>summary>h3{font-size:.8125rem;font-weight:650;line-height:1.2;letter-spacing:.01em;color:var(--muted);margin:0 0 .65rem}
+#poster .pb>h5,#poster .pb.fold>summary>.sh{font-size:.8125rem;font-weight:600;line-height:1.2;letter-spacing:.01em;color:var(--muted);margin:0 0 .65rem}
 /* the drug trial's arithmetic and "Try this" fold away: the heading is the toggle, a chevron before it */
 #poster .pb.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;min-height:2rem;margin:-.35rem 0;border-radius:4px;color:var(--muted)}
 #poster .pb.fold>summary::-webkit-details-marker{display:none}
 #poster .pb.fold>summary::before{content:"";flex:none;width:.4rem;height:.4rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 .1rem}
 #poster .pb.fold[open]>summary::before{transform:rotate(45deg)}
-#poster .pb.fold>summary>h3{margin:0;color:inherit}
+#poster .pb.fold>summary>.sh{margin:0;color:inherit}
 #poster .pb.fold>summary:hover{color:var(--ink)}
 #poster .pb.fold>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #poster .pb.fold[open]>summary{margin-bottom:.4rem}
@@ -341,7 +351,7 @@ body{margin:0}
 #poster .bl{margin:0;color:var(--muted)}
 #poster .bl b{color:var(--ink)}
 #poster .shift{margin:.6rem 0 0}
-#poster .pb>h3+.shift{margin-top:0}
+#poster .pb>h5+.shift{margin-top:0}
 #poster .shift b{font-weight:700;font-variant-numeric:tabular-nums}
 #poster .src{margin:1.1rem 0 0;font-size:.8rem;color:var(--muted)}
 #poster .tip table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:0}
@@ -418,7 +428,7 @@ body{margin:0}
 #poster .refs li:target{background:var(--bg)}
 @media (prefers-reduced-motion: no-preference){ #poster .refs li:target{animation:refin 1.6s cubic-bezier(.16,1,.3,1)} }
 @keyframes refin{from{background:color-mix(in srgb,var(--ink) 10%,var(--bg))}}
-#poster #conclusion .subh{margin-top:2.25rem}
+#poster #conclusion .subh{margin-top:2.75rem}
 #poster .lims{margin:0 0 1rem;padding-left:1.25rem}
 #poster .lims li{margin:0 0 .6rem}
 @media (min-width:64rem){ #poster .lims li{font-size:1.1875rem} }
@@ -426,6 +436,7 @@ body{margin:0}
 #poster .back:hover{color:var(--ink)}
 #poster .narrow-note{font-size:.8125rem;line-height:1.45;color:var(--muted);margin:.25rem 0 .75rem;max-width:34em}
 @media (min-width:36.01rem){ #poster .narrow-note{display:none} }
+#poster .fig-head .narrow-note{margin:.6rem 0 0}
 #poster .back svg{display:inline-block;width:1em;height:1em;flex:none;overflow:visible}
 #poster .back:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
 #poster .comments h2{margin-bottom:1.25rem}
@@ -454,7 +465,7 @@ body{margin:0}
 /* each part's number, set like the game's step numerals: in the left margin on desktop, beside the heading below that */
 #poster h2:has(.pn){display:flow-root}
 #poster h2 .pn{float:left;display:flex;flex-direction:column-reverse;align-items:center;margin:.08em .65rem 0 0;text-align:center;font-weight:300;font-size:1.5em;line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#poster h2 .pn small{display:block;font-size:.75rem;font-weight:650;letter-spacing:0;color:var(--muted);line-height:1;margin:.3rem 0 0}
+#poster h2 .pn small{display:block;font-size:.75rem;font-weight:600;letter-spacing:0;color:var(--muted);line-height:1;margin:.3rem 0 0}
 @media (max-width:36rem){
   /* phones: "Part 1" on its own line above the heading */
   #poster h2 .pn{float:none;flex-direction:row;align-items:baseline;gap:.25em;margin:0 0 .5rem;font-size:.75rem;font-weight:650;letter-spacing:0;line-height:1;color:var(--muted)}
@@ -475,7 +486,7 @@ body{margin:0}
 #poster :is(.jeo,.xfig)>.fig-head .hint{font-size:1.0625rem;line-height:1.65;color:var(--ink);max-width:40em}
 @media (min-width:64rem){#poster :is(.jeo,.xfig)>.fig-head .hint{font-size:1.1875rem}}
 #poster .j-model{white-space:nowrap}
-#poster .jeo>.fig-head{display:block;margin:0 0 1.75rem}
+#poster .jeo>.fig-head{display:block;margin:0 0 1.25rem}
 #poster .key.c.h{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
 
 /* steps: a numbered rail joins them, so the page reads as one sequence */
@@ -485,10 +496,10 @@ body{margin:0}
 #poster .jstep.last{padding-bottom:0}
 #poster .jstep.last::before{display:none}
 #poster .jn{display:block;padding-top:.4625rem;font-size:3.5rem;font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-#poster .jn small{display:block;font-size:.75rem;font-weight:650;letter-spacing:0;color:var(--muted);margin-top:.35rem}
+#poster .jn small{display:block;font-size:.75rem;font-weight:600;letter-spacing:0;color:var(--muted);margin-top:.35rem}
 #poster .jstep.done .jn{color:var(--label)}
 #poster .jbody{min-width:0}
-#poster .jstep h4{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin:.4rem 0 .3rem}
+#poster .jstep h4{font-size:1.15rem;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:.4rem 0 .3rem;text-wrap:balance}
 #poster .jlead{font-size:.95rem;color:var(--muted);margin:0 0 1.1rem;max-width:46em}
 #poster .jcols{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 /* the game's buttons are plates of the board's own material: flat Ink, the board tiles' 10px corners, and the step they open
@@ -510,17 +521,20 @@ body{margin:0}
 
 /* step 1: the board */
 #poster .jboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(10rem,40%),1fr));gap:.5rem;margin:0;padding:0;list-style:none}
-#poster .jtile{font:inherit;font-size:var(--j-card);line-height:1.35;text-align:left;width:100%;height:100%;
-  display:flex;flex-direction:column;justify-content:space-between;gap:.45rem;border:0;cursor:pointer;
-  background:var(--ink);color:var(--bg);min-height:5.5rem;padding:.85rem .95rem;border-radius:10px;
-  transition:background .2s,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
-#poster .jtile:hover{background:var(--ink-hover);transform:translateY(-1px)}
+#poster .jtile{font:inherit;font-size:var(--j-card);line-height:1.35;text-align:left;text-wrap:pretty;width:100%;height:100%;
+  display:flex;flex-direction:column;justify-content:flex-start;border:0;cursor:pointer;
+  background:var(--ink);color:var(--bg);min-height:5.5rem;padding:.875rem 1rem;border-radius:10px;
+  transition:background-color .2s,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
+/* hover only where a pointer hovers: on touch a tapped tile would keep the hover shade */
+@media (hover:hover){ #poster .jtile:hover{background:var(--ink-hover)} }
+@media (hover:hover) and (prefers-reduced-motion: no-preference){ #poster .jtile:hover{transform:translateY(-1px)} }
+/* press: the tile settles back down under the finger, so the click registers before the reveal */
+@media (prefers-reduced-motion: no-preference){ #poster .jtile:active{transform:translateY(1px);transition-duration:.06s} }
 #poster .jtile:focus-visible{outline:2px solid var(--prob);outline-offset:3px}
 #poster .jtile[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:var(--lift),inset 0 0 0 2px var(--ink);transform:none}
 #poster .jtile[aria-pressed="true"] mark{color:var(--ink)}
 @media (min-width:62.5rem){ #poster .jboard{grid-template-columns:repeat(5,minmax(0,1fr))} }
 #poster .jtile mark{background:none;color:var(--bg);font-weight:650}
-#poster .jtile .res{font-size:.76rem;color:var(--muted)}
 
 /* prompt card */
 /* one box: header, then the turns split by hairlines. The score is not part of the prompt: it sits in the margin */
@@ -601,11 +615,11 @@ body{margin:0}
   #poster .eqn .katex{font-size:.82em}
 }
 
-/* Jeopardy type scale: 1.2rem step titles, 1rem reading text, .9375rem card text, .8125rem labels */
+/* Jeopardy type scale: 1.1875rem step titles, 1rem reading text, .9375rem card text, .8125rem labels */
 #poster .jeo{--j-body:1rem;--j-card:.9375rem;--j-small:.8125rem}
-#poster .jstep h4{font-size:1.25rem;margin-top:.45rem}
+#poster .jstep h4{font-size:1.1875rem;margin-top:.45rem}
 #poster .jlead{font-size:var(--j-body);line-height:1.55;margin-bottom:1.25rem}
-#poster .jtile .res,#poster .ph,#poster .turn .who,#poster .pnote,#poster .readout .lab,#poster .jnum .lab{font-size:var(--j-small)}
+#poster .ph,#poster .turn .who,#poster .pnote,#poster .readout .lab,#poster .jnum .lab{font-size:var(--j-small)}
 #poster .turn p,#poster .jcard,#poster .jnum p,#poster .readout p{font-size:var(--j-card)}
 #poster .truth{font-size:var(--j-body)}
 #poster .jeo .cap{font-size:var(--j-small)}
@@ -713,7 +727,6 @@ body{margin:0}
 #poster .jlink path.qb{stroke:var(--nq)}
 #poster .jlink circle.qb{fill:var(--nq)}
 /* ---------- across models: two figures driven by one size scrubber */
-#poster .xfig{margin-top:2.25rem;margin-bottom:1.75rem}
 #poster .xfig>.fig-head{display:block;margin:0 0 1.25rem}
 #poster .xfig svg{display:block;width:100%;height:auto;overflow:visible}
 #poster .xfig svg text{font-family:var(--sans);fill:var(--muted)}
@@ -723,7 +736,7 @@ body{margin:0}
 /* the page closes on the paper itself: a ruled end-matter row, the link in display weight over its full citation,
    with the header's up-right arrow. Type and rules, not a button */
 #poster .cta{margin:2.5rem 0 0;max-width:none}
-#poster .ctab{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.5rem;row-gap:.35rem;align-items:center;padding:1.25rem 0 1.3rem;
+#poster .ctab{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.5rem;row-gap:.35rem;align-items:center;padding:1.25rem 0;
   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
 #poster .ctab .ct{grid-column:1;font-size:clamp(1.375rem,1.1rem + .8vw,1.75rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,var(--ink) 20%,transparent)}
@@ -787,7 +800,7 @@ body{margin:0}
 #poster .gapchart .dot .hit{fill:transparent}
 #poster .gapchart .dot .mk{fill:var(--ink);stroke:var(--bg);stroke-width:2}
 #poster .gapchart .dot:focus-visible .hit{stroke:var(--ink);stroke-width:2}
-#poster .apread{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:1rem 1.5rem;align-items:start;margin:1rem 0 .5rem;min-height:5.5rem}
+#poster .apread{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:1rem 1.5rem;align-items:start;margin:1rem 0 1.25rem;min-height:5.5rem}
 #poster .apread .who b{display:block;font-size:1.125rem;font-weight:650;letter-spacing:-.01em;line-height:1.25}
 #poster .apread .who span{display:block;text-wrap:balance;font-size:.8125rem;color:var(--muted);line-height:1.4;margin-top:.15rem}
 #poster .apread .who em{display:block;font-style:normal;font-size:.8125rem;font-weight:650;margin-top:.2rem}
@@ -877,19 +890,20 @@ body{margin:0}
 /* step 1: the board is a game board (dark tiles you press); the reveal is typeset on the page, not boxed */
 #poster .jtile.played:not([aria-pressed="true"]){background:var(--label);color:var(--bg)}
 #poster .jtile.played:not([aria-pressed="true"]) mark{color:var(--bg)}
-#poster .jtile.played:not([aria-pressed="true"]):hover{background:var(--label-hover)}
-#poster .jreveal{display:grid;gap:3px;margin:1.25rem 0 0;border-radius:var(--radius);overflow:hidden}
+@media (hover:hover){ #poster .jtile.played:not([aria-pressed="true"]):hover{background:var(--label-hover)} }
+#poster .jreveal{display:grid;gap:3px;margin:1.75rem 0 0;perspective:900px;border-radius:var(--radius);overflow:hidden}
 #poster .jreveal[hidden]{display:none}
 @media (min-width:48rem){ #poster .jreveal{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(10rem,auto)} }
-#poster .jreveal > div{padding:1rem 1.2rem 1.1rem;background:var(--surface)}
+#poster .jreveal > div{padding:1rem 1.25rem;background:var(--surface)}
 #poster .jreveal .lab{display:block;font-size:var(--j-small);font-weight:650;color:var(--muted);margin-bottom:.3rem}
 #poster .jreveal p{margin:0;font-size:var(--j-card);line-height:1.4}
 #poster .jreveal .ans{font-size:1.25rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
 /* the clue: the board tile, turned over */
-#poster .jreveal .rc{background:var(--ink);color:var(--bg)}
-#poster .jreveal .rc .lab{color:rgba(255,255,255,.72)}
+/* the picked clue is shown light, like the answer: only the tiles above (the choices) are ink */
+#poster .jreveal .rc{background:var(--surface);color:var(--ink)}
+#poster .jreveal .rc .lab{color:var(--muted)}
 #poster .jreveal .rc p{font-size:var(--j-body);line-height:1.45}
-#poster .jreveal .rc b{font-weight:700;color:var(--bg);box-shadow:inset 0 -.12em 0 rgba(255,255,255,.35)}
+#poster .jreveal .rc b{font-weight:700;color:var(--ink);box-shadow:inset 0 -.12em 0 color-mix(in srgb,var(--ink) 30%,transparent)}
 /* the candidate: plain, the thing being judged */
 #poster .jreveal .ry{background:var(--surface)}
 #poster .jreveal .ry .ans{font-size:1.5rem;letter-spacing:-.015em}
@@ -907,6 +921,8 @@ body{margin:0}
 @media (prefers-reduced-motion: no-preference){
   #poster .jreveal.fresh .ans{animation:jfill .3s cubic-bezier(.16,1,.3,1)}
   #poster .jreveal.fresh .rt .ans{animation-delay:.08s;animation-fill-mode:backwards}
+  #poster .jreveal.fresh .rt{transform-origin:50% 0;animation:jturn .5s cubic-bezier(.16,1,.3,1) .12s backwards}
+  @keyframes jturn{from{transform:rotateX(-80deg);opacity:0}to{transform:none;opacity:1}}
 }
 #poster .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #poster .jstep h4:focus{outline:none}
@@ -918,13 +934,13 @@ body{margin:0}
   #poster .jstep.fold .jchange{display:inline-flex;align-items:center;min-height:40px;grid-column:1 / -1;justify-self:stretch;padding:0 1.2rem;background:var(--surface)}
 }
 /* right or wrong call: a quiet tint plus an icon and words, so colour is never the only signal */
-#poster .jcall{display:flex;align-items:flex-start;gap:.55rem;margin:1.1rem 0 0;padding:.6rem .85rem;border-radius:10px;font-size:var(--j-card);line-height:1.45;max-width:none}
+#poster .jcall{display:flex;align-items:flex-start;gap:.55rem;margin:1rem 0 0;padding:.625rem .875rem;border-radius:10px;font-size:var(--j-card);line-height:1.45;max-width:none}
 #poster .jcall svg{flex:none;width:1rem;height:1rem;margin-top:.15rem}
 #poster .jcall.ok{background:var(--ok-tint);color:var(--ok)}
 #poster .jcall.bad{background:var(--bad-tint);color:var(--bad)}
 #poster .jcall b{font-weight:650}
 #poster #j-s4 .readout .num{font-size:1.75rem}   /* the same size as every other score in the game */
-#poster .readout.vs .jcall{margin:.5rem 0 0;padding:.35rem .65rem;display:inline-flex;align-items:center}
+#poster .readout.vs .jcall{margin:.5rem 0 0;padding:.375rem .625rem;display:inline-flex;align-items:center}
 #poster .readout.vs .jcall svg{margin-top:0}
 /* step 4: the two scores as reading blocks side by side, like steps 2 and 3 (no panel, a 4px edge in each score's colour) */
 #poster #j-s4 .jcard.vsw{background:none;padding:0;border-radius:0}
@@ -944,13 +960,14 @@ body{margin:0}
 </head>
 <body>
 <div id="poster">
+<a class="skip" href="#why">Skip to content</a>
 <nav class="dock" id="dock" aria-label="Page sections" inert>
   <div class="dock-in">
     <a class="dock-t" href="#top">Argument Strength at Scale</a>
     <ol>
       <li><a href="#why" data-part="why" aria-label="Part 1: Why care how strong an argument is?"><b>1</b><span>Why care</span></a></li>
       <li><a href="#llms" data-part="llms" aria-label="Part 2: What about LLMs?"><b>2</b><span>What about LLMs?</span></a></li>
-      <li><a href="#scale" data-part="scale" aria-label="Part 3: Does it hold across models?"><b>3</b><span>Across models</span></a></li>
+      <li><a href="#scale" data-part="scale" aria-label="Part 3: Does it hold across LLMs?"><b>3</b><span>Across models</span></a></li>
       <li><a href="#conclusion" data-part="conclusion" aria-label="Part 4: Conclusion and limitations"><b>4</b><span>Conclusion</span></a></li>
     </ol>
   </div>
@@ -963,17 +980,15 @@ body{margin:0}
   <p class="lede">An interactive explainer of the paper.</p>
   <p class="byline"><span class="nm">Germans Savcisens</span>, <span class="nm">Branden Fitelson</span> and <span class="nm">Tina Eliassi-Rad</span></p>
   <p class="dates">Published <time datetime="2026-12-11">11 Dec 2026</time><span class="upd">, updated <time datetime="2026-12-11">11 Dec 2026</time></span><span class="doi"><span class="sep" aria-hidden="true"> | </span>DOI <a href="https://doi.org/10.5281/zenodo.25113921">10.5281/zenodo.25113921</a></span></p>
-  <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-  <p class="narrow-note">Designed for a wider screen. On a phone, the game shows 4 of its 10 clues.</p>
-  <details class="more abs">
-    <summary>Abstract</summary>
-    <p>Given an input <i>X</i>, a large language model (LLM) outputs the probability <span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span> that an output <i>Y</i> will follow. An LLM uses such probabilities to generate text, and a user may interpret a high probability as confidence that the output is correct. Yet <span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span> can be high even when <i>X</i> <i>is not relevant to</i> the truth of <i>Y</i>.</p>
-    <p>Confirmation theory treats probability and relevance as two dimensions of argument strength. We adapt a relevance measure for LLMs and ask two questions: (1) Does the relevance score <span class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span> distinguish sound arguments (viz., arguments with true completed sentences) from unsound ones better than probability? (2) How much overlap and absorption is there between probability and relevance (with respect to this task of separating sound from unsound arguments)?</p>
-    <p>We answer these questions using 27 instruction-tuned LLMs from six families, ranging from 135 million to 72 billion parameters, and templated arguments built from PopQA.</p>
+  <p class="links"><a href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/carlomarxdk/argument-strength-at-scale">Code<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="abs-t" aria-expanded="false" aria-controls="abstract">Abstract<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
+  <div class="abs" id="abstract" role="region" aria-label="Abstract" hidden="until-found">
+    <p>Given an input <i>X</i>, a large language model (LLM) outputs the probability <span translate="no" class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span> that an output <i>Y</i> will follow. An LLM uses such probabilities to generate text, and a user may interpret a high probability as confidence that the output is correct. Yet <span translate="no" class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span> can be high even when <i>X</i> <i>is not relevant to</i> the truth of <i>Y</i>.</p>
+    <p>Confirmation theory treats probability and relevance as two dimensions of argument strength. We adapt a relevance measure for LLMs and ask two questions: (1) Does the relevance score <span translate="no" class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span> distinguish sound arguments (viz., arguments with true completed sentences) from unsound ones better than probability? (2) How much overlap and absorption is there between probability and relevance (with respect to this task of separating sound from unsound arguments)?</p>
+    <p>We answer these questions using 27 instruction-tuned LLMs from six families, ranging from 135&nbsp;million to 72&nbsp;billion parameters, and templated arguments built from PopQA.</p>
     <p>First, relevance distinguishes sound from unsound arguments better than probability alone in 26 of 27 LLMs (significantly in 22). The gap is largest among models with fewer than 2 billion total parameters, where average precision is 0.78 for relevance and 0.67 for probability. Among LLMs with more than 13 billion parameters, the gap averages 0.03.</p>
     <p>Second, in LLMs with fewer than 2 billion total parameters, probability captures about 23% of what relevance explains about whether an argument is sound. In LLMs with more than 13 billion parameters, that figure rises to 50%.</p>
     <p>LLMs with more parameters tend to show greater overlap between probability and relevance scores. After accounting for similarities within model families, we find no clear evidence that vocabulary size or the LLMs’ width-to-depth ratio explains this additional overlap.</p>
-  </details>
+  </div>
 </header>
 
 <!-- part 1: the theory (one section, with "Two dimensions" as its subsection) -->
@@ -998,7 +1013,7 @@ body{margin:0}
     <p class="ast ast-y">There is a fire.</p>
     <p class="anote">Hearing the beep is our evidence that there is a fire: it makes a fire more probable than it was before.</p>
   </figure>
-  <p><a class="cite" href="#ref-fitelson2026">Fitelson (2026)</a> proposes rating an argument on two coordinates. Both are built from the same three numbers: how likely \(Y\) is to begin with, <span class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span>, and how expected the premise is if \(Y\) is true, <span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span>, or false, <span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span>.</p>
+  <p><a class="cite" href="#ref-fitelson2026">Fitelson (2026)</a> proposes rating an argument on two coordinates. Both are built from the same three numbers: how likely \(Y\) is to begin with, <span translate="no" class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span>, and how expected the premise is if \(Y\) is true, <span translate="no" class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span>, or false, <span translate="no" class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span>.</p>
 
   <div class="defs">
     <div class="def">
@@ -1016,7 +1031,7 @@ body{margin:0}
   <div class="fig" role="group" aria-labelledby="fig-h">
     <div class="fig-head">
       <div>
-        <h3 class="fig-title" id="fig-h">Interactive plot: probability vs. relevance</h3>
+        <h4 class="fig-title" id="fig-h">Interactive plot: probability vs. relevance</h4>
         <p class="hint" id="fig-hint"><span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see the argument and its numbers.</p>
       </div>
       <div class="modes" role="group" aria-label="Plot mode">
@@ -1036,33 +1051,33 @@ body{margin:0}
       <div class="tip" id="tip" aria-live="polite"></div>
       <div id="build" class="build" hidden>
         <div class="pb">
-          <h3>Argument</h3>
+          <h5>Argument</h5>
           <p class="q">The trial is positive. Does that mean Alostat works?</p>
           <div class="xy"><b title="premise">X</b><span><i>(premise)</i> The trial finds that patients on Alostat recover more often than patients on a placebo.</span><b title="conclusion">Y</b><span><i>(conclusion)</i> Alostat is effective for treating hyperampsies.</span></div>
         </div>
         <details class="pb fold">
-          <summary><h3>Full details</h3></summary>
+          <summary><span class="sh">Full details</span></summary>
           <p class="intro">Alostat is a made-up drug and hyperampsies a made-up disease (<a class="cite" href="#ref-savcisens2026">Savcisens and Eliassi-Rad, 2026</a>). A clinical trial tests whether Alostat treats hyperampsies. Set the three numbers below and watch probability and relevance change.</p>
         </details>
         <div class="pb">
-          <h3>Estimates</h3>
-        <div class="srow"><label for="s-t"><b><span class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span></b><small>How likely is Alostat to work, before any trial?</small></label><input type="range" id="s-t" min="0.001" max="0.999" step="0.001"><output id="o-t" for="s-t"></output></div>
-        <div class="srow"><label for="s-u"><b><span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span></b><small>If Alostat works, how often does a trial show it?</small></label><input type="range" id="s-u" min="0" max="1" step="0.001"><output id="o-u" for="s-u"></output></div>
-        <div class="srow"><label for="s-v"><b><span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span></b><small>If Alostat does nothing, how often does a trial still look positive?</small></label><input type="range" id="s-v" min="0" max="1" step="0.001"><output id="o-v" for="s-v"></output></div>
+          <h5>Estimates</h5>
+        <div class="srow"><label for="s-t"><b><span translate="no" class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span></b><small>How likely is Alostat to work, before any trial?</small></label><input type="range" id="s-t" min="0.001" max="0.999" step="0.001"><output id="o-t" for="s-t"></output></div>
+        <div class="srow"><label for="s-u"><b><span translate="no" class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span></b><small>If Alostat works, how often does a trial show it?</small></label><input type="range" id="s-u" min="0" max="1" step="0.001"><output id="o-u" for="s-u"></output></div>
+        <div class="srow"><label for="s-v"><b><span translate="no" class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span></b><small>If Alostat does nothing, how often does a trial still look positive?</small></label><input type="range" id="s-v" min="0" max="1" step="0.001"><output id="o-v" for="s-v"></output></div>
         </div>
         <div class="pb">
-          <h3>Verdict</h3>
+          <h5>Verdict</h5>
           <div id="b-verdict" aria-live="polite"></div>
         </div>
         <details class="pb fold">
-          <summary><h3>The arithmetic</h3></summary>
+          <summary><span class="sh">The arithmetic</span></summary>
           <p class="shift" id="b-shift"></p>
           <p class="calc" id="c-p"></p>
           <p class="calc" id="c-r"></p>
         </details>
         <details class="pb fold">
-          <summary><h3>Try this</h3></summary>
-          <p class="cap">Make Alostat a long shot by setting <span class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span> to 0.01. The dot slides left, but relevance stays at \(+0.88\). Then make the trial sloppy, so that a useless drug looks positive half the time, \(P(X \mid \neg Y) = 0.5\). Relevance drops to \(+0.23\). Set the last two sliders equal and the trial is worthless. Relevance is 0, whatever the odds.</p>
+          <summary><span class="sh">Try this</span></summary>
+          <p class="cap">Make Alostat a long shot by setting <span translate="no" class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span> to 0.01. The dot slides left, but relevance stays at \(+0.88\). Then make the trial sloppy, so that a useless drug looks positive half the time, \(P(X \mid \neg Y) = 0.5\). Relevance drops to \(+0.23\). Set the last two sliders equal and the trial is worthless. Relevance is 0, whatever the odds.</p>
         </details>
       </div>
     </div>
@@ -1076,13 +1091,14 @@ body{margin:0}
   <h2 id="llm-h"><span class="pn" aria-hidden="true"><small>Part</small>2</span><span class="sr-only">Part 2: </span>What about LLMs?</h2>
   <p>A language model works with one coordinate. It gives every possible continuation a probability and generates text from those probabilities; relevance plays no direct role. We ask whether relevance, computed from the same model, tells correct answers from incorrect ones better than probability does, or whether probability already carries that information.</p>
   <p><b>How do we study this?</b> We play Jeopardy! with an LLM. In Jeopardy!, players get a clue and must give the answer, phrased as a question. Our clues come from PopQA (<a class="cite" href="#ref-mallen2023">Mallen et al., 2023</a>), a dataset of facts such as who wrote a book or directed a film. Each clue comes with a candidate answer: either the correct one, or an answer taken from another fact of the same type.</p>
-  <p>The clue is the premise \(X\) and the answer is the conclusion \(Y\). The model gives the probability coordinate directly, <span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span>. Relevance needs two likelihoods. Reversing the prompt gives <span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span>; for <span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span> we swap in other answers. The game shows how.</p>
+  <p>The clue is the premise \(X\) and the answer is the conclusion \(Y\). The model gives the probability coordinate directly, <span translate="no" class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span>. Relevance needs two likelihoods. Reversing the prompt gives <span translate="no" class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span>; for <span translate="no" class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span> we swap in other answers. The game shows how.</p>
 
   <div class="jeo" id="jeopardy" role="group" aria-labelledby="j-h">
     <p class="sr-only" id="j-sr" aria-live="polite"></p>
     <div class="fig-head">
       <h3 class="fig-title" id="j-h">Interactive: let’s play Jeopardy! with LLMs</h3>
-      <p class="hint">Each clue comes with a candidate answer, correct or not. Can <span class="j-model"></span>’s scores tell which? Pick a clue, score the answer’s probability, then its relevance, then compare.</p>
+      <p class="hint">Each clue comes with a candidate answer, correct or not. Can <span class="j-model" translate="no"></span>’s scores tell which? Pick a clue, score the answer’s probability, then its relevance, then compare.</p>
+      <p class="narrow-note">Designed for a wider screen. On a phone, the game shows 4 of its 10 clues.</p>
     </div>
 
     <div class="jstep" id="j-s1">
@@ -1102,7 +1118,7 @@ body{margin:0}
       <span class="jn" aria-hidden="true">2<small>of 4</small></span>
       <div class="jbody">
         <h4 tabindex="-1">Probability: can it tell whether the answer is correct?</h4>
-        <p class="jlead">One prompt: the model reads the clue, and we record how probable it finds the answer, <span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span>. Is that score more typical of correct answers or of incorrect ones?</p>
+        <p class="jlead">One prompt: the model reads the clue, and we record how probable it finds the answer, <span translate="no" class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span>. Is that score more typical of correct answers or of incorrect ones?</p>
         <div class="jcols">
           <div class="pwrap" id="j-prompt"></div>
           <div class="jcard" id="j-p1"></div>
@@ -1113,20 +1129,20 @@ body{margin:0}
 
     <div class="jstep" id="j-s3" hidden>
       <span class="jn" aria-hidden="true">3<small>of 4</small></span>
-      <div class="jbody" style="top: 0px;">
+      <div class="jbody">
         <h4 tabindex="-1">Relevance: does the clue point to this answer more than to others?</h4>
         <p class="jlead">Relevance turns the prompt around: the user names an answer, and the model replies with the clue’s subject. Each prompt gives one number, the probability of that reply. Relevance compares the candidate’s number with the average over other answers.</p>
         <div class="rsec" id="j-secA">
-          <div class="rsh"><b>Likelihood <span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span></b><small>One prompt, naming the candidate answer \(Y\).</small></div>
+          <div class="rsh"><b>Likelihood <span translate="no" class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span></b><small>One prompt, naming the candidate answer \(Y\).</small></div>
           <div class="rrow"><div id="j-me"></div><div class="jnum jxy" id="j-mesum"></div></div>
         </div>
         <div class="rsec" id="j-secB">
-          <div class="rsh"><b>Likelihood under other answers <span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span></b><small>One prompt for each of <span id="j-nB">50</span> other answers of the same type, standing in for “not \(Y\)”. Darker tiles mark more probable replies. <span class="act"><span class="ptr">Click a tile</span><span class="tch">Tap a tile</span></span> to read its prompt.</small></div>
+          <div class="rsh"><b>Likelihood under other answers <span translate="no" class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span></b><small>One prompt for each of <span id="j-nB">50</span> other answers of the same type, standing in for “not \(Y\)”. Darker tiles mark more probable replies. <span class="act"><span class="ptr">Click a tile</span><span class="tch">Tap a tile</span></span> to read its prompt.</small></div>
           <div class="rrow"><div class="pgrid" id="j-grid" role="list"></div>
             <div class="avgcol"><div class="jnum jxn" id="j-tray"><span class="lab obj">Average of all <span id="j-nB2">50</span></span><span class="num" id="j-trayv"></span><p>The reply’s probability, averaged over the prompts on the left.</p></div></div></div>
         </div>
         <div class="rsec" id="j-secC">
-          <div class="rsh"><b>Relevance <span class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span></b><small>The two likelihoods above, plugged into the relevance formula.</small></div>
+          <div class="rsh"><b>Relevance <span translate="no" class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span></b><small>The two likelihoods above, plugged into the relevance formula.</small></div>
           <div class="jcard" id="j-p2"></div>
         </div>
         <div class="jnext"><button type="button" class="go" id="j-go3"><span class="gn" aria-hidden="true">4</span><span class="gl">Next: Compare the two</span><svg class="dn" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -1148,7 +1164,7 @@ body{margin:0}
 <!-- part 3 -->
 <section id="scale" aria-labelledby="sc-h">
   <h2 id="sc-h"><span class="pn" aria-hidden="true"><small>Part</small>3</span><span class="sr-only">Part 3: </span>Does it hold across LLMs?</h2>
-  <p>The game used one LLM and ten hand-picked clues. To test the two scores properly, we ran the same prompts on 27 LLMs from six families, from 135 million to 72 billion parameters, and scored every held-out argument: <span id="x-n"></span> per model. We ask two questions.</p>
+  <p>The game used one LLM and ten hand-picked clues. To test the two scores properly, we ran the same prompts on 27 LLMs from six families, from 135&nbsp;million to 72&nbsp;billion parameters, and scored every held-out argument: <span id="x-n"></span> per model. We ask two questions.</p>
   <p><b>First: does relevance tell correct answers from incorrect ones better than probability?</b></p>
 
   <div class="xfig apfig" id="xa" role="group" aria-labelledby="xa-h">
@@ -1156,7 +1172,7 @@ body{margin:0}
       <h3 class="fig-title" id="xa-h">Interactive plot: does relevance help tell right from wrong?</h3>
       <p class="hint">Average precision measures how well a score ranks correct answers above incorrect ones: 1 is perfect, and a random order gives about 0.5. <span class="act"><span class="ptr">Hover over a model, or click it,</span><span class="tch">Tap a model</span></span> to see its numbers.</p>
     </div>
-    <p class="aplegend" aria-hidden="true"><span class="li"><span class="k kp"></span><span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span></span> <span class="li"><span class="k kr"></span><span class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span></span> <span class="li"><span class="k kb"></span><span><b>Both</b>, a logistic fit on P and R</span></span></p>
+    <p class="aplegend" aria-hidden="true"><span class="li"><span class="k kp"></span><span translate="no" class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span></span> <span class="li"><span class="k kr"></span><span translate="no" class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span></span> <span class="li"><span class="k kb"></span><span><b>Both</b>, a logistic fit on P and R</span></span></p>
     <div class="apwrap"><svg class="apchart" id="xa-chart" role="group" aria-label="Average precision of probability, relevance and both, for 27 models in six families"></svg></div>
     <div class="apread" id="xa-read" aria-live="polite"></div>
     <p class="cap" id="xa-cap"></p>
@@ -1186,7 +1202,7 @@ body{margin:0}
   <h3 class="subh">Limitations</h3>
   <ul class="lims">
     <li><b>One kind of argument.</b> Every argument is a short, templated fact from PopQA. We did not test open-ended answers, multi-step reasoning or long generations.</li>
-    <li><b>Relevance is estimated.</b> <span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span> comes from a reversed prompt with its own template, and <span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span> from a plain average over at most 50 sampled answers. An LLM’s probabilities need not obey Bayes’ rule across prompts, so our score approximates the relevance of Part 1.</li>
+    <li><b>Relevance is estimated.</b> <span translate="no" class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span> comes from a reversed prompt with its own template, and <span translate="no" class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span> from a plain average over at most 50 sampled answers. An LLM’s probabilities need not obey Bayes’ rule across prompts, so our score approximates the relevance of Part 1.</li>
     <li><b>Size trends are associations.</b> Bigger models also differ in training data and recipe, and 27 models cannot separate these from size.</li>
   </ul>
   <p class="cta"><a class="ctab" href="https://www.alphaxiv.org/abs/2612.12407"><span class="ct">Read the full paper</span><span class="cs">Savcisens, Fitelson and Eliassi-Rad (2026). <i>Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models.</i> arXiv:2612.12407</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
@@ -1204,6 +1220,7 @@ body{margin:0}
     data-reactions-enabled="1"
     data-emit-metadata="0"
     data-input-position="bottom"
+    data-loading="lazy"
     data-theme="noborder_light"
     data-lang="en"
     crossorigin="anonymous"
@@ -1229,6 +1246,27 @@ body{margin:0}
 </main>
 </div>
 
+<script>
+// Shareable state: each interactive part keeps its setting in the query string, so a link reopens it.
+// Writes are debounced and use replaceState, so dragging a slider adds no history entries.
+window.urlState = (() => {
+  const start = new URLSearchParams(location.search);
+  let pending = {}, t = 0;
+  return {
+    get: k => start.get(k),
+    set(patch){
+      Object.assign(pending, patch); clearTimeout(t);
+      t = setTimeout(() => {
+        const u = new URLSearchParams(location.search);
+        for (const [k, v] of Object.entries(pending)) v == null ? u.delete(k) : u.set(k, v);
+        pending = {};
+        const qs = u.toString();
+        history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      }, 250);
+    }
+  };
+})();
+</script>
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/katex/auto-render.min.js"></script>
 <script>
@@ -1238,14 +1276,15 @@ body{margin:0}
 // \pw{…} / \rw{…} colour a term as probability / relevance.
 const MACROS = {"\\pw": "\\htmlClass{pw}{#1}", "\\rw": "\\htmlClass{rw}{#1}", "\\qw": "\\htmlClass{qw}{#1}", "\\nw": "\\htmlClass{nw}{#1}", "\\yw": "\\htmlClass{yw}{#1}"};
 // in text and labels the four quantities (and the prior) are plain words with a faint highlight in their colour, not maths
-const QT = {p:'<span class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span>', q:'<span class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span>',
-            n:'<span class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span>', r:'<span class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span>', y:'<span class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span>'};
+const QT = {p:'<span translate="no" class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span>', q:'<span translate="no" class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span>',
+            n:'<span translate="no" class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span>', r:'<span translate="no" class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span>', y:'<span translate="no" class="qt qy"><b class="qn">P</b>(<i>Y</i>)</span>'};
 const KOPT = {throwOnError:false, macros:MACROS, trust:ctx => ctx.command === "\\htmlClass", strict:false};
 function typeset(node){
   if (window.renderMathInElement) renderMathInElement(node, {...KOPT,
     delimiters:[{left:"\\[", right:"\\]", display:true}, {left:"\\(", right:"\\)", display:false}]});
   // P and R are the two scores' names, set upright like Pr; the variables (X, Y) stay italic
   node.querySelectorAll(".katex .mathnormal").forEach(m => { if (m.textContent === "P" || m.textContent === "R") m.classList.add("up"); });
+  node.querySelectorAll(".katex").forEach(k => k.setAttribute("translate", "no"));   // browser translation garbles formulas
 }
 const texNum = s => String(s).replace(/^\+/, "{+}").replace("−", "{-}").replace("undefined", "\\text{undefined}");
 const NS = "http://www.w3.org/2000/svg";
@@ -1408,6 +1447,7 @@ function sizeMarker(m, big){
 
 // ---------- map geometry (viewBox follows the container width, so text stays at its CSS size)
 const M = {l:46, r:16, t:16, b:46};
+const INSET = 16;   // data area inset inside the grey plot: a point at P = 0 or 1, R = ±1 stays whole, halo ring included
 function geom(){
   // The plotting area is square (IW = IH). If that would be taller than ~75% of the window,
   // the whole map shrinks (narrower, not squashed).
@@ -1418,7 +1458,7 @@ function geom(){
   const maxIn = Math.max(240, Math.round(window.innerHeight*.75) - M.t - M.b);
   const IW = Math.min(avail - M.l - M.r, maxIn), IH = IW;
   const W = IW + M.l + M.r, H = IH + M.t + M.b;
-  return {W, H, IW, IH, narrow: W < 420, X: p => M.l + p*IW, Y: r => M.t + (1-r)/2*IH};
+  return {W, H, IW, IH, narrow: W < 420, X: p => M.l + INSET + p*(IW - 2*INSET), Y: r => M.t + INSET + (1-r)/2*(IH - 2*INSET)};
 }
 function frame(svg, G){
   svg.replaceChildren();
@@ -1428,24 +1468,28 @@ function frame(svg, G){
   pin.style.width = matchMedia("(min-width:62.5rem)").matches ? G.W + "px" : "";
   const g = el("g", {}, svg), X = G.X, Y = G.Y;
   el("rect", {x:M.l, y:M.t, width:G.IW, height:G.IH, rx:6, style:"fill:var(--surface)", stroke:"none"}, g);
-  el("rect", {x:X(.5), y:M.t, width:G.IW/2, height:G.IH/2, style:"fill:color-mix(in srgb,var(--ink) 6%,var(--surface))"}, g);   // Strong quadrant: neutral, since blue means probability
+  const STRONG = "color-mix(in srgb,var(--ink) 6%,var(--surface))";
+  el("rect", {x:X(.5), y:M.t, width:M.l+G.IW-X(.5), height:Y(0)-M.t, style:`fill:${STRONG}`}, g);   // Strong quadrant: neutral, since blue means probability
   el("line", {x1:X(.5), x2:X(.5), y1:M.t, y2:M.t+G.IH, stroke:css("--rule"), "stroke-dasharray":"3 3"}, g);
   el("line", {x1:M.l, x2:M.l+G.IW, y1:Y(0), y2:Y(0), stroke:css("--label"), "stroke-width":1}, g);
   // quadrant names sit at the inner corners, next to the centre cross
   // name + two description lines per quadrant, stacked away from the centre cross
   const Q = [[-1, -1, "Mixed", "improbable &", "relevant"], [1, -1, "Strong", "probable &", "relevant"],
              [-1,  1, "Weak", "improbable &", "negatively relevant"], [1, 1, "Mixed", "probable &", "negatively relevant"]];
+  // labels get a halo in the fill under them, so a guide line passing behind never cuts through the words
+  g.qlab = el("g", {"pointer-events":"none", "stroke-width":6, "stroke-linejoin":"round", "paint-order":"stroke"}, g);
   Q.forEach(([sx, sy, name, sub1, sub2]) => {
     const x = X(.5) + sx*10, anchor = sx < 0 ? "end" : "start";
     const y1 = Y(0) + (sy < 0 ? (G.narrow ? -10 : -38) : 20);
-    el("text", {x, y:y1, "text-anchor":anchor, "font-size":13, "font-weight":500, style:`fill:${css("--ink")}`}, g, name);
+    const q = el("g", {style:`stroke:${sx > 0 && sy < 0 ? STRONG : "var(--surface)"}`}, g.qlab);
+    el("text", {x, y:y1, "text-anchor":anchor, "font-size":13, "font-weight":500, style:`fill:${css("--ink")}`}, q, name);
     if (!G.narrow){
-      el("text", {x, y:y1 + 14, "text-anchor":anchor, "font-size":11.5}, g, sub1);
-      el("text", {x, y:y1 + 28, "text-anchor":anchor, "font-size":11.5}, g, sub2);
+      el("text", {x, y:y1 + 14, "text-anchor":anchor, "font-size":11.5}, q, sub1);
+      el("text", {x, y:y1 + 28, "text-anchor":anchor, "font-size":11.5}, q, sub2);
     }
   });
-  [-1, 0, 1].forEach(r => el("text", {x:M.l-8, y:Y(r)+4, "text-anchor":"end", "font-size":13}, g, r === 0 ? "0" : r > 0 ? "+1" : "−1"));
-  [[0,"0"], [.5,"½"], [1,"1"]].forEach(([p, s]) => el("text", {x:X(p), y:M.t+G.IH+17, "text-anchor":"middle", "font-size":13}, g, s));
+  [-1, 0, 1].forEach(r => el("text", {class:"tk", "data-ax":"r", x:M.l-8, y:Y(r)+4, "text-anchor":"end", "font-size":13}, g, r === 0 ? "0" : r > 0 ? "+1" : "−1"));
+  [[0,"0"], [.5,"½"], [1,"1"]].forEach(([p, s]) => el("text", {class:"tk", "data-ax":"p", x:X(p), y:M.t+G.IH+17, "text-anchor":"middle", "font-size":13}, g, s));
   el("text", {x:M.l+G.IW/2, y:G.H-6, "text-anchor":"middle", "font-size":14, style:`fill:${css("--prob")}`}, g).innerHTML = `Probability <tspan font-weight="700">P</tspan>(<tspan font-style="italic">Y</tspan> | <tspan font-style="italic">X</tspan>)`;
   el("text", {x:14, y:M.t+G.IH/2, "text-anchor":"middle", "font-size":14, transform:`rotate(-90 14 ${M.t+G.IH/2})`, style:`fill:${css("--rel")}`}, g).innerHTML = `Relevance <tspan font-weight="700">R</tspan>(<tspan font-style="italic">Y</tspan>, <tspan font-style="italic">X</tspan>)`;
   return g;
@@ -1460,6 +1504,7 @@ const svg = document.getElementById("map"), tip = document.getElementById("tip")
 function drawExamples(){
   const G = S.G = geom(), g = frame(svg, G);
   S.hlUnder = el("g", {"pointer-events":"none"}, g);            // guide lines to the axes, drawn under the dots
+  g.insertBefore(S.hlUnder, g.qlab);                            // …and under the quadrant labels
   EX.forEach(e => {
     const x = G.X(e.p), y = G.Y(e.r);
     const d = el("g", {class:"dot", tabindex:0, role:"button", "data-id":e.id,
@@ -1468,10 +1513,10 @@ function drawExamples(){
     marker(d, e, x, y, S.shown === e.id, {class:"ring", fill:css("--ink"), stroke:css("--bg"), "stroke-width":2});
     d.addEventListener("pointerenter", () => show(e.id));
     d.addEventListener("pointerleave", () => { if (S.pinned !== e.id) S.pinned ? show(S.pinned) : hide(); });
-    d.addEventListener("click", ev => { ev.stopPropagation(); S.pinned = S.pinned === e.id ? null : e.id; S.pinned ? show(e.id) : hide(); });
+    d.addEventListener("click", ev => { ev.stopPropagation(); S.pinned = S.pinned === e.id ? null : e.id; S.pinned ? show(e.id) : hide(); urlState.set({ex:S.pinned}); });
     d.addEventListener("keydown", ev => {   // the dot is a button: Enter and Space pin it, like a click
       if (ev.key !== "Enter" && ev.key !== " ") return;
-      ev.preventDefault(); S.pinned = S.pinned === e.id ? null : e.id; S.pinned ? show(e.id) : hide();
+      ev.preventDefault(); S.pinned = S.pinned === e.id ? null : e.id; S.pinned ? show(e.id) : hide(); urlState.set({ex:S.pinned});
     });
     d.addEventListener("focus", () => show(e.id));
     d.addEventListener("blur", () => { if (S.pinned !== e.id) S.pinned ? show(S.pinned) : hide(); });
@@ -1482,16 +1527,22 @@ function drawExamples(){
   show(S.shown || S.pinned || DEFAULT);
 }
 // Value tags on the axes, where tick labels sit: P below the x axis, R left of the y axis.
-// A background box covers any tick label underneath. later=true defers the tag until after the dot is drawn.
+// A tick label the tag would touch is hidden, never half covered. later=true defers the tag until after the dot is drawn.
 function axisTags(parent, G, x, y, p, r, later=false){
   const put = () => {
-    const tag = (tx, ty, anchor, text, color) => {
+    const ticks = [...svg.querySelectorAll(".tk")];
+    ticks.forEach(t => t.style.visibility = "");
+    const tag = (tx, ty, anchor, text, color, ax) => {
       const box = el("rect", {fill:css("--bg")}, parent);
       const t = el("text", {x:tx, y:ty, "text-anchor":anchor, "font-size":12, "font-weight":700, style:`fill:${css(color)}`}, parent, text);
       const b = t.getBBox(); box.setAttribute("x", b.x-3); box.setAttribute("y", b.y-1); box.setAttribute("width", b.width+6); box.setAttribute("height", b.height+2);
+      ticks.filter(k => k.dataset.ax === ax).forEach(k => {
+        const c = k.getBBox(), pad = 12;
+        if (c.x < b.x+b.width+pad && b.x < c.x+c.width+pad && c.y < b.y+b.height+pad && b.y < c.y+c.height+pad) k.style.visibility = "hidden";
+      });
     };
-    tag(clamp(x, M.l+12, M.l+G.IW-12), M.t+G.IH+17, "middle", fmtP(p), "--prob");
-    tag(M.l-8, clamp(y+4, M.t+8, M.t+G.IH+4), "end", fmtR(r), "--rel");
+    tag(clamp(x, M.l+12, M.l+G.IW-12), M.t+G.IH+17, "middle", fmtP(p), "--prob", "p");
+    tag(M.l-8, clamp(y+4, M.t+8, M.t+G.IH+4), "end", fmtR(r), "--rel", "r");
   };
   later ? queueMicrotask(put) : put();
 }
@@ -1504,7 +1555,8 @@ function highlight(e){
   el("line", {x1:x, x2:x, y1:y, y2:bottom, stroke:css("--prob"), "stroke-width":1.2, "stroke-dasharray":"3 3"}, S.hlUnder);
   el("line", {x1:M.l, x2:x, y1:y, y2:y, stroke:css("--rel"), "stroke-width":1.2, "stroke-dasharray":"3 3"}, S.hlUnder);
   axisTags(S.hlOver, G, x, y, e.p, e.r);
-  el("circle", {cx:x, cy:y, r:16, fill:"none", stroke:css("--ink"), "stroke-width":1.5}, S.hlOver);
+  const f = document.activeElement, foc = f?.matches?.("#map .dot:focus-visible") && f.dataset.id === e.id;   // blue only on the keyboard-focused point, not one under the mouse
+  el("circle", {class:foc ? "halo foc" : "halo", cx:x, cy:y, r:16, fill:"none", stroke:css("--ink"), "stroke-width":1.5}, S.hlOver);
 }
 // The two scores side by side: label, value, and what each score says in words.
 function readout(p, r, ps, rs){
@@ -1521,12 +1573,12 @@ function show(id){
   highlight(e);
   const val = i => e.f ? `\\(${e.f[i].replace(/^(\d+)\/(\d+)$/, "\\tfrac{$1}{$2}")}\\)` : n3([e.t, e.u, e.v][i]);
   tip.innerHTML =
-    `<div class="pb"><h3>Argument</h3><p class="q">${e.q}</p>` +
+    `<div class="pb"><h5>Argument</h5><p class="q">${e.q}</p>` +
     `<div class="xy"><b title="premise">X</b><span><i>(premise)</i> ${e.X}</span><b title="conclusion">Y</b><span><i>(conclusion)</i> ${e.Y}</span></div></div>` +
-    `<div class="pb"><h3>Verdict</h3>` + readout(e.p, e.r, e.ps, e.rs) +
+    `<div class="pb"><h5>Verdict</h5>` + readout(e.p, e.r, e.ps, e.rs) +
     `<p class="verd">${cardVerdict(e.p, e.r)}</p>` +
     `<p class="bl"><b>${agree(e.p, e.r) ? "They agree." : "They disagree."}</b> ${e.bl}</p></div>` +
-    `<details class="pb fold nums"${S.numsOpen ? " open" : ""}><summary><h3>The numbers behind it</h3></summary>` +
+    `<details class="pb fold nums"${S.numsOpen ? " open" : ""}><summary><span class="sh">The numbers behind it</span></summary>` +
     `<table><tr><td>${QT.y}</td><td>${val(0)}</td><td>${e.g[0]}</td></tr>` +
     `<tr><td>${QT.q}</td><td>${val(1)}</td><td>${e.g[1]}</td></tr>` +
     `<tr><td>${QT.n}</td><td>${val(2)}</td><td>${e.g[2]}</td></tr></table>` +
@@ -1537,8 +1589,8 @@ function show(id){
   tip.hidden = false;
 }
 function hide(){ show(S.pinned || DEFAULT); }   // fall back to the pinned or default card
-svg.addEventListener("click", () => { if (S.mode === "ex"){ S.pinned = null; hide(); } });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && S.mode === "ex"){ S.pinned = null; hide(); } });
+svg.addEventListener("click", () => { if (S.mode === "ex"){ S.pinned = null; hide(); urlState.set({ex:null}); } });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && S.mode === "ex"){ S.pinned = null; hide(); urlState.set({ex:null}); } });
 
 // ---------- build mode
 const sT = document.getElementById("s-t"), sU = document.getElementById("s-u"), sV = document.getElementById("s-v");
@@ -1576,8 +1628,10 @@ function drawBuild(){
     const x = G.X(p), y = G.Y(r);
     el("line", {x1:x, x2:x, y1:y, y2:M.t+G.IH, stroke:css("--prob"), "stroke-dasharray":"3 3"}, g);
     el("line", {x1:M.l, x2:x, y1:y, y2:y, stroke:css("--rel"), "stroke-dasharray":"3 3"}, g);
+    g.appendChild(g.qlab);                                       // quadrant labels over the guides
     axisTags(g, G, x, y, p, r, true);
-    el("circle", {cx:x, cy:y, r:8, fill:css("--ink"), stroke:css("--bg"), "stroke-width":2}, g);
+    el("circle", {cx:x, cy:y, r:9, fill:css("--ink"), stroke:css("--bg"), "stroke-width":2}, g);   // same as the viewed example: 1.5× dot…
+    el("circle", {class:"halo", cx:x, cy:y, r:16, fill:"none", stroke:css("--ink"), "stroke-width":1.5}, g);   // …with its ring
   }
   sT.value = S.t; sU.value = S.u; sV.value = S.v;
   [sT, sU, sV].forEach(s => s.style.setProperty("--pct", ((s.value - s.min) / (s.max - s.min) * 100) + "%"));
@@ -1594,7 +1648,17 @@ function drawBuild(){
     `<p class="bl">${T.agree === null ? "" : `<b>${T.agree ? "They agree." : "They disagree."}</b> `}${T.bl}</p>`;
   ["c-p", "c-r", "b-shift", "b-verdict"].forEach(id => typeset(document.getElementById(id)));
 }
-[[sT, "t"], [sU, "u"], [sV, "v"]].forEach(([s, k]) => s.addEventListener("input", () => { S[k] = +s.value; drawBuild(); }));
+const trialUrl = () => ({py:n3(S.t), pxy:n3(S.u), pxn:n3(S.v)});
+[[sT, "t"], [sU, "u"], [sV, "v"]].forEach(([s, k]) => s.addEventListener("input", () => { S[k] = +s.value; drawBuild(); urlState.set(trialUrl()); }));
+// the sliders run in steps of 0.001, too fine for the keyboard: arrows move 0.01, Shift+arrow and PageUp/PageDown 0.1
+[sT, sU, sV].forEach(s => s.addEventListener("keydown", e => {
+  const d = {ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1, PageUp:10, PageDown:-10}[e.key];
+  if (!d) return;
+  e.preventDefault();
+  const v = +s.value + d * (e.shiftKey ? .1 : .01);
+  s.value = Math.min(+s.max, Math.max(+s.min, Math.round(v * 1000) / 1000));
+  s.dispatchEvent(new Event("input"));
+}));
 
 // ---------- modes
 function setMode(m){
@@ -1611,13 +1675,23 @@ function setMode(m){
   S.pinned = null; S.shown = null; tip.hidden = true;
   if (m === "build") drawBuild(); else drawExamples();
 }
-document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => {
+  setMode(b.dataset.mode);
+  urlState.set(b.dataset.mode === "build" ? {plot:"build", ex:null, ...trialUrl()} : {plot:null, py:null, pxy:null, pxn:null});
+}));
 
 const render = () => S.mode === "ex" ? drawExamples() : drawBuild();
 let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
 if (document.fonts) document.fonts.ready.then(render);
 typeset(document.getElementById("theory"));
-setMode("ex");
+{ // reopen the state a shared link carries: ?plot=build&py=…&pxy=…&pxn=…, or ?ex=<example id>
+  const num = (k, lo, hi) => { const v = parseFloat(urlState.get(k)); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null; };
+  const t = num("py", .001, .999), u = num("pxy", 0, 1), v = num("pxn", 0, 1);
+  if (t != null) S.t = t; if (u != null) S.u = u; if (v != null) S.v = v;
+  setMode(urlState.get("plot") === "build" ? "build" : "ex");
+  const ex = urlState.get("ex");
+  if (S.mode === "ex" && byId(ex)) { S.pinned = ex; show(ex); }
+}
 </script>
 
 <script id="results-data" type="application/json">
@@ -1820,7 +1894,7 @@ function board(){
   b.replaceChildren();
   J.examples.forEach((t, i) => {
     if (!SHOWN.has(i)) return;
-    const li = h("li"), btn = h("button", "jtile"), q = h("span", "jq"), res = h("span", "res");
+    const li = h("li"), btn = h("button", "jtile"), q = h("span", "jq");
     btn.type = "button";
     btn.dataset.i = i;
     btn.setAttribute("aria-pressed", String(i === JS.cur));
@@ -1830,9 +1904,11 @@ function board(){
     btn.setAttribute("aria-label", clueText(t) + (JS.compared[t.id] ? ` Picked: ${t.y}, ${t.sound ? "correct" : "incorrect"}.` : ""));
     btn.addEventListener("click", () => {
       pick(i);
+      urlState.set({clue:i + 1, step:null});
       const again = document.querySelector(`#j-board .jtile[data-i="${i}"]`);   // board() rebuilt the tiles: keep focus on the same one
       if (again) again.focus({preventScroll:true});
-      // no scroll here: the reader stays on the clue and its candidate answer; only "Next" moves the page
+      // bring the clue, answer and truth to the middle of the screen, unless they already sit there; the board stays just above
+      centre($("j-pick"));
       const t = J.examples[i];
       say(`Candidate answer: ${t.y}. ${t.sound ? "Correct" : "Incorrect"}.`);
     });
@@ -2177,6 +2253,12 @@ function render(entering){
   if (JS.stage >= 2) step3(t);
   if (JS.stage >= 3) step4(t);
 }
+// Scroll so a node's centre sits mid-screen, but only when it is outside the middle half of the window (or cut off).
+function centre(node){
+  const r = node.getBoundingClientRect(), mid = (r.top + r.bottom) / 2;
+  if (r.top >= 80 && r.bottom <= innerHeight - 16 && mid > innerHeight * .25 && mid < innerHeight * .75) return;
+  window.scrollBy({top:mid - innerHeight / 2, behavior:reduce() ? "auto" : "smooth"});
+}
 // Scroll so the step's top sits just under the dock. The target is computed, not left to scrollIntoView,
 // and re-checked after the step's entrance settles, so content that grows above it cannot push the page past it.
 function reveal(node){
@@ -2196,11 +2278,12 @@ function reveal(node){
   }, 700);
 }
 const focusStep = id => document.querySelector(`#${id} h4`).focus({preventScroll:true});
-$("j-go1").addEventListener("click", () => { advance(1); focusStep("j-s2"); requestAnimationFrame(() => reveal($("j-s2"))); say("Step 2: probability."); });
-$("j-go2").addEventListener("click", () => { advance(2); focusStep("j-s3"); requestAnimationFrame(() => reveal($("j-s3"))); say("Step 3: relevance."); });
-$("j-go3").addEventListener("click", () => { advance(3); focusStep("j-s4"); requestAnimationFrame(() => reveal($("j-s4"))); say(`Step 4: compare. ${$("j-vs").querySelector(".jwhy").textContent}`); });
+$("j-go1").addEventListener("click", () => { advance(1); urlState.set({step:2}); focusStep("j-s2"); requestAnimationFrame(() => reveal($("j-s2"))); say("Step 2: probability."); });
+$("j-go2").addEventListener("click", () => { advance(2); urlState.set({step:3}); focusStep("j-s3"); requestAnimationFrame(() => reveal($("j-s3"))); say("Step 3: relevance."); });
+$("j-go3").addEventListener("click", () => { advance(3); urlState.set({step:4}); focusStep("j-s4"); requestAnimationFrame(() => reveal($("j-s4"))); say(`Step 4: compare. ${$("j-vs").querySelector(".jwhy").textContent}`); });
 $("j-again").addEventListener("click", () => {
   Object.assign(JS, {cur:null, stage:0, k:1});          // keep which clues were played; start the flow again
+  urlState.set({clue:null, step:null});
   render(0);
   reveal($("j-s1"));
   const first = document.querySelector("#j-board .jtile");
@@ -2211,6 +2294,13 @@ let sayT;
 function say(text, wait = 0){ clearTimeout(sayT); sayT = setTimeout(() => { $("j-sr").textContent = text; }, wait); }
 
 document.querySelectorAll(".j-model").forEach(n => n.textContent = J.model);
+// a shared link reopens a clue at a step: ?clue=<1-based clue number>&step=<1–4>
+const LINKED = (() => {
+  const c = parseInt(urlState.get("clue"), 10) - 1;
+  if (!J.examples[c]) return null;
+  SHOWN.add(c);
+  return {c, st:Math.min(4, Math.max(1, parseInt(urlState.get("step"), 10) || 1)) - 1};
+})();
 {
   const n = JSON.parse(document.getElementById("results-data").textContent).n_holdout.toLocaleString("en-US"), c = J.calib.P;   // the paper's held-out count, as in Part 3
   $("j-rule").textContent = `How the board was built. ${SHOWN.size < J.examples.length ? `On a phone, the board shows ${SHOWN.size} of the ${J.examples.length} clues: the first, plus ${SHOWN.size - 1} drawn at random. ` : ""}The ${J.examples.length} clues are clear, natural-reading cases hand-picked from ${n} held-out arguments scored by ${J.model}. They over-represent disagreements on purpose, so the board is not an accuracy estimate. ` +
@@ -2218,6 +2308,7 @@ document.querySelectorAll(".j-model").forEach(n => n.textContent = J.model);
 }
 typeset(document.getElementById("llms"));
 render();
+if (LINKED) pick(LINKED.c, LINKED.st);
 window.jPreview = (i, stage) => { pick(i, stage); };   // used by preview screenshots
 })();
 </script>
@@ -2291,7 +2382,7 @@ function draw(){
     const i = +g.dataset.i;
     g.addEventListener("pointerenter", () => show(i));
     g.addEventListener("focus", () => show(i));
-    g.addEventListener("click", () => { S.pin = S.pin === i ? null : i; show(i); });
+    g.addEventListener("click", () => { S.pin = S.pin === i ? null : i; show(i); urlState.set({model:S.pin == null ? null : M[S.pin].name}); });
     g.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.dispatchEvent(new Event("click")); }
     });
@@ -2309,7 +2400,7 @@ function mark(){
   svg.classList.toggle("has-on", i != null);
   svg.querySelectorAll(".mg").forEach(g => g.classList.toggle("on", +g.dataset.i === M.indexOf(m)));   // at rest the game's model is marked, without dimming the rest
   read.innerHTML =
-    `<div class="who"><b>${m.name}</b><span>${m.params_b.toFixed(m.params_b < 1 ? 2 : 1)} billion total parameters</span>` +
+    `<div class="who"><b translate="no">${m.name}</b><span>${m.params_b.toFixed(m.params_b < 1 ? 2 : 1)} billion total parameters</span>` +
     (m === game ? `<em>The model from the game</em>` : "") + `</div>` +
     `<div class="v p"><span class="lab">${QT.p}</span><span class="num">${f2(m.ap_p[0])}</span><small>${ci(m.ap_p)}</small></div>` +
     `<div class="v r"><span class="lab">${QT.r}</span><span class="num">${f2(m.ap_r[0])}</span><small>${ci(m.ap_r)}</small></div>` +
@@ -2352,7 +2443,7 @@ function gapShow(m, active){
     d.querySelector(".mk").setAttribute("r", o === m ? 7 : 5);
   });
   gread.innerHTML =
-    `<div class="who"><b>${m.name}</b><span>${m.params_b.toFixed(m.params_b < 1 ? 2 : 1)} billion total parameters</span>` +
+    `<div class="who"><b translate="no">${m.name}</b><span>${m.params_b.toFixed(m.params_b < 1 ? 2 : 1)} billion total parameters</span>` +
     (m === game ? `<em>The model from the game</em>` : "") + `</div>` +
     `<div class="v p"><span class="lab">AP for ${QT.p}</span><span class="num">${f2(m.ap_p[0])}</span><small>${ci(m.ap_p)}</small></div>` +
     `<div class="v b"><span class="lab">AP for Both</span><span class="num">${f2(m.ap_pr[0])}</span><small>${ci(m.ap_pr)}</small></div>` +
@@ -2386,7 +2477,7 @@ function drawGap(){
     d.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") gapOff(); });
     d.addEventListener("focus", () => gapOn(mm));
     d.addEventListener("blur", gapOff);
-    d.addEventListener("click", e => { e.stopPropagation(); G.pin = G.pin === mm ? null : mm; G.pin ? gapOn(mm) : gapOff(); });
+    d.addEventListener("click", e => { e.stopPropagation(); G.pin = G.pin === mm ? null : mm; G.pin ? gapOn(mm) : gapOff(); urlState.set({gap:G.pin ? G.pin.name : null}); });
     d.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); d.dispatchEvent(new Event("click")); } });
   });
   // one tab stop, dots in order of size (left to right): the pinned model, else the model from the game
@@ -2396,8 +2487,8 @@ function drawGap(){
   el("text", {x:m.l + iw / 2, y:H - 5, "text-anchor":"middle", "font-size":14}, gsvg, "Total parameters (billions, log scale)");
   gapOff();
 }
-document.addEventListener("click", e => { if (G.pin && !e.target.closest("#xg-chart .dot")) { G.pin = null; gapOff(); } });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && G.pin) { G.pin = null; gapOff(); } });
+document.addEventListener("click", e => { if (G.pin && !e.target.closest("#xg-chart .dot")) { G.pin = null; gapOff(); urlState.set({gap:null}); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && G.pin) { G.pin = null; gapOff(); urlState.set({gap:null}); } });
 {
   const mean = (ms, f) => ms.reduce((a, m) => a + f(m), 0) / ms.length;
   const small = M.filter(m => m.params_b < 2), large = M.filter(m => m.params_b > 13), hr = X.trends.headroom;
@@ -2412,6 +2503,10 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && G.pin) { G
     `The paper finds no detectable trend with size (Table&nbsp;A11, <i>p</i>&nbsp;=&nbsp;${hr.p.toFixed(2)}). In every model tested, relevance brings a unique contribution that the probability score does not capture.`;
 }
 
+{ // a shared link reopens a pinned model: ?model=<name> (average precision), ?gap=<name> (gap closed)
+  const a = M.findIndex(m => m.name === urlState.get("model")); if (a >= 0) S.pin = a;
+  const g = M.find(m => m.name === urlState.get("gap")); if (g) G.pin = g;
+}
 draw(); drawGap();
 let rw = svg.parentNode.clientWidth;
 new ResizeObserver(() => { const w = svg.parentNode.clientWidth; if (Math.abs(w - rw) > 4) { rw = w; draw(); drawGap(); } }).observe(svg.parentNode);
@@ -2421,6 +2516,26 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { requestAnimationFrame(() => svg.classList.add("in")); io.disconnect(); } }, {threshold:.35});
   io.observe(svg);
 }
+})();
+</script>
+<script>
+// a shared link with state but no #hash: bring the part that holds the state into view, once fonts and math have settled
+(() => {
+  if (location.hash || !location.search) return;
+  const target = [["clue", "jeopardy"], ["model", "xa"], ["gap", "xg"], ["plot", "fig-h"], ["ex", "fig-h"]].find(([k]) => urlState.get(k) != null);
+  if (!target) return;
+  const go = () => { const n = document.getElementById(target[1]); if (n) n.scrollIntoView({block:"start"}); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(go));
+})();
+</script>
+<script>
+// the abstract: a button in the header's action row opens the text below it; find-in-page opens it too
+(() => {
+  const t = document.querySelector("#poster header .abs-t"), a = document.getElementById("abstract");
+  if (!t || !a) return;
+  const set = open => { t.setAttribute("aria-expanded", String(open)); open ? a.removeAttribute("hidden") : a.setAttribute("hidden", "until-found"); };
+  t.addEventListener("click", () => set(t.getAttribute("aria-expanded") !== "true"));
+  a.addEventListener("beforematch", () => t.setAttribute("aria-expanded", "true"));
 })();
 </script>
 <script>
