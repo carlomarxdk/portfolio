@@ -23,3 +23,6 @@ package-lock.json
 .claude/settings.json
 .impeccable/config.json
 CLAUDE.md
+
+# Impeccable critique snapshots (would be published from static/)
+static/argstr/.impeccable/

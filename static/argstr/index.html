@@ -209,13 +209,14 @@
     <div class="plot" id="plot">
       <div class="plot-in" id="plot-in">
         <svg id="map" role="group" aria-label="Map of argument strength. Horizontal axis: probability P(Y | X), from 0 to 1. Vertical axis: relevance R(Y, X), from −1 to +1."></svg>
+        <p class="map-mini" id="map-mini" hidden></p>
         <div id="ex-panel">
           <p class="cap" id="fig-cap"></p>
         </div>
       </div>
     </div>
     <div class="side">
-      <div class="tip" id="tip" aria-live="polite"></div>
+      <div class="tip" id="tip"></div>
       <div id="build" class="build" hidden>
         <div class="pb">
           <h5>Argument</h5>
@@ -351,8 +352,8 @@
 
   <div class="xfig apfig" id="xg" role="group" aria-labelledby="xg-h">
     <div class="mb-5">
-      <h3 class="fig-title m-0 text-title font-semibold text-balance mb-2.5" id="xg-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted">Interactive<span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Absorption is partial: relevance still closes part of the gap at every size</h3>
-      <p class="m-0 max-w-none text-body lg:text-body-wide">Each point is a model: the share of the gap between probability’s average precision and a perfect 1 that adding relevance closes. <span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see its numbers and the rest of its family.</p>
+      <h3 class="fig-title m-0 text-title font-semibold text-balance mb-2.5" id="xg-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted">Interactive<span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Relevance still closes part of the remaining gap at every size</h3>
+      <p class="m-0 max-w-none text-body lg:text-body-wide">Each point is a model: the share of the gap between probability’s average precision and a perfect 1 that adding relevance closes. This is a different measure from absorption above: absorption asks how much of relevance’s information probability already carries; this asks how much adding relevance still improves on probability. <span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see its numbers and the rest of its family.</p>
     </div>
     <div class="xgwrap"><svg class="gapchart" id="xg-chart" role="group" aria-label="Share of the gap to a perfect score closed by adding relevance, by model size, one panel per family"></svg></div>
     <div class="apread" id="xg-read" aria-live="polite"></div>
@@ -666,7 +667,7 @@ function frame(svg, G){
 const COARSE = matchMedia("(pointer:coarse)").matches;   // touch screens: 44px hit targets on plot points
 const TRIAL = {t:.1, u:.8, v:.05};   // start: most drugs fail; 80% power; 5% false positives
 const S = {mode:"ex", pinned:null, shown:null, ...TRIAL, G:null, numsOpen:false};
-const svg = document.getElementById("map"), tip = document.getElementById("tip");
+const svg = document.getElementById("map"), tip = document.getElementById("tip"), mini = document.getElementById("map-mini");
 
 // ---------- examples mode
 function drawExamples(){
@@ -676,7 +677,7 @@ function drawExamples(){
   EX.forEach(e => {
     const x = G.X(e.p), y = G.Y(e.r);
     const d = el("g", {class:"dot", tabindex:0, role:"button", "data-id":e.id,
-      "aria-label":`${e.X} Therefore: ${e.Y} Probability ${fmtP(e.p)}, relevance ${fmtR(e.r)}.`}, g);
+      "aria-label":`${e.X} Therefore: ${e.Y} Probability ${fmtP(e.p)}, relevance ${fmtR(e.r)}. ${agree(e.p, e.r) ? "They agree." : "They disagree."}`}, g);
     el("circle", {cx:x, cy:y, r:COARSE ? 22 : 18, fill:"transparent"}, d);         // touch target: 44px on touch screens
     marker(d, e, x, y, S.shown === e.id, {class:"ring", fill:css("--ink"), stroke:css("--bg"), "stroke-width":2});
     d.addEventListener("pointerenter", () => show(e.id));
@@ -756,6 +757,10 @@ function show(id){
     `<p class="shift">${shiftLine(e)}</p></details>` +
     `<p class="src">${e.src ? "Source: " + e.src : "Illustrative numbers, made up for this page."}</p>`;
   typeset(tip);
+  const verdictWord = agree(e.p, e.r) ? "They agree." : "They disagree.";
+  mini.innerHTML = `<b>${e.q}</b> <span class="mv">${QT.p} ${fmtP(e.p)} · ${QT.r} ${fmtR(e.r)}</span> ${verdictWord} <button type="button" class="mini-go link-quiet">Details ↓</button>`;   // a button, not a #tip link: no hash change (Plausible counts hash paths)
+  mini.querySelector(".mini-go").onclick = () => tip.scrollIntoView({behavior:reduce() ? "auto" : "smooth", block:"start"});
+  mini.hidden = false;
   tip.querySelector(".nums").addEventListener("toggle", ev => { S.numsOpen = ev.target.open; });   // stays open across points
   tip.hidden = false;
 }
@@ -848,7 +853,7 @@ function setMode(m){
   document.getElementById("fig-hint").innerHTML = m === "build"
     ? `<span class="act">Move the sliders</span> to change the drug trial; the dot moves on the plot.`
     : `<span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see the argument and its numbers.`;
-  S.pinned = null; S.shown = null; tip.hidden = true;
+  S.pinned = null; S.shown = null; tip.hidden = true; mini.hidden = true;
   if (m === "build") drawBuild(); else drawExamples();
 }
 document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => {
@@ -1256,6 +1261,20 @@ function grid(t, line, reply){
       `<div class="pp"><span class="lab obj">P(${esc(t.x)} <span class="bar">|</span> ${esc(y)})</span><b>${esc(pT(v))}</b></div></div></div>`;
   }).join("") + `<span class="ptip" aria-hidden="true" hidden></span>`;
   const tip = g.querySelector(".ptip");
+  const sws = [...g.querySelectorAll(".sw")];
+  const stop = b => sws.forEach(o => o.tabIndex = o === b ? 0 : -1);
+  stop(sws[0]);
+  g._stop = stop;   // grid() runs once per clue: the focusin listener is added once and calls the current clue's stop()
+  if (!g._roving) { g._roving = true; g.addEventListener("focusin", e => { if (e.target.classList.contains("sw")) g._stop(e.target); }); }
+  const arrows = e => {
+    const i = sws.indexOf(e.target); if (i < 0) return;
+    const cols = getComputedStyle(g).gridTemplateColumns.split(" ").length;
+    const j = {ArrowRight:i + 1, ArrowLeft:i - 1, ArrowDown:i + cols, ArrowUp:i - cols, Home:0, End:sws.length - 1}[e.key];
+    if (j == null) return;
+    e.preventDefault();
+    const k = Math.max(0, Math.min(sws.length - 1, j));
+    if (sws[k].offsetParent) sws[k].focus(); else if (sws[k + 1]) sws[k + 1].focus();   // an opened tile hides its swatch: step past it
+  };
   g.onmouseover = e => {
     const b = e.target.closest(".pt"); if (!b || b.classList.contains("open")) { tip.hidden = true; return; }
     const [y, v] = t.foils[+b.dataset.i], gr = g.getBoundingClientRect(), r = b.getBoundingClientRect();
@@ -1271,7 +1290,7 @@ function grid(t, line, reply){
     openTile(open);
     if (open != null) b.querySelector(".reset").focus({preventScroll:true}); else b.querySelector(".sw").focus({preventScroll:true});
   };
-  g.onkeydown = e => { if (e.key === "Escape" && JS.tile != null) { const i = JS.tile; openTile(null); g.children[i].querySelector(".sw").focus(); } };
+  g.onkeydown = e => { arrows(e); if (e.key === "Escape" && JS.tile != null) { const i = JS.tile; openTile(null); g.children[i].querySelector(".sw").focus(); } };
 }
 function openTile(i){
   const g = $("j-grid"), tiles = [...g.querySelectorAll(".pt")], before = tiles.map(b => b.getBoundingClientRect());
@@ -1667,6 +1686,16 @@ function drawGap(){
     d.addEventListener("click", e => { e.stopPropagation(); G.pin = G.pin === mm ? null : mm; G.pin ? gapOn(mm) : gapOff(); urlState.set({gap:G.pin ? G.pin.name : null}); });
     d.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); d.dispatchEvent(new Event("click")); } });
   });
+  if (matchMedia("(pointer:coarse)").matches && !gsvg.dataset.near) {
+    gsvg.dataset.near = "1";   // once: the svg survives redraws, its dots do not
+    gsvg.addEventListener("click", e => {
+      const ds = [...gsvg.querySelectorAll(".dot")];
+      let best = null, bd = 30 * 30;   // within 30px of the finger
+      ds.forEach(d => { const r = d.querySelector(".mk").getBoundingClientRect(), dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY; if (dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = d; } });
+      const hit = e.target.closest?.(".dot");
+      if (best && best !== hit) { e.stopPropagation(); best.dispatchEvent(new Event("click")); }
+    }, true);
+  }
   // one tab stop, dots in order of size (left to right): the pinned model, else the model from the game
   const gdots = [...gsvg.querySelectorAll(".dot")].sort((a, b) => M[+a.dataset.i].params_b - M[+b.dataset.i].params_b);
   rove(gdots, gdots.findIndex(d => M[+d.dataset.i] === (G.pin || game)));

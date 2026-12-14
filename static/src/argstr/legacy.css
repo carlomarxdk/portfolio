@@ -706,3 +706,11 @@
 #poster h2 .kicker .kl{font-weight:650;color:var(--accent);white-space:nowrap}
 #poster h2 .kicker .kr{flex:1;height:1px;background:var(--rule)}
 #poster h2 .kicker .kof{font-weight:500;color:var(--label);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* phones: the tapped point's question, scores and verdict right under the plot (the full card is a screen below) */
+#poster .map-mini{display:none}
+@media (max-width:36rem){
+  #poster .map-mini:not([hidden]){display:block;margin:.5rem 0 0;max-width:none;font-size:var(--text-small);line-height:1.45;color:var(--ink)}
+  #poster .map-mini b{font-weight:600}
+  #poster .map-mini .mv{white-space:nowrap;font-variant-numeric:tabular-nums}
+  #poster .map-mini .mini-go{font:inherit;background:none;border:0;padding:.75rem 0;margin:-.75rem 0;cursor:pointer;white-space:nowrap}   /* 44px tall hit area without growing the line */
+}
