@@ -111,7 +111,7 @@
 <!-- KaTeX is fetched now but runs at the end of the body, so the text paints first -->
 <link rel="preload" href="vendor/katex/katex.min.js" as="script">
 <link rel="preload" href="vendor/katex/auto-render.min.js" as="script">
-<link rel="stylesheet" href="argstr.css">
+<link rel="stylesheet" href="argstr.css?v=2026-12-14">
 </head>
 <body>
 <div id="poster">
@@ -760,7 +760,7 @@ function show(id){
   const verdictWord = agree(e.p, e.r) ? "They agree." : "They disagree.";
   mini.innerHTML = `<b>${e.q}</b> <span class="mv">${QT.p} ${fmtP(e.p)} · ${QT.r} ${fmtR(e.r)}</span> ${verdictWord} <button type="button" class="mini-go link-quiet">Details ↓</button>`;   // a button, not a #tip link: no hash change (Plausible counts hash paths)
   mini.querySelector(".mini-go").onclick = () => tip.scrollIntoView({behavior:reduce() ? "auto" : "smooth", block:"start"});
-  mini.hidden = false;
+  mini.hidden = !matchMedia("(max-width:36rem)").matches;   // phones only (the CSS agrees; this holds even with a cached stylesheet)
   tip.querySelector(".nums").addEventListener("toggle", ev => { S.numsOpen = ev.target.open; });   // stays open across points
   tip.hidden = false;
 }
