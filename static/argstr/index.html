@@ -111,7 +111,7 @@
 <!-- KaTeX is fetched now but runs at the end of the body, so the text paints first -->
 <link rel="preload" href="vendor/katex/katex.min.js" as="script">
 <link rel="preload" href="vendor/katex/auto-render.min.js" as="script">
-<link rel="stylesheet" href="argstr.css?v=2026-12-14">
+<link rel="stylesheet" href="argstr.css?v=2026-12-14d">
 </head>
 <body>
 <div id="poster">
@@ -952,7 +952,7 @@ function calcR(t, k){
   return {k, E, R:(t.p_rev - E) / (t.p_rev + E)};
 }
 function pick(i, stage = 0){
-  Object.assign(JS, {cur:i, stage, fresh:true, k:1, boardOpen:false, linked:null, linked3:null});   // each new clue starts with one other statement
+  Object.assign(JS, {cur:i, stage, fresh:true, k:1, linked:null, linked3:null});   // each new clue starts with one other statement
   JS.compared[J.examples[i].id] = true;             // the answer's truth is shown as soon as it is picked
   render();
   JS.fresh = false;
@@ -1438,13 +1438,6 @@ function render(entering){
     `<div class="rt ${t.sound ? "ok" : "bad"}"><span class="lab">Correct answer to the clue?</span><p class="ans tv"><span class="key c${t.sound ? "" : " h"}"></span>${t.sound ? "Correct" : "Incorrect"}</p></div>`;
     pk.classList.remove("fresh"); void pk.offsetWidth; if (JS.fresh) pk.classList.add("fresh"); }
   $("j-next1").hidden = !t || JS.stage >= 1;
-  $("j-s1").classList.toggle("fold", JS.stage >= 1 && !JS.boardOpen);
-  if (t) {
-    const ch = h("button", "reset jchange", JS.stage >= 1 && !JS.boardOpen ? "Change clue" : "");
-    ch.type = "button";
-    ch.addEventListener("click", () => { JS.boardOpen = true; render(); const f = document.querySelector("#j-board .jtile"); if (f) f.focus(); });
-    if (JS.stage >= 1 && !JS.boardOpen) pk.append(ch);
-  }
   if (!t) return;
   $("j-go2").hidden = JS.stage >= 2;
   $("j-go3").hidden = JS.stage >= 3;
@@ -1460,9 +1453,10 @@ function centre(node){
 }
 // Scroll so the step's top sits just under the dock. The target is computed, not left to scrollIntoView,
 // and re-checked after the step's entrance settles, so content that grows above it cannot push the page past it.
+// The step is brought up whenever its top sits below the upper quarter of the window (or above it).
 function reveal(node){
   const r = node.getBoundingClientRect();
-  if (!(r.top > innerHeight * .6 || r.top < 0)) return;
+  if (!(r.top > innerHeight * .25 || r.top < 0)) return;
   const gap = () => parseFloat(getComputedStyle(node).scrollMarginTop) || 0;
   const docTop = () => { let y = 0; for (let e = node; e; e = e.offsetParent) y += e.offsetTop; return y; };   // layout position: ignores the entrance transform
   const target = () => Math.max(0, docTop() - gap());
@@ -1470,11 +1464,19 @@ function reveal(node){
   let moved = false;   // the reader took over: never pull the page back
   const took = () => { moved = true; }, ev = ["wheel", "touchstart", "keydown"];
   ev.forEach(e => addEventListener(e, took, {once:true, passive:true}));
-  setTimeout(() => {
+  // re-check once the smooth scroll has finished (a long one outlasts any fixed delay), and correct smoothly
+  let done = false;
+  const settle = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(late);
+    removeEventListener("scrollend", settle);
     ev.forEach(e => removeEventListener(e, took));
     const off = docTop() - scrollY - gap();
-    if (!moved && Math.abs(off) > 8) window.scrollTo({top:target(), behavior:"auto"});
-  }, 700);
+    if (!moved && Math.abs(off) > 8) window.scrollTo({top:target(), behavior:reduce() || Math.abs(off) < 40 ? "auto" : "smooth"});
+  };
+  const late = setTimeout(settle, 1500);   // browsers without scrollend
+  if ("onscrollend" in window) addEventListener("scrollend", settle, {once:true});
 }
 const focusStep = id => document.querySelector(`#${id} h4`).focus({preventScroll:true});
 $("j-go1").addEventListener("click", () => { advance(1); urlState.set({step:2}); focusStep("j-s2"); requestAnimationFrame(() => reveal($("j-s2"))); say("Step 2: probability."); });

@@ -667,11 +667,6 @@
 #poster .jstep h4:focus{outline:none}
 #poster .jstep h4:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
 #poster .jwhy{font-size:var(--j-body);line-height:1.55;margin:1.25rem 0 0;max-width:46em}
-#poster .jchange{display:none}
-@media (max-width:48rem){
-  #poster .jstep.fold .jboard{display:none}
-  #poster .jstep.fold .jchange{display:inline-flex;align-items:center;min-height:40px;grid-column:1 / -1;justify-self:stretch;padding:0 1.2rem;background:var(--surface)}
-}
 /* right or wrong call: a quiet tint plus an icon and words, so colour is never the only signal */
 #poster .jcall{display:flex;align-items:flex-start;gap:.55rem;margin:1rem 0 0;padding:.625rem .875rem;border-radius:10px;font-size:var(--j-card);line-height:1.45;max-width:none}
 #poster .jcall svg{flex:none;width:1rem;height:1rem;margin-top:.15rem}

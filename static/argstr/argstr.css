@@ -3434,23 +3434,6 @@
     margin: 1.25rem 0 0;
     max-width: 46em;
   }
-  #poster .jchange {
-    display: none;
-  }
-  @media (max-width:48rem) {
-    #poster .jstep.fold .jboard {
-      display: none;
-    }
-    #poster .jstep.fold .jchange {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      grid-column: 1 / -1;
-      justify-self: stretch;
-      padding: 0 1.2rem;
-      background: var(--surface);
-    }
-  }
   #poster .jcall {
     display: flex;
     align-items: flex-start;
