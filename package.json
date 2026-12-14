@@ -4,10 +4,13 @@
     "format:check": "prettier --check .",
     "lint:md": "markdownlint '**/*.md' --ignore node_modules --ignore public",
     "lint:md:fix": "markdownlint '**/*.md' --ignore node_modules --ignore public --fix",
-    "build:css": "npx postcss static/src/globals.css -o static/src/output.css",
-    "build:css:prod": "cross-env NODE_ENV=production npx postcss static/src/globals.css -o static/src/output.css",
+    "build:css": "npm run build:css:site && npm run build:css:argstr",
+    "build:css:site": "npx postcss static/src/globals.css -o static/src/output.css",
+    "build:css:argstr": "npx postcss static/src/argstr/input.css -o static/argstr/argstr.css",
+    "build:css:prod": "cross-env NODE_ENV=production npm run build:css",
     "build": "npm run build:css:prod && hugo --gc --minify",
     "dev:css": "npx postcss static/src/globals.css -o static/src/output.css --watch",
+    "dev:css:argstr": "npx postcss static/src/argstr/input.css -o static/argstr/argstr.css --watch",
     "dev": "hugo server -D",
     "build:cv": "hugo --gc --minify && cd public/cv && lualatex -interaction=nonstopmode -halt-on-error resume.tex >/dev/null && lualatex -interaction=nonstopmode -halt-on-error resume.tex && cp resume.pdf ../../static/docs/Resume.pdf"
   },
@@ -15,17 +18,17 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.2.1",
-    "@tailwindcss/typography": "^0.5.15",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
     "cross-env": "^10.1.0",
     "cssnano": "^6.1.0",
     "html-validate": "^10.4.0",
     "markdownlint-cli": "^0.49.0",
     "postcss-cli": "^11.0.0",
     "prettier": "^3.7.4",
-    "tailwindcss": "^4.3.2"
+    "tailwindcss": "^4.3.5"
   },
   "dependencies": {
-    "@tailwindcss/cli": "^4.3.2"
+    "@tailwindcss/cli": "^4.3.5"
   }
 }

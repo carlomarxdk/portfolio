@@ -1,0 +1,7 @@
+/* giscus theme for /argstr/: noborder_light with the page's ink as the primary colour (no GitHub green; green means "right call" here)
+   and the page's Soft Surface as the panel background. Loaded by giscus from data-theme. */
+@import url("https://giscus.app/themes/noborder_light.css");
+main {
+  --primary-default: 17, 20, 24;   /* Ink #111418 */
+  --bg-default: 244, 245, 247;     /* Soft Surface #f4f5f7 */
+}

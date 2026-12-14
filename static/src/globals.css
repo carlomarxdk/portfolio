@@ -3,6 +3,8 @@
 @source "../../content/**/*.md";
 @source "../../layouts/*.html";
 @source "../../layouts/**/*.html";
+/* the /argstr/ page has its own build (static/src/argstr/input.css): keep its classes out of the site CSS */
+@source not "../argstr";
 
 @plugin "@tailwindcss/typography";
 

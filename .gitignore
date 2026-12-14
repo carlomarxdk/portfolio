@@ -18,3 +18,8 @@ CLAUDE.local.md
 .claude.json
 .claude.json.backup
 static/argstr/DESIGN.md
+CLAUDE.md
+package-lock.json
+.claude/settings.json
+.impeccable/config.json
+CLAUDE.md

@@ -11,7 +11,8 @@ This is Germans Savcisens' personal academic website and blog (savcisens.com), b
 ```bash
 npm run dev              # hugo server -D — local dev server with drafts, live reload
 npm run dev:css          # watch-mode Tailwind build (run alongside `dev` if editing static/src/globals.css)
-npm run build:css        # one-off Tailwind build -> static/src/output.css
+npm run build:css        # one-off Tailwind build: site (static/src/output.css) + argstr page (static/argstr/argstr.css)
+npm run build:css:argstr # argstr page only; dev:css:argstr watches it
 npm run build:css:prod   # minified production Tailwind build
 npm run build            # full production build: build:css:prod + hugo --gc --minify -> public/
 npm run format           # prettier --write .
@@ -32,6 +33,7 @@ CI (`.github/workflows/hugo-page.yml`) builds CSS then runs `hugo --gc --minify`
 - `layouts/shortcodes/` — Markdown shortcodes usable in content (`callout`, `figure`, `sidenote`, `quote`, `youtube`, `qr`).
 - `config/_default/menus.toml` — top nav structure (weight-ordered). `config/_default/markup.toml` — Goldmark/Markdown rendering options (unsafe HTML allowed, table/footnote/definition-list extensions on). Site-wide params (author, social links, structured data for scholar profiles, footer address) live in `hugo.toml`.
 - `static/src/globals.css` is the Tailwind input; `npm run build:css*` compiles it to `static/src/output.css`, which is what templates actually reference. Don't hand-edit `output.css`.
+- The `/argstr/` explainer (`static/argstr/index.html`) is a standalone page with its own design system: its Tailwind input is `static/src/argstr/input.css` (+ `legacy.css`), built to `static/argstr/argstr.css`. Its tokens deliberately stay separate from `globals.css` (it clears Tailwind's default palette/type scale and redefines breakpoints, which would break the main site).
 - `static/` also holds images, fonts, PDFs (CV/resume, slides) served as-is; `public/` is the generated build output — never edit directly.
 
 ## Conventions

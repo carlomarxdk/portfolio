@@ -1,0 +1,271 @@
+/* argstr-tailwind: Tailwind v4 input.
+   Build: npm run build:css:argstr  (writes static/argstr/argstr.css)
+
+   Layer order: the page's original CSS (legacy) sits below components and utilities,
+   so a utility in the markup always wins over a not-yet-ported legacy rule. */
+@layer properties, theme, base, vendor, legacy, components, utilities;   /* same order as index.html declares; vendor = KaTeX */
+
+@import "tailwindcss" source(none);   /* scan only the @source below, not the whole repo */
+@import "./legacy.css" layer(legacy);
+
+@source "../../argstr/index.html";
+
+/* ── TOKENS ───────────────────────────────────────────────────────────────────
+   Only the design system's own values exist: Tailwind's default palette and type
+   ramp are cleared, so a class like text-blue-500 or text-lg does not compile.
+   Rule: no arbitrary values (text-[…], p-[…]) in markup. A missing value is a
+   missing token: add it here and to DESIGN.md. */
+@theme {
+  /* fonts: swap these three to restyle the whole page (portfolio: Merriweather / Cabin / Funnel Display) */
+  --font-*: initial;
+  --font-body: "Roboto", Helvetica, Arial, sans-serif;
+  --font-label: "Roboto", Helvetica, Arial, sans-serif;
+  --font-display: "Roboto", Helvetica, Arial, sans-serif;
+
+  /* colours (DESIGN.md frontmatter) */
+  --color-*: initial;
+  --color-paper: #ffffff;
+  --color-ink: #111418;
+  --color-ink-hover: #2a2f36;
+  --color-muted: #5f6368;
+  --color-label: #6b7076;
+  --color-label-hover: #5a5f65;
+  --color-rule: #e3e5e8;
+  --color-part-rule: #7c7e80;
+  --color-surface: #f4f5f7;
+  --color-prob: #1e5a8c;            /* probability, and nothing else */
+  --color-rel: #8c6a00;             /* relevance, and nothing else */
+  --color-q: #6a3d9a;               /* P(X | Y) */
+  --color-nq: #0f766e;              /* P(X | ¬Y) */
+  --color-prob-text: #1c4d77;
+  --color-rel-text: #765b04;
+  --color-q-text: #5a3683;
+  --color-nq-text: #0f645f;
+  --color-ok: #1d6a3c;              /* right call only */
+  --color-ok-tint: #eaf4ee;
+  --color-bad: #a1302a;             /* wrong call only */
+  --color-bad-tint: #fbedeb;
+  --color-prob-tint: color-mix(in srgb, #1e5a8c 7%, #ffffff);
+  --color-rel-tint: color-mix(in srgb, #8c6a00 8%, #ffffff);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* type ramp: one step per DESIGN.md role, each with its line height */
+  --text-*: initial;
+  --text-display: clamp(2.4rem, 1.2rem + 4.6vw, 4.25rem);
+  --text-display--line-height: .98;
+  --text-display--letter-spacing: -.035em;
+  --text-headline: clamp(1.75rem, 1.2rem + 1.6vw, 2.375rem);
+  --text-headline--line-height: 1.12;
+  --text-headline--letter-spacing: -.025em;
+  --text-subsection: clamp(1.375rem, 1.1rem + .8vw, 1.75rem);
+  --text-subsection--line-height: 1.18;
+  --text-subsection--letter-spacing: -.02em;
+  --text-subtitle: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --text-subtitle--line-height: 1.22;
+  --text-subtitle--letter-spacing: -.018em;
+  --text-title: clamp(1.1875rem, 1.05rem + .4vw, 1.3125rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -.015em;
+  --text-step: 1.1875rem;
+  --text-step--line-height: 1.25;
+  --text-lede: 1.2rem;
+  --text-lede--line-height: 1.65;
+  --text-lede-wide: 1.375rem;
+  --text-lede-wide--line-height: 1.65;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-body-wide: 1.1875rem;
+  --text-body-wide--line-height: 1.65;
+  --text-link: 1rem;                 /* header action row */
+  --text-link--line-height: 1.65;
+  --text-value: .9375rem;            /* byline values, card text */
+  --text-value--line-height: 1.45;
+  --text-back: .95rem;
+  --text-back--line-height: 1.65;
+  --text-caption: .92rem;
+  --text-caption--line-height: 1.5;
+  --text-small: .875rem;
+  --text-small--line-height: 1.45;
+  --text-label: .8125rem;
+  --text-label--line-height: 1.3;
+  --text-micro: .75rem;
+  --text-micro--line-height: 1.3;
+  --text-overline: .75rem;          /* byline labels: AUTHORS, PUBLISHED */
+  --text-overline--line-height: 1.2;
+  --text-overline--letter-spacing: .08em;
+  --text-abstract: 1rem;
+  --text-abstract--line-height: 1.6;
+  --text-formula: 1.1rem;            /* display formulas in the definitions */
+  --text-statement: 1.125rem;        /* the argument diagram's premise and conclusion */
+  --text-statement--line-height: 1.35;
+  --text-symbol: 1.375rem;           /* X and Y above the argument diagram */
+  --text-figlabel: .875rem;          /* the "Interactive" label row over every figure */
+  --text-figlabel--line-height: 1.2;
+  --text-note: .8125rem;             /* small notes, e.g. the game's phone note */
+  --text-note--line-height: 1.45;
+  --text-readout: 1.75rem;
+  --text-readout--line-height: 1.15;
+  --text-readout--letter-spacing: -.02em;
+
+  --font-weight-medium: 500;
+  --font-weight-strong: 550;
+  --font-weight-semibold: 600;
+  --font-weight-heavy: 650;
+  --font-weight-bold: 700;
+
+  /* breakpoints: the page's own */
+  --breakpoint-*: initial;
+  --breakpoint-phone: 36rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-wide: 62.5rem;        /* figures break out of the text column */
+  --breakpoint-lg: 64rem;            /* body text grows to 1.1875rem */
+
+  --leading-body: 1.65;              /* the body's line height, for smaller text that inherits it */
+  --spacing-em: 1em;                 /* icons sized to their text: size-em */
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+
+  /* radii */
+  --radius-*: initial;
+  --radius-focus: 2px;
+  --radius-token: 3px;
+  --radius-mark: 4px;
+  --radius-badge: 6px;
+  --radius-tooltip: 8px;
+  --radius-inner: 10px;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+  --radius-pill: 999px;
+
+  /* widths */
+  --container-note: 34em;
+  --container-col: 44rem;            /* reading column */
+  --container-col-wide: 50rem;
+  --container-measure: 40em;         /* paragraph cap */
+  --container-figure: 54rem;         /* game, across-models figures */
+  --container-map: 59.5rem;          /* strength map: 30rem plot + 2.5rem gap + 27rem panel */
+}
+
+/* touch screens: 44px targets */
+@custom-variant coarse (@media (pointer: coarse));
+
+/* ── UTILITIES (repeated patterns, named once) ───────────────────────────── */
+/* a quiet underlined link: ink text, a 30% ink underline that darkens on hover */
+@utility link-quiet {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  &:hover { text-decoration-color: var(--color-ink); }
+}
+/* the page's keyboard focus ring for text links and toggles */
+@utility focus-ink {
+  &:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: var(--radius-focus); }
+}
+/* byline: authors take the spare width and wrap, the dates and DOI keep theirs */
+@utility grid-cols-byline { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+
+/* definitions: two rows that share one set of columns, so both formulas end and both texts start at the same x */
+/* a figure head: title and intro on the left, a control (the mode switch) on the right */
+@utility grid-cols-head { grid-template-columns: minmax(0, 1fr) auto; }
+@utility grid-cols-def { grid-template-columns: minmax(0, max-content) minmax(12rem, 1fr); }
+
+/* ── COMPONENTS: bespoke pieces whose geometry is clearer as one named rule set ─ */
+@layer components {
+  /* the example argument: X and Y over two statement boxes, a dotted "therefore" thread between them */
+  .arg {
+    display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1fr); grid-template-rows: auto 1.5rem auto auto;
+    margin: 2rem auto; max-width: var(--container-col);
+    --thread: color-mix(in srgb, var(--color-ink) 55%, var(--color-paper));
+  }
+  .arg .an { position: relative; grid-row: 1; text-align: center; font-size: var(--text-value); line-height: 1.3; color: var(--color-muted); }
+  .arg .as { font-size: var(--text-symbol); color: var(--color-ink); }
+  .arg .ar { position: absolute; left: calc(50% + .85rem); bottom: .2rem; white-space: nowrap; }
+  .arg :is(.an-x, .av-x, .ast-x) { grid-column: 1; }
+  .arg :is(.an-y, .av-y, .ast-y) { grid-column: 3; }
+  .arg .av { grid-row: 2; justify-self: center; width: 2px; background: var(--thread); transform-origin: top; }
+  .arg .ast {
+    grid-row: 3; display: flex; align-items: center; justify-content: center; margin: 0; max-width: none;
+    padding: .65rem 1rem; border: 2px solid var(--color-ink); border-radius: var(--radius-card); text-align: center;
+    font-size: var(--text-statement); line-height: var(--text-statement--line-height); font-weight: 500;
+  }
+  .arg .ath { position: relative; grid-row: 3; grid-column: 2; align-self: center; height: 1.5rem; margin: 0 .35rem; }
+  .arg .ath span {
+    position: absolute; inset-inline: 0; bottom: calc(50% + .3rem); text-align: center;
+    font-size: var(--text-label); font-style: italic; line-height: 1; color: var(--color-muted);
+  }
+  .arg .ath i {
+    position: absolute; left: 0; right: .5rem; top: calc(50% + .2rem); height: 6px; margin-top: -3px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-ink) 45%, var(--color-paper)) 2px, transparent 2.5px) 0 50% / 9px 6px repeat-x;
+  }
+  .arg .ath::after {
+    content: ""; position: absolute; right: .1rem; top: calc(50% + .2rem); width: .5rem; height: .5rem; margin-top: -.25rem;
+    border-top: 2px solid var(--thread); border-right: 2px solid var(--thread); transform: rotate(45deg);
+  }
+  .arg .anote {
+    grid-row: 4; grid-column: 1; margin: .75rem 0 0; max-width: none; text-align: center;
+    font-size: var(--text-value); line-height: 1.5; color: var(--color-muted);
+  }
+  @media (width < 40rem) {
+    .arg { grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr); }
+    .arg .ast { font-size: var(--text-link); padding: .55rem .75rem; }
+    .arg .anote { grid-column: 1 / -1; }
+    .arg .ar { position: static; display: block; font-size: var(--text-label); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .arg .ath i { animation: argflow .9s linear infinite; }
+  }
+  @keyframes argflow { to { background-position: 9px 50%; } }
+}
+
+/* ── BASE: the page frame and the reading text's element defaults ─────────── */
+@layer base {
+  :root { color-scheme: light; }          /* light theme only, whatever the system setting */
+
+  /* the old variable names, still read by legacy.css and the scripts, now point at the tokens */
+  #poster {
+    --bg: var(--color-paper); --page: var(--color-paper); --ink: var(--color-ink); --muted: var(--color-muted);
+    --label: var(--color-label); --rule: var(--color-rule); --hover: #eee; --surface: var(--color-surface);
+    --prob: var(--color-prob); --rel: var(--color-rel); --q: var(--color-q); --nq: var(--color-nq);
+    --prob-tint: var(--color-prob-tint); --rel-tint: var(--color-rel-tint);
+    --ok: var(--color-ok); --ok-tint: var(--color-ok-tint); --bad: var(--color-bad); --bad-tint: var(--color-bad-tint);
+    --ink-hover: var(--color-ink-hover); --label-hover: var(--color-label-hover);
+    --radius: var(--radius-panel);
+    --shade: 16, 20, 24;                  /* ink as an rgb triplet: every shadow is rgba(var(--shade), a) */
+    --lift: 0 1px 2px rgba(var(--shade), .06), 0 4px 14px rgba(var(--shade), .06);
+    --sans: var(--font-body);
+    --dockh: 3.25rem;
+    --colw: 41.5rem;                      /* text column width inside main's padding */
+    background: var(--color-paper); color: var(--color-ink); min-height: 100dvh;
+    font-family: var(--font-body); font-size: var(--text-body); line-height: var(--text-body--line-height);
+    padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+  }
+  #poster main { max-width: var(--container-col); margin-inline: auto; padding: 1.25rem 1.25rem 4rem; }
+  @media (width >= 64rem) {
+    #poster { --colw: 47.5rem; }
+    #poster main { max-width: var(--container-col-wide); }
+  }
+
+  /* part headings */
+  #poster h2 {
+    --h2fs: var(--text-headline);
+    font-size: var(--text-headline); line-height: var(--text-headline--line-height);
+    letter-spacing: var(--text-headline--letter-spacing); font-weight: 700;
+    margin: 0 0 1.25rem; text-wrap: balance;
+  }
+  /* reading text: 40em measure, body size, one size step up from 64rem */
+  #poster p { margin: 0 0 1rem; max-width: var(--container-measure); text-wrap: pretty; }
+  #poster li { text-wrap: pretty; }
+  @media (width >= 64rem) {
+    #poster section > p:not(.draft) { font-size: var(--text-body-wide); }
+  }
+
+  /* parts: set apart by air, no rules */
+  #poster section { position: relative; margin-top: 4rem; }
+  @media (width >= 64rem) { #poster section { margin-top: 5rem; } }
+  #poster main > section { margin-top: 6rem; }          /* 6rem above each part */
+  #poster main > section#why { margin-top: 3.5rem; }   /* Part 1 follows the header's links row closer */
+  #poster section.sub { margin-top: 2.5rem; }          /* 2.5rem above a subsection */
+}
