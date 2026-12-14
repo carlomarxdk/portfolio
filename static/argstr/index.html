@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Argument Strength at Scale</title>
+<link rel="icon" href="/argstr/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/argstr/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/argstr/apple-touch-icon.png">
+<title>Argument Strength at Scale: Relevance vs. Probability in LLMs</title>
 <meta name="description" content="Interactive explainer: does Bayesian relevance tell sound arguments from unsound ones better than conditional probability in 27 large language models?">
 <link rel="canonical" href="https://savcisens.com/argstr/">
 <meta property="og:type" content="article">
@@ -104,14 +107,14 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&family=Roboto:ital,wght@0,100..900;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&family=Space+Grotesk:wght@500..700&family=Roboto:ital,wght@0,100..900;1,400&display=swap" rel="stylesheet">
 <!-- KaTeX 0.16.47, vendored (MIT, see vendor/katex/LICENSE): no CDN call at runtime -->
 <!-- one cascade-layer order for the whole page: KaTeX sits above Tailwind's reset and below the page's own CSS -->
 <style>@layer properties, theme, base, vendor, legacy, components, utilities; @import url("vendor/katex/katex.min.css") layer(vendor);</style>
 <!-- KaTeX is fetched now but runs at the end of the body, so the text paints first -->
 <link rel="preload" href="vendor/katex/katex.min.js" as="script">
 <link rel="preload" href="vendor/katex/auto-render.min.js" as="script">
-<link rel="stylesheet" href="argstr.css?v=2026-12-14d">
+<link rel="stylesheet" href="argstr.css?v=2026-12-14n">
 </head>
 <body>
 <div id="poster">
@@ -131,8 +134,8 @@
 <main>
 <header id="top">
   <a class="mb-3 inline-flex items-center gap-1.5 text-back font-strong text-muted no-underline hover:text-ink focus-ink" href="/blog/"><svg class="size-em shrink-0 overflow-visible" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to blog</a>
-  <h1 class="m-0 text-display font-display font-bold text-balance"><span class="block"><span class="sm:whitespace-nowrap">Argument Strength</span> <span class="sm:whitespace-nowrap">at Scale</span></span> <span class="mt-3 block text-subtitle font-medium text-balance"><span class="rw font-semibold">Bayesian Relevance</span> <span class="font-normal text-label">vs.</span> <span class="pw font-semibold">Conditional Probability</span> in&nbsp;LLMs</span></h1>
-  <p class="mt-2 mb-0 text-lede italic text-muted lg:text-lede-wide">An interactive explainer of the paper.</p>
+  <h1 class="m-0 text-display font-display font-bold text-balance"><span class="block fx-title"><span class="sm:whitespace-nowrap">Argument <span class="fx-liquid">Strength</span></span> <span class="sm:whitespace-nowrap">at Scale</span></span> <span class="mt-3 block text-subtitle font-medium text-balance text-ink/80"><span class="rw font-semibold">Bayesian Relevance</span> <span class="font-normal text-label">vs.</span> <span class="pw font-semibold">Conditional Probability</span> in&nbsp;LLMs</span></h1>
+  <p class="mt-2 mb-0 text-subtitle italic text-muted">An interactive explainer of the paper.</p>
   <dl class="mt-7 flex flex-wrap gap-x-10 gap-y-3 border-y border-rule py-4 text-value md:grid md:grid-cols-byline md:gap-x-8 md:gap-y-0">
     <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">Authors</dt><dd><span class="whitespace-nowrap">Germans Savcisens</span>, <span class="whitespace-nowrap">Branden Fitelson</span> and <span class="whitespace-nowrap">Tina Eliassi-Rad</span></dd></div>
     <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">Published</dt><dd><time class="tabular-nums whitespace-nowrap" datetime="2026-12-11">11 Dec 2026</time></dd></div>
@@ -160,7 +163,7 @@
 
 <!-- part 1: the theory (one section, with "Two dimensions" as its subsection) -->
 <section id="why" aria-labelledby="why-h">
-  <h2 id="why-h"><span class="kicker"><span class="kl">Part 1</span><span class="kr" aria-hidden="true"></span><span class="kof" aria-hidden="true">1 / 4</span></span> Why care how strong an argument is?</h2>
+  <h2 id="why-h"><span class="kicker"><span class="kl">Part 1</span><span class="kr" aria-hidden="true"></span><span class="kof" aria-hidden="true" data-of="1 / 4"></span></span> Why care how strong an argument is?</h2>
   <p>A doctor reads a test result, a jury weighs a piece of evidence, you read the reviews before you see a film. Each time, you take the evidence you have (the premise) and draw a conclusion. But not every premise is relevant: some leave the conclusion exactly as likely as it was.</p>
   <p>“I knocked on wood, so my flight landed safely” has a very likely conclusion: almost all flights do land safely. But knocking on wood does nothing to the outcome.</p>
   <p><b>People often mistake relevance for probability.</b> A positive mammogram is highly relevant evidence: it raises a woman’s chance of breast cancer from about 1&nbsp;in&nbsp;100 to about 1&nbsp;in&nbsp;10. But 1&nbsp;in&nbsp;10 is still unlikely. When asked to estimate this chance, 160 gynecologists most often answered 9&nbsp;in&nbsp;10 (<a class="cite" href="#ref-gigerenzer2007">Gigerenzer et al., 2007</a>). That is, people fail to separate the relevance from the probability.</p>
@@ -198,7 +201,7 @@
   <div class="fig" role="group" aria-labelledby="fig-h">
     <div class="col-span-full grid grid-cols-head items-center gap-x-6 max-sm:grid-cols-1 max-sm:gap-y-3">
       <div class="contents">
-        <h4 class="fig-title m-0 text-title font-semibold text-balance col-span-full mb-1.5" id="fig-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted">Interactive<span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Probability vs. relevance</h4>
+        <h4 class="fig-title m-0 text-title font-semibold text-balance col-span-full mb-1.5" id="fig-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted before:content-[attr(data-label)]" data-label="Interactive"><span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Probability vs. relevance</h4>
         <p class="m-0 text-caption leading-body text-muted" id="fig-hint"><span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see the argument and its numbers.</p>
       </div>
       <div class="modes col-start-2 row-start-2 max-sm:col-start-1 max-sm:row-start-3 max-sm:justify-self-start" role="group" aria-label="Plot mode">
@@ -256,7 +259,7 @@
 
 <!-- part 2 -->
 <section id="llms" aria-labelledby="llm-h">
-  <h2 id="llm-h"><span class="kicker"><span class="kl">Part 2</span><span class="kr" aria-hidden="true"></span><span class="kof" aria-hidden="true">2 / 4</span></span> What about LLMs?</h2>
+  <h2 id="llm-h"><span class="kicker"><span class="kl">Part 2</span><span class="kr" aria-hidden="true"></span><span class="kof" aria-hidden="true" data-of="2 / 4"></span></span> What about LLMs?</h2>
   <p>A language model works with one coordinate. It gives every possible continuation a probability and generates text from those probabilities; relevance plays no direct role. We ask whether relevance, computed from the same model, tells correct answers from incorrect ones better than probability does, or whether probability already carries that information.</p>
   <p><b>How do we study this?</b> We play Jeopardy! with an LLM. In Jeopardy!, players get a clue and must give the answer, phrased as a question. Our clues come from PopQA (<a class="cite" href="#ref-mallen2023">Mallen et al., 2023</a>), a dataset of facts such as who wrote a book or directed a film. Each clue comes with a candidate answer: either the correct one, or an answer taken from another fact of the same type.</p>
   <p>The clue is the premise \(X\) and the answer is the conclusion \(Y\). The model gives the probability coordinate directly, <span translate="no" class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span>. Relevance needs two likelihoods. Reversing the prompt gives <span translate="no" class="qt qxy"><b class="qn">P</b>(<i>X</i> | <i>Y</i>)</span>; for <span translate="no" class="qt qxn"><b class="qn">P</b>(<i>X</i> | ¬<i>Y</i>)</span> we swap in other answers. The game shows how.</p>
@@ -264,7 +267,7 @@
   <div class="jeo" id="jeopardy" role="group" aria-labelledby="j-h">
     <p class="sr-only" id="j-sr" aria-live="polite"></p>
     <div class="mb-5">
-      <h3 class="fig-title m-0 text-title font-semibold text-balance mb-2.5" id="j-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted">Interactive<span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Let’s play Jeopardy! with LLMs</h3>
+      <h3 class="fig-title m-0 text-title font-semibold text-balance mb-2.5" id="j-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted before:content-[attr(data-label)]" data-label="Interactive"><span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Let’s play Jeopardy! with LLMs</h3>
       <p class="m-0 max-w-none text-body lg:text-body-wide">Each clue comes with a candidate answer, correct or not. Can <span class="j-model" translate="no"></span>’s scores tell which? Pick a clue, score the answer’s probability, then its relevance, then compare.</p>
       <p class="mt-2.5 mb-0 max-w-note text-note text-muted phone:hidden">Designed for a wider screen. On a phone, the game shows 4 of its 10 clues.</p>
     </div>
@@ -331,13 +334,13 @@
 
 <!-- part 3 -->
 <section id="scale" aria-labelledby="sc-h">
-  <h2 id="sc-h"><span class="kicker"><span class="kl">Part 3</span><span class="kr" aria-hidden="true"></span><span class="kof" aria-hidden="true">3 / 4</span></span> Does it hold across LLMs?</h2>
+  <h2 id="sc-h"><span class="kicker"><span class="kl">Part 3</span><span class="kr" aria-hidden="true"></span><span class="kof" aria-hidden="true" data-of="3 / 4"></span></span> Does it hold across LLMs?</h2>
   <p>The game used one LLM and ten hand-picked clues. To test the two scores properly, we ran the same prompts on 27 LLMs from six families, from 135&nbsp;million to 72&nbsp;billion parameters, and scored every held-out argument: <span id="x-n"></span> per model. We ask two questions.</p>
   <p><b>First: does relevance tell correct answers from incorrect ones better than probability?</b></p>
 
   <div class="xfig apfig" id="xa" role="group" aria-labelledby="xa-h">
     <div class="mb-5">
-      <h3 class="fig-title m-0 text-title font-semibold text-balance mb-2.5" id="xa-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted">Interactive<span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Does relevance help tell right from wrong?</h3>
+      <h3 class="fig-title m-0 text-title font-semibold text-balance mb-2.5" id="xa-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted before:content-[attr(data-label)]" data-label="Interactive"><span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Does relevance help tell right from wrong?</h3>
       <p class="m-0 max-w-none text-body lg:text-body-wide">Average precision measures how well a score ranks correct answers above incorrect ones: 1 is perfect, and a random order gives about 0.5. <span class="act"><span class="ptr">Hover over a model, or click it,</span><span class="tch">Tap a model</span></span> to see its numbers.</p>
     </div>
     <p class="aplegend" aria-hidden="true"><span class="li"><span class="k kp"></span><span translate="no" class="qt qyx"><b class="qn">P</b>(<i>Y</i> | <i>X</i>)</span></span> <span class="li"><span class="k kr"></span><span translate="no" class="qt qr"><b class="qn">R</b>(<i>Y</i>, <i>X</i>)</span></span> <span class="li"><span class="k kb"></span><span><b>Both</b>, a logistic fit on P and R</span></span></p>
@@ -352,7 +355,7 @@
 
   <div class="xfig apfig" id="xg" role="group" aria-labelledby="xg-h">
     <div class="mb-5">
-      <h3 class="fig-title m-0 text-title font-semibold text-balance mb-2.5" id="xg-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted">Interactive<span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Relevance still closes part of the remaining gap at every size</h3>
+      <h3 class="fig-title m-0 text-title font-semibold text-balance mb-2.5" id="xg-h"><span aria-hidden="true" class="mb-3 flex items-center gap-3.5 text-figlabel font-semibold tracking-normal text-muted before:content-[attr(data-label)]" data-label="Interactive"><span class="h-px flex-1 bg-rule" aria-hidden="true"></span></span>Relevance still closes part of the remaining gap at every size</h3>
       <p class="m-0 max-w-none text-body lg:text-body-wide">Each point is a model: the share of the gap between probability’s average precision and a perfect 1 that adding relevance closes. This is a different measure from absorption above: absorption asks how much of relevance’s information probability already carries; this asks how much adding relevance still improves on probability. <span class="act"><span class="ptr">Hover over a point, or click it,</span><span class="tch">Tap a point</span></span> to see its numbers and the rest of its family.</p>
     </div>
     <div class="xgwrap"><svg class="gapchart" id="xg-chart" role="group" aria-label="Share of the gap to a perfect score closed by adding relevance, by model size, one panel per family"></svg></div>
@@ -363,7 +366,7 @@
 
 <!-- part 4 -->
 <section id="conclusion" aria-labelledby="co-h">
-  <h2 id="co-h"><span class="kicker"><span class="kl">Part 4</span><span class="kr" aria-hidden="true"></span><span class="kof" aria-hidden="true">4 / 4</span></span> Conclusion and limitations</h2>
+  <h2 id="co-h"><span class="kicker"><span class="kl">Part 4</span><span class="kr" aria-hidden="true"></span><span class="kof" aria-hidden="true" data-of="4 / 4"></span></span> Conclusion and limitations</h2>
   <p>A strong argument is both probable and relevant (<a class="cite" href="#ref-fitelson2026">Fitelson, 2026</a>). We asked whether relevance tells correct answers from incorrect ones better than probability, and whether combining the two helps.</p>
   <p>Relevance separates correct from incorrect answers better than probability in 26 of 27 LLMs, and combining the two improves the separation in every LLM, including the largest.</p>
   <p>As LLMs grow, probability comes to reflect part of the relevance dimension of argument strength, but only part: relevance still closes part of the gap probability leaves in every LLM, and in none of the 27 we tested, up to 72&nbsp;billion parameters, does probability replace it.</p>

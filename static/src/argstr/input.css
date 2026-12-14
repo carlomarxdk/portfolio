@@ -20,7 +20,7 @@
   --font-*: initial;
   --font-body: "Roboto", Helvetica, Arial, sans-serif;
   --font-label: "Roboto", Helvetica, Arial, sans-serif;
-  --font-display: "Roboto", Helvetica, Arial, sans-serif;
+  --font-display: "Space Grotesk", "Roboto", Helvetica, Arial, sans-serif;   /* the title only */
 
   /* colours (DESIGN.md frontmatter) */
   --color-*: initial;
@@ -52,18 +52,18 @@
 
   /* type ramp: one step per DESIGN.md role, each with its line height */
   --text-*: initial;
-  --text-display: clamp(2.4rem, 1.2rem + 4.6vw, 4.25rem);
-  --text-display--line-height: .98;
-  --text-display--letter-spacing: -.035em;
+  --text-display: clamp(2rem, 5vw, 3.4rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -.015em;
   --text-headline: clamp(1.75rem, 1.2rem + 1.6vw, 2.375rem);
   --text-headline--line-height: 1.12;
   --text-headline--letter-spacing: -.025em;
   --text-subsection: clamp(1.375rem, 1.1rem + .8vw, 1.75rem);
   --text-subsection--line-height: 1.18;
   --text-subsection--letter-spacing: -.02em;
-  --text-subtitle: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  --text-subtitle--line-height: 1.22;
-  --text-subtitle--letter-spacing: -.018em;
+  --text-subtitle: clamp(1rem, 2vw, 1.25rem);
+  --text-subtitle--line-height: 1.4;
+  --text-subtitle--letter-spacing: normal;
   --text-title: clamp(1.1875rem, 1.05rem + .4vw, 1.3125rem);
   --text-title--line-height: 1.2;
   --text-title--letter-spacing: -.015em;
@@ -218,6 +218,31 @@
     .arg .ath i { animation: argflow .9s linear infinite; }
   }
   @keyframes argflow { to { background-position: 9px 50%; } }
+
+  /* "Strength" in the title fills with Ink like a liquid that rises and drains; between fills it reads as an outline.
+     The text stays real text (search engines and screen readers get the word). Full and still with reduced motion. */
+  /* every title letter carries the liquid word's outline, so all of them read at the same weight */
+  .fx-title { -webkit-text-stroke: 1.5px var(--color-ink); }
+  .fx-liquid { display: inline-block; }   /* same tracking as the rest of the title */
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .fx-liquid {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--color-ink);
+      background: linear-gradient(0deg, var(--color-ink) 0 48%, #fff 48% 100%) 0 0 / 100% 220%;   /* a hard surface; the empty part is white */
+      -webkit-background-clip: text; background-clip: text;
+      background-position: 0 100%;   /* full: the still frame and the reduced-motion state */
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .fx-liquid { animation: fx-liquid 3.4s ease-in-out infinite; }
+    }
+  }
+  @media (forced-colors: active) {
+    :is(.fx-title, .fx-liquid) { color: CanvasText; background: none; -webkit-text-stroke: 0; }
+  }
+  @keyframes fx-liquid {
+    0%, 100% { background-position: 0 -110%; }
+    50% { background-position: 0 10%; }
+  }
 }
 
 /* ── BASE: the page frame and the reading text's element defaults ─────────── */

@@ -14,7 +14,7 @@
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --font-body: "Roboto", Helvetica, Arial, sans-serif;
-    --font-display: "Roboto", Helvetica, Arial, sans-serif;
+    --font-display: "Space Grotesk", "Roboto", Helvetica, Arial, sans-serif;
     --color-paper: #ffffff;
     --color-ink: #111418;
     --color-ink-hover: #2a2f36;
@@ -33,22 +33,18 @@
     --color-bad-tint: #fbedeb;
     --color-prob-tint: color-mix(in srgb, #1e5a8c 7%, #ffffff);
     --color-rel-tint: color-mix(in srgb, #8c6a00 8%, #ffffff);
-    --text-display: clamp(2.4rem, 1.2rem + 4.6vw, 4.25rem);
-    --text-display--line-height: .98;
-    --text-display--letter-spacing: -.035em;
+    --text-display: clamp(2rem, 5vw, 3.4rem);
+    --text-display--line-height: 1.05;
+    --text-display--letter-spacing: -.015em;
     --text-headline: clamp(1.75rem, 1.2rem + 1.6vw, 2.375rem);
     --text-headline--line-height: 1.12;
     --text-headline--letter-spacing: -.025em;
-    --text-subtitle: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-    --text-subtitle--line-height: 1.22;
-    --text-subtitle--letter-spacing: -.018em;
+    --text-subtitle: clamp(1rem, 2vw, 1.25rem);
+    --text-subtitle--line-height: 1.4;
+    --text-subtitle--letter-spacing: normal;
     --text-title: clamp(1.1875rem, 1.05rem + .4vw, 1.3125rem);
     --text-title--line-height: 1.2;
     --text-title--letter-spacing: -.015em;
-    --text-lede: 1.2rem;
-    --text-lede--line-height: 1.65;
-    --text-lede-wide: 1.375rem;
-    --text-lede-wide--line-height: 1.65;
     --text-body: 1.0625rem;
     --text-body--line-height: 1.65;
     --text-body-wide: 1.1875rem;
@@ -255,6 +251,9 @@
   }
   .absolute {
     position: absolute;
+  }
+  .fixed {
+    position: fixed;
   }
   .relative {
     position: relative;
@@ -520,10 +519,6 @@
     font-size: var(--text-figlabel);
     line-height: var(--tw-leading, var(--text-figlabel--line-height));
   }
-  .text-lede {
-    font-size: var(--text-lede);
-    line-height: var(--tw-leading, var(--text-lede--line-height));
-  }
   .text-link {
     font-size: var(--text-link);
     line-height: var(--tw-leading, var(--text-link--line-height));
@@ -588,6 +583,12 @@
     text-underline-offset: .2em;
     &:hover {
       text-decoration-color: var(--color-ink);
+    }
+  }
+  .text-ink\/80 {
+    color: color-mix(in srgb, #111418 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-ink) 80%, transparent);
     }
   }
   .text-label {
@@ -665,6 +666,10 @@
   .marker\:text-label::-webkit-details-marker {
     color: var(--color-label);
   }
+  .before\:content-\[attr\(data-label\)\]::before {
+    --tw-content: attr(data-label);
+    content: var(--tw-content);
+  }
   @media (hover: hover) {
     .hover\:text-ink:hover {
       color: var(--color-ink);
@@ -740,10 +745,6 @@
     .lg\:text-body-wide {
       font-size: var(--text-body-wide);
       line-height: var(--tw-leading, var(--text-body-wide--line-height));
-    }
-    .lg\:text-lede-wide {
-      font-size: var(--text-lede-wide);
-      line-height: var(--tw-leading, var(--text-lede-wide--line-height));
     }
   }
   @media (pointer: coarse) {
@@ -965,11 +966,10 @@
     position: relative;
     margin: 0;
   }
-  @media (min-width:62.5rem) {
+  @media (min-width:48rem) {
     #poster .fig {
-      grid-template-columns: auto 27rem;
-      justify-content: center;
-      column-gap: 2.5rem;
+      grid-template-columns: minmax(0,22rem) minmax(20rem,1fr);
+      column-gap: 2rem;
       row-gap: 1.25rem;
       align-items: start;
       width: min(59.5rem,calc(100vw - 3rem));
@@ -1001,6 +1001,13 @@
       font-size: .875rem;
       line-height: 1.35;
       margin-top: .2rem;
+    }
+  }
+  @media (min-width:62.5rem) {
+    #poster .fig {
+      grid-template-columns: auto 27rem;
+      justify-content: center;
+      column-gap: 2.5rem;
     }
   }
   #poster svg {
@@ -2161,7 +2168,7 @@
   #poster .readout.vs {
     grid-template-columns: minmax(0,1fr);
   }
-  @media (min-width:40rem) {
+  @media (min-width:62.5rem) {
     #poster .readout.vs {
       grid-template-columns: 1fr 1fr;
     }
@@ -2290,6 +2297,9 @@
       gap: 1.75rem;
       align-items: start;
     }
+  }
+  #poster #j-p1 .jres {
+    grid-template-columns: minmax(0,1fr);
   }
   #poster .jnum .lab {
     display: block;
@@ -3162,9 +3172,6 @@
     #poster #j-p1.jcard {
       margin-top: 0;
     }
-    #poster #j-p1 .jres {
-      grid-template-columns: minmax(0,1fr);
-    }
     #poster #j-s2 .jcols {
       row-gap: 1.75rem;
     }
@@ -3564,6 +3571,9 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+  #poster h2 .kicker .kof::before {
+    content: attr(data-of);
+  }
   #poster .map-mini {
     display: none;
   }
@@ -3729,6 +3739,42 @@
   @keyframes argflow {
     to {
       background-position: 9px 50%;
+    }
+  }
+  .fx-title {
+    -webkit-text-stroke: 1.5px var(--color-ink);
+  }
+  .fx-liquid {
+    display: inline-block;
+  }
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .fx-liquid {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--color-ink);
+      background: linear-gradient(0deg, var(--color-ink) 0 48%, #fff 48% 100%) 0 0 / 100% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      background-position: 0 100%;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .fx-liquid {
+        animation: fx-liquid 3.4s ease-in-out infinite;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    :is(.fx-title, .fx-liquid) {
+      color: CanvasText;
+      background: none;
+      -webkit-text-stroke: 0;
+    }
+  }
+  @keyframes fx-liquid {
+    0%, 100% {
+      background-position: 0 -110%;
+    }
+    50% {
+      background-position: 0 10%;
     }
   }
 }
@@ -4023,6 +4069,11 @@
   inherits: false;
   initial-value: 0;
 }
+@property --tw-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -4072,6 +4123,7 @@
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;
+      --tw-content: "";
     }
   }
 }

@@ -51,11 +51,11 @@
 /* plot */
 #poster .fig{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:2rem 0 1.5rem}
 #poster .plot{position:relative;margin:0}
-@media (min-width:62.5rem){
-  /* wide screens: cap the map at 36rem so the side panel gets the rest */
-  /* wide screens: the figure breaks out of the text column; map column hugs the square map, panel is fixed */
-  #poster .fig{grid-template-columns:auto 27rem;justify-content:center;column-gap:2.5rem;row-gap:1.25rem;align-items:start;
-    width:min(59.5rem,calc(100vw - 3rem));margin-left:calc((100% - min(59.5rem,calc(100vw - 3rem)))/2)}   /* 30rem map + 2.5rem gap + 27rem panel */
+@media (min-width:48rem){
+  /* from tablet width the map and its panel sit side by side; the figure breaks out of the text column.
+     Mid screens: the map is at most 22rem wide, the panel (at least 20rem) takes the rest. */
+  #poster .fig{grid-template-columns:minmax(0,22rem) minmax(20rem,1fr);column-gap:2rem;row-gap:1.25rem;align-items:start;
+    width:min(59.5rem,calc(100vw - 3rem));margin-left:calc((100% - min(59.5rem,calc(100vw - 3rem)))/2)}
   #poster .plot{position:sticky;top:calc(var(--dockh) + 1rem)}
   #poster .side{padding-top:16px}      /* = map top margin M.t, so the panel's top edge meets the plot's */
   #poster .side .srow{grid-template-columns:1fr 3.4rem;padding:.1rem 0;min-height:0}
@@ -63,6 +63,10 @@
   #poster .side .srow+.srow{margin-top:.8rem}
   #poster .side .srow label > b{font-weight:400;font-size:.9375rem}
   #poster .side .srow label small{font-size:.875rem;line-height:1.35;margin-top:.2rem}
+}
+@media (min-width:62.5rem){
+  /* wide screens: the map column hugs the square map (at most 30rem), the panel is 27rem */
+  #poster .fig{grid-template-columns:auto 27rem;justify-content:center;column-gap:2.5rem}   /* 30rem map + 2.5rem gap + 27rem panel */
 }
 #poster svg{display:block;width:100%;height:auto;overflow:visible}
 #poster svg text{font-family:var(--sans);fill:var(--label)}
@@ -332,7 +336,7 @@
 #poster .readout.vs svg{margin-top:.5rem}
 #poster .truth .key{margin-right:.45rem}
 #poster .readout.vs{grid-template-columns:minmax(0,1fr)}
-@media (min-width:40rem){ #poster .readout.vs{grid-template-columns:1fr 1fr} }
+@media (min-width:62.5rem){ #poster .readout.vs{grid-template-columns:1fr 1fr} }   /* side by side only when each plot gets ~22rem; narrower, its labels shrink below 10px */
 #poster .readout.vs>div{padding:.8rem .95rem .85rem}
 #poster .readout.vs p+p{margin-top:.35rem}
 #poster .call{font-weight:650}
@@ -371,6 +375,7 @@
 /* result card: the number and its reading on the left, the training distributions on the right */
 #poster .jres{display:grid;gap:1rem}
 @media (min-width:48rem){ #poster .jres{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.75rem;align-items:start} }
+#poster #j-p1 .jres{grid-template-columns:minmax(0,1fr)}   /* step 2 moves its plot out of the card, so the number stands alone at every width */
 #poster .jnum .lab{display:block;font-weight:600}
 #poster .jnum .num{display:block;font-size:1.75rem;font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:.1rem 0 .4rem;font-variant-numeric:tabular-nums}
 #poster .jnum.p :is(.lab,.num){color:var(--prob)}
@@ -589,7 +594,6 @@
 @media (min-width:62.5rem){
   #poster #j-s2 .jcols{grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:2.25rem;align-items:start}
   #poster #j-p1.jcard{margin-top:0}
-  #poster #j-p1 .jres{grid-template-columns:minmax(0,1fr)}
   /* second row: the plot under the prompt card, the call beside it */
   #poster #j-s2 .jcols{row-gap:1.75rem}
   #poster #j-s2 .jcols > .s2side{align-self:start;margin-top:1.5rem;max-width:24rem}
@@ -701,6 +705,7 @@
 #poster h2 .kicker .kl{font-weight:650;color:var(--accent);white-space:nowrap}
 #poster h2 .kicker .kr{flex:1;height:1px;background:var(--rule)}
 #poster h2 .kicker .kof{font-weight:500;color:var(--label);font-variant-numeric:tabular-nums;white-space:nowrap}
+#poster h2 .kicker .kof::before{content:attr(data-of)}   /* drawn by CSS so the heading's text stays "Part 1 Why care…" for search engines */
 /* phones: the tapped point's question, scores and verdict right under the plot (the full card is a screen below) */
 #poster .map-mini{display:none}
 @media (max-width:36rem){
