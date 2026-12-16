@@ -11,10 +11,13 @@ This is Germans Savcisens' personal academic website and blog (savcisens.com), b
 ```bash
 npm run dev              # hugo server -D — local dev server with drafts, live reload
 npm run dev:css          # watch-mode Tailwind build (run alongside `dev` if editing static/src/globals.css)
-npm run build:css        # one-off Tailwind build: site (static/src/output.css) + argstr page (static/argstr/argstr.css)
-npm run build:css:argstr # argstr page only; dev:css:argstr watches it
-npm run build:css:prod   # minified production Tailwind build
+npm run dev:css:argstr   # watch-mode Tailwind build for the /argstr/ page only
+npm run build:css        # one-off Tailwind build: build:css:site + build:css:argstr
+npm run build:css:site   # main site only: static/src/globals.css -> static/src/output.css
+npm run build:css:argstr # argstr page only: static/src/argstr/input.css -> static/argstr/argstr.css
+npm run build:css:prod   # minified production Tailwind build (NODE_ENV=production)
 npm run build            # full production build: build:css:prod + hugo --gc --minify -> public/
+npm run build:cv         # hugo build, then lualatex compiles public/cv/resume.tex and copies it to static/docs/Resume.pdf (needs lualatex)
 npm run format           # prettier --write .
 npm run format:check     # prettier --check .
 npm run lint:md          # markdownlint on all *.md (excludes node_modules, public)
@@ -22,6 +25,20 @@ npm run lint:md:fix      # markdownlint --fix
 ```
 
 There is no JS/Go test suite — validation is build success (`hugo --gc --minify` must exit cleanly) plus lint/format checks above. When changing templates or content, run the dev server and check the affected page in a browser.
+
+## Preview workflow (for agents making UI/CSS/content edits)
+
+Templates reference the compiled `static/src/output.css`, so Tailwind must be rebuilt for new or changed classes to appear. Run two background processes while working:
+
+1. **Tailwind watcher:** `npm run dev:css` (run in the background). Rebuilds `output.css` whenever `globals.css`, a layout, or content changes. If editing `/argstr/`, also run `npm run dev:css:argstr` in the background.
+2. **Hugo server:** `npm run dev -- --port 1313` (run in the background). Hugo live-reloads the browser when `output.css` or any template/content changes.
+
+Then:
+
+- **Print the local link for the user** at the start of the work and in the final summary, pointing at the page that changed, e.g. `http://localhost:1313/`, `http://localhost:1313/publications/`, `http://localhost:1313/argstr/`. If 1313 is taken, Hugo picks another port: read it from the server output and print that instead.
+- **Verify visually** before reporting done (e.g. screenshot the changed page at desktop and mobile widths).
+- **Before finishing:** stop the Tailwind watcher, then rebuild only the CSS you touched in its committed format: `static/src/output.css` is committed minified (`npx cross-env NODE_ENV=production npm run build:css:site`); rebuild `static/argstr/argstr.css` only when its sources changed. Then run `hugo --gc --minify` to confirm a clean build. Stop only the background processes you started.
+- If the watcher is not running, a quick fallback is `npm run build:css:site` after each CSS/class change.
 
 CI (`.github/workflows/hugo-page.yml`) builds CSS then runs `hugo --gc --minify` and deploys `public/` to GitHub Pages on push to `main`. Hugo version is pinned via `HUGO_VERSION` in that workflow — keep it in sync with the locally installed Hugo when bumping.
 

@@ -7,25 +7,25 @@
 <link rel="icon" href="/argstr/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/argstr/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/argstr/apple-touch-icon.png">
-<title>Argument Strength at Scale: Relevance vs. Probability in LLMs</title>
+<title>Interactive Explainer: Argument Strength in LLMs</title>
 <meta name="description" content="Interactive explainer: does Bayesian relevance tell sound arguments from unsound ones better than conditional probability in 27 large language models?">
 <link rel="canonical" href="https://savcisens.com/argstr/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Argument Strength at Scale">
+<meta property="og:title" content="Interactive Explainer: Argument Strength in LLMs">
 <meta property="og:description" content="Interactive explainer: Bayesian relevance vs. conditional probability in large language models.">
 <meta property="og:url" content="https://savcisens.com/argstr/">
-<meta property="og:image" content="https://savcisens.com/argstr/og.png">
+<meta property="og:image" content="https://savcisens.com/argstr/og.png?v=2026-12-16">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in LLMs. Interactive demo by Germans Savcisens, Branden Fitelson and Tina Eliassi-Rad.">
+<meta property="og:image:alt" content="An interactive explainer: Argument Strength at Scale, Bayesian Relevance vs. Conditional Probability in LLMs, by Germans Savcisens, Branden Fitelson and Tina Eliassi-Rad, beside a chart of arguments plotted by probability and relevance.">
 <meta property="og:site_name" content="Germans Savcisens">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@germansave">
-<meta name="twitter:title" content="Argument Strength at Scale">
+<meta name="twitter:title" content="Interactive Explainer: Argument Strength in LLMs">
 <meta name="twitter:description" content="Interactive explainer: Bayesian relevance vs. conditional probability in large language models.">
-<meta name="twitter:image" content="https://savcisens.com/argstr/og.png">
-<meta name="twitter:image:alt" content="Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in LLMs. Interactive demo by Germans Savcisens, Branden Fitelson and Tina Eliassi-Rad.">
+<meta name="twitter:image" content="https://savcisens.com/argstr/og.png?v=2026-12-16">
+<meta name="twitter:image:alt" content="An interactive explainer: Argument Strength at Scale, Bayesian Relevance vs. Conditional Probability in LLMs, by Germans Savcisens, Branden Fitelson and Tina Eliassi-Rad, beside a chart of arguments plotted by probability and relevance.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,17 +33,17 @@
     {
       "@type": "Article",
       "@id": "https://savcisens.com/argstr/#article",
-      "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25113921", "url": "https://doi.org/10.5281/zenodo.25113921"},
-      "sameAs": ["https://doi.org/10.5281/zenodo.25113921"],
-      "headline": "Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in LLMs",
-      "alternativeHeadline": "An interactive explainer of the paper",
+      "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25113920", "url": "https://doi.org/10.5281/zenodo.25113920"},
+      "sameAs": ["https://doi.org/10.5281/zenodo.25113921", "https://doi.org/10.5281/zenodo.25113920"],
+      "headline": "Interactive Explainer: Argument Strength in LLMs",
+      "alternativeHeadline": "Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in LLMs",
       "description": "Interactive explainer: does Bayesian relevance tell sound arguments from unsound ones better than conditional probability in 27 large language models?",
       "url": "https://savcisens.com/argstr/",
       "mainEntityOfPage": {"@type": "WebPage", "@id": "https://savcisens.com/argstr/"},
       "image": {"@type": "ImageObject", "url": "https://savcisens.com/argstr/og.png", "width": 1200, "height": 630},
       "inLanguage": "en",
       "datePublished": "2026-12-11T00:00:00-05:00",
-      "dateModified": "2026-12-14T00:00:00-05:00",
+      "dateModified": "2026-12-16T00:00:00-05:00",
       "learningResourceType": "Interactive explainer",
       "author": [
         {"@id": "https://savcisens.com/#person"},
@@ -52,8 +52,8 @@
       ],
       "publisher": {"@id": "https://savcisens.com/#person"},
       "keywords": ["large language models", "argument strength", "Bayesian relevance", "conditional probability", "confirmation theory", "PopQA"],
+      "citation": {"@id": "https://arxiv.org/abs/2612.12407"},
       "isBasedOn": [
-        {"@id": "https://arxiv.org/abs/2612.12407"},
         {"@type": "SoftwareSourceCode", "name": "Code and data for Argument Strength at Scale", "codeRepository": "https://github.com/carlomarxdk/argument-strength-at-scale", "url": "https://github.com/carlomarxdk/argument-strength-at-scale"}
       ],
       "isPartOf": {"@type": "WebSite", "@id": "https://savcisens.com/#website", "url": "https://savcisens.com/"}
@@ -61,23 +61,8 @@
     {
       "@type": "ScholarlyArticle",
       "@id": "https://arxiv.org/abs/2612.12407",
-      "headline": "Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models",
-      "url": "https://arxiv.org/abs/2612.12407",
-      "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.48550/arXiv.2612.12407"},
-      "datePublished": "2026-12-08",
-      "author": [
-        {"@id": "https://savcisens.com/#person"},
-        {"@type": "Person", "name": "Branden Fitelson"},
-        {"@type": "Person", "name": "Tina Eliassi-Rad"}
-      ],
-      "sameAs": [
-        "https://doi.org/10.48550/arXiv.2612.12407",
-        "https://www.wikidata.org/wiki/Q142431689"
-      ],
-      "subjectOf": [
-        {"@type": "WebPage", "@id": "https://savcisens.com/publications/items/argument/", "url": "https://savcisens.com/publications/items/argument/"},
-        {"@id": "https://savcisens.com/argstr/#article"}
-      ]
+      "name": "Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models",
+      "url": "https://arxiv.org/abs/2612.12407"
     },
     {
       "@type": "Person",
@@ -114,7 +99,7 @@
 <!-- KaTeX is fetched now but runs at the end of the body, so the text paints first -->
 <link rel="preload" href="vendor/katex/katex.min.js" as="script">
 <link rel="preload" href="vendor/katex/auto-render.min.js" as="script">
-<link rel="stylesheet" href="argstr.css?v=2026-12-14n">
+<link rel="stylesheet" href="argstr.css?v=2026-12-16e">
 </head>
 <body>
 <div id="poster">
@@ -134,13 +119,10 @@
 <main>
 <header id="top">
   <a class="mb-3 inline-flex items-center gap-1.5 text-back font-strong text-muted no-underline hover:text-ink focus-ink" href="/blog/"><svg class="size-em shrink-0 overflow-visible" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to blog</a>
-  <h1 class="m-0 text-display font-display font-bold text-balance"><span class="block fx-title"><span class="sm:whitespace-nowrap">Argument <span class="fx-liquid">Strength</span></span> <span class="sm:whitespace-nowrap">at Scale</span></span> <span class="mt-3 block text-subtitle font-medium text-balance text-ink/80"><span class="rw font-semibold">Bayesian Relevance</span> <span class="font-normal text-label">vs.</span> <span class="pw font-semibold">Conditional Probability</span> in&nbsp;LLMs</span></h1>
-  <p class="mt-2 mb-0 text-subtitle italic text-muted">An interactive explainer of the paper.</p>
-  <dl class="mt-7 flex flex-wrap gap-x-10 gap-y-3 border-y border-rule py-4 text-value md:grid md:grid-cols-byline md:gap-x-8 md:gap-y-0">
+  <h1 class="m-0 text-display font-display font-bold text-balance"><span class="mb-3 block text-subtitle font-medium text-ink">An <span class="fx-knob">interactive</span> explainer:</span> <span class="block fx-title"><span class="sm:whitespace-nowrap">Argument <span class="fx-liquid">Strength</span></span> <span class="sm:whitespace-nowrap">at Scale</span></span> <span class="mt-3 block text-subtitle font-medium text-balance text-ink/80"><span class="rw font-semibold">Bayesian Relevance</span> <span class="font-normal text-label">vs.</span> <span class="pw font-semibold">Conditional Probability</span> in&nbsp;LLMs</span></h1>
+  <dl class="mt-7 flex flex-wrap gap-x-10 gap-y-3 border-y border-rule py-4 text-value">
     <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">Authors</dt><dd><span class="whitespace-nowrap">Germans Savcisens</span>, <span class="whitespace-nowrap">Branden Fitelson</span> and <span class="whitespace-nowrap">Tina Eliassi-Rad</span></dd></div>
-    <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">Published</dt><dd><time class="tabular-nums whitespace-nowrap" datetime="2026-12-11">11 Dec 2026</time></dd></div>
-    <div class="upd"><dt class="mb-1 text-overline font-heavy uppercase text-muted">Updated</dt><dd><time class="tabular-nums whitespace-nowrap" datetime="2026-12-14">14 Dec 2026</time></dd></div>
-    <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">DOI</dt><dd><a class="link-quiet tabular-nums focus-ink" href="https://doi.org/10.5281/zenodo.25113921">10.5281/zenodo.25113921</a></dd></div>
+    <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">Last updated</dt><dd><time class="tabular-nums whitespace-nowrap" datetime="2026-12-16">16 Dec 2026</time></dd></div>
   </dl>
   <p class="links mt-4 mb-0 flex max-w-none flex-wrap gap-x-7 text-link font-medium"><a class="group inline-flex min-h-8 items-center gap-0.75 link-quiet focus-ink coarse:min-h-11" href="https://www.alphaxiv.org/abs/2612.12407">Read the preprint<svg class="size-em shrink-0 text-label transition duration-200 ease-out-expo motion-reduce:transition-none group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="group inline-flex min-h-8 items-center gap-0.75 link-quiet focus-ink coarse:min-h-11" href="https://github.com/carlomarxdk/argument-strength-at-scale">Code<svg class="size-em shrink-0 text-label transition duration-200 ease-out-expo motion-reduce:transition-none group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="abs-t group inline-flex min-h-8 cursor-pointer items-center gap-0.75 link-quiet focus-ink coarse:min-h-11" aria-expanded="false" aria-controls="abstract">Abstract<svg class="size-em shrink-0 text-label transition duration-200 ease-out-expo motion-reduce:transition-none group-hover:text-ink group-aria-expanded:rotate-180" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
   <div class="mt-1 pb-3 [&[hidden]]:m-0 [&[hidden]]:p-0 [&_p]:mt-2.5 [&_p]:mb-0 [&_p]:max-w-none [&_p]:text-abstract" id="abstract" role="region" aria-label="Abstract" hidden="until-found">
@@ -393,6 +375,15 @@
     <li id="ref-salmon1970">Salmon, W. C. (1970). Statistical explanation. In R. G. Colodny (Ed.), <i>The nature and function of scientific theories</i> (pp. 173–231). University of Pittsburgh Press.</li>
     <li id="ref-savcisens2026">Savcisens, G., &amp; Eliassi-Rad, T. (2026). The trilemma of truth in large language models. In <i>Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing</i>. <a href="https://doi.org/10.18653/2026.emnlp-main.7">doi.org/10.18653/2026.emnlp-main.7</a></li>
   </ol>
+</section>
+<section id="about" aria-labelledby="about-h">
+  <h2 id="about-h">About this article</h2>
+  <dl class="m-0 flex flex-wrap gap-x-10 gap-y-3 border-y border-rule py-4 text-value">
+    <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">Published</dt><dd><time class="tabular-nums whitespace-nowrap" datetime="2026-12-11">11 Dec 2026</time></dd></div>
+    <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">Updated</dt><dd><time class="tabular-nums whitespace-nowrap" datetime="2026-12-16">16 Dec 2026</time></dd></div>
+    <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">DOI</dt><dd><a class="link-quiet tabular-nums focus-ink" href="https://doi.org/10.5281/zenodo.25113920">10.5281/zenodo.25113920</a></dd></div>
+    <div><dt class="mb-1 text-overline font-heavy uppercase text-muted">Paper</dt><dd><a class="link-quiet tabular-nums focus-ink" href="https://doi.org/10.48550/arXiv.2612.12407">arXiv:2612.12407</a></dd></div>
+  </dl>
 </section>
 <section id="comments" class="comments" aria-labelledby="comments-h">
   <h2 id="comments-h">Comments</h2>
