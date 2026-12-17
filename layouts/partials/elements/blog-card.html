@@ -1,45 +1,20 @@
-<div class="card">
+{{- /* One post on the Blog page, in the condensed list style shared with publications, talks and teaching:
+       month and year, title, subtitle, a short description, tags. Posts with `externalURL` (e.g. the /argstr/ explainer) link there. */ -}}
+<article class="card card-past">
   <div class="card-date">
-    {{ if .Date }}
-      <p>{{ .Date.Format "Jan 2, 2006" }}</p>
-    {{ end }}
+    {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2006" }}</time>{{ end }}
   </div>
   <div class="card-content">
-
-    {{/* Title */}}
     <h3 class="card-title">
       <a href="{{ with .Params.externalURL }}{{ . | relURL }}{{ else }}{{ .Permalink }}{{ end }}" class="a-hov">{{ .Title }}</a>
     </h3>
-
-    {{/* Subtitle — venue, conference, journal */}}
-    {{ if .Params.subtitle }}
-      <p class="card-subtitle">{{ .Params.subtitle }}</p>
-    {{ end }}
-
-    {{/* Authors */}}
-    {{ if .Params.authors }}
-      <p class="card-meta">
-        {{ delimit .Params.authors ", " }}
-      </p>
-    {{ end }}
-
-    {{/* Description / abstract */}}
-    {{ if .Params.description }}
-      <p class="card-description">{{ .Params.description | plainify | truncate 200}}</p>
-        {{ else if .Summary }}
-    <p class="text-sm tracking-tight text-gray-600 mt-1">
-      {{ .Summary | plainify | truncate 200 }}
-    </p>
-    {{ end }}
-
-    {{/* Tags / badges — e.g. type of paper, status */}}
-    {{ if .Params.tags }}
+    {{ with .Params.subtitle }}<p class="card-subtitle">{{ . }}</p>{{ end }}
+    {{ with .Params.authors }}<p class="card-meta">{{ delimit . ", " }}</p>{{ end }}
+    {{ with .Params.description | default .Summary }}<p class="card-description">{{ . | plainify | truncate 200 }}</p>{{ end }}
+    {{ with .Params.tags }}
       <div class="card-tags">
-        {{ range .Params.tags }}
-          <span class="card-tag">{{ . }}</span>
-        {{ end }}
+        {{ range . }}<span class="card-tag">{{ . }}</span>{{ end }}
       </div>
     {{ end }}
-
   </div>
-</div>
+</article>

@@ -8,6 +8,7 @@ tags: ["LLMs", "research", "explainer", "interactive"]
 categories: ["science"]
 author: Germans Savcisens
 hidden: false
+cv: true
 # The explainer itself is a standalone page at /argstr/ (static/argstr/index.html).
 # This entry only lists it on the blog; no page is rendered under /blog/.
 externalURL: "/argstr/"

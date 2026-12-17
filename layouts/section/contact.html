@@ -88,7 +88,7 @@
               </address>
             </div>
             <div class="md:col-span-3 font-cabin">
-              {{- /* Same source as the footer: [params.footer_address] in hugo.toml */ -}}
+              {{- /* From [params.footer_address] in hugo.toml (also used by the CV) */ -}}
               {{ with .Site.Params.footer_address }}
               <address class="not-italic">
                 {{ with .institute }}<strong>{{ . }}</strong><br />{{ end }}

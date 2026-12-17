@@ -1,22 +1,47 @@
 <section>
   <div class="container max-w-3xl">
 
+    {{- /* Community service: grouped by year (newest first); the year shows once, on the year's first row.
+           Within a year, repeat service for the same journal or conference ("series") is one row with a count. */ -}}
+    <nav class="jump-links-wrap" aria-label="On this page">
+      <ul class="jump-links">
+        <li><a href="#service">Community Service</a></li>
+        <li><a href="#lecturing">Lecturing</a></li>
+        <li><a href="#supervision">Supervision</a></li>
+      </ul>
+    </nav>
 
-    <h2 class="section-heading">Community Service</h2>
-    {{ range sort .Pages.ByDate.Reverse }}
-      {{ if eq .Params.course_type "service" }}{{ partial "teaching/community.html" . }}{{ end }}
+    <h2 id="service" class="section-heading">Community Service</h2>
+    {{ $service := where .Pages "Params.course_type" "service" }}
+    {{ range $service.GroupByDate "2006" }}
+      {{ $year := .Key }}
+      {{ $group := .Pages }}
+      {{ $seen := slice }}
+      {{ $first := true }}
+      {{ range $group.ByDate.Reverse }}
+        {{ $series := .Params.series | default .Title }}
+        {{ if not (in $seen $series) }}
+          {{ $seen = $seen | append $series }}
+          {{ $same := where $group "Params.series" $series }}
+          {{ if not .Params.series }}{{ $same = slice . }}{{ end }}
+          {{ partial "teaching/community.html" (dict "page" . "year" (cond $first $year "") "count" (len $same) "series" $series) }}
+          {{ $first = false }}
+        {{ end }}
+      {{ end }}
     {{ end }}
 
-    <h2 class="section-heading mt-8">Lecturing</h2>
-    {{ range sort .Pages.ByDate.Reverse }}
-      {{ if eq .Params.course_type "teaching" }}{{ partial "teaching/course.html" . }}{{ end }}
+    <h2 id="lecturing" class="section-heading mt-8">Lecturing</h2>
+    {{- /* Lecturing and supervision: grouped by year the same way, one row per entry */ -}}
+    {{ range (where .Pages "Params.course_type" "teaching").GroupByDate "2006" }}
+      {{ $year := .Key }}
+      {{ range $i, $p := .Pages.ByDate.Reverse }}{{ partial "teaching/course.html" (dict "page" $p "year" (cond (eq $i 0) $year "")) }}{{ end }}
     {{ end }}
 
-    <h2 class="section-heading mt-8">Supervision</h2>
-    {{ range sort .Pages.ByDate.Reverse }}
-      {{ if eq .Params.course_type "supervision" }}{{ partial "teaching/project.html" . }}{{ end }}
+    <h2 id="supervision" class="section-heading mt-8">Supervision</h2>
+    {{ range (where .Pages "Params.course_type" "supervision").GroupByDate "2006" }}
+      {{ $year := .Key }}
+      {{ range $i, $p := .Pages.ByDate.Reverse }}{{ partial "teaching/project.html" (dict "page" $p "year" (cond (eq $i 0) $year "")) }}{{ end }}
     {{ end }}
-
 
   </div>
 </section>

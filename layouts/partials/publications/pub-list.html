@@ -1,7 +1,16 @@
 <section>
   <div class="container max-w-3xl">
 
-  <h2 class="section-heading">Pre-prints</h2>
+  <nav class="jump-links-wrap" aria-label="On this page">
+    <ul class="jump-links">
+      <li><a href="#preprints">Pre-prints</a></li>
+      <li><a href="#published">Published</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#theses">Theses</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="preprints" class="section-heading">Pre-prints</h2>
   {{ $hasPreprints := false }}
   {{ range .Pages.ByDate.Reverse }}
     {{ if eq .Params.publication_type "preprint" }}
@@ -13,7 +22,7 @@
     <p class="font-cabin text-sm italic text-stone-500">Working on new projects. Stay tuned!</p>
   {{ end }}
 
-  <h2 class="section-heading mt-8">Published</h2>
+  <h2 id="published" class="section-heading mt-8">Published</h2>
   {{ $hasPublished := false }}
   {{ range .Pages.ByDate.Reverse }}
     {{ if eq .Params.publication_type "published" }}
@@ -25,7 +34,7 @@
     <p class="font-cabin text-sm italic text-stone-500">No publications yet.</p>
   {{ end }}
 
-  <h2 class="section-heading mt-8">Software</h2>
+  <h2 id="software" class="section-heading mt-8">Software</h2>
   {{ $hasSoftware := false }}
   {{ range .Pages.ByDate.Reverse }}
     {{ if eq .Params.publication_type "software" }}
@@ -37,7 +46,7 @@
     <p class="font-cabin text-sm italic text-stone-500">No software yet.</p>
   {{ end }}
 
-  <h2 class="section-heading mt-8">Theses</h2>
+  <h2 id="theses" class="section-heading mt-8">Theses</h2>
   {{ $hasTheses := false }}
   {{ range .Pages.ByDate.Reverse }}
     {{ if eq .Params.publication_type "thesis" }}

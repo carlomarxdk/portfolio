@@ -28,6 +28,8 @@ There is no JS/Go test suite — validation is build success (`hugo --gc --minif
 
 ## Preview workflow (for agents making UI/CSS/content edits)
 
+**Main-site scripts at a glance** (everything except `/argstr/`): `dev:css` (watch), `dev` (Hugo server), `build:css:site` (one-off rebuild), `build:css:prod` / `build` (production), `format` / `format:check`, `lint:md` / `lint:md:fix`, and `build:cv` when CV content changes. All are defined in `package.json` and described under Commands above. Skip the `*:argstr` scripts unless `/argstr/` files changed.
+
 Templates reference the compiled `static/src/output.css`, so Tailwind must be rebuilt for new or changed classes to appear. Run two background processes while working:
 
 1. **Tailwind watcher:** `npm run dev:css` (run in the background). Rebuilds `output.css` whenever `globals.css`, a layout, or content changes. If editing `/argstr/`, also run `npm run dev:css:argstr` in the background.

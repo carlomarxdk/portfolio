@@ -3,24 +3,11 @@
   <div class="border-t border-stone-200"></div>
 
   <div class="py-6">
-
-    <!-- Nav links -->
-    <ul class="flex flex-wrap items-center justify-center gap-0 mb-8">
-      {{ range .Site.Menus.main.ByWeight }}
-        <li><a href="{{ .URL }}" class="nav-item">{{ .Name }}</a></li>
-      {{ end }}
-    </ul>
-
-    <!-- Social + Address row -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {{ partial "footer-social.html" . }}
-      {{ partial "footer-address.html" . }}
-    </div>
-
+    {{ partial "footer-social.html" . }}
   </div>
 
   <!-- Credits -->
-  <div class="border-t border-stone-200 py-4">
+  <div class="pb-6">
     <p class="font-cabin text-xs tracking-wide text-stone-500 text-center leading-relaxed">
       Licensed under
       <a href="https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1"

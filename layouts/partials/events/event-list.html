@@ -5,7 +5,7 @@
   <h2 class="section-heading">Upcoming Talks</h2>
   {{ $hasUpcoming := false }}
   {{ range .Pages.ByDate }}
-    {{ $date := time .Params.event_date }}
+    {{ $date := .Date }}
     {{ if $date.After (time.Now.AddDate 0 0 -1) }}
       {{ $hasUpcoming = true }}
       {{ partial "events/event.html" . }}
@@ -17,7 +17,7 @@
 
   <h2 class="section-heading mt-8">Past Talks</h2>
   {{ range .Pages.ByDate.Reverse }}
-    {{ $date := time .Params.event_date }}
+    {{ $date := .Date }}
     {{ if $date.Before time.Now }}
       {{ partial "events/prev-event.html" . }}
     {{ end }}

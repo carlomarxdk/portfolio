@@ -119,8 +119,7 @@
       <section class="mb-8 print:mb-4">
         <h2 class="cv-heading">Talks &amp; Presentations</h2>
         <ul class="cv-list">
-          {{ range $talks.Pages.ByDate.Reverse }} {{ $date := time
-          .Params.event_date }}
+          {{ range $talks.Pages.ByDate.Reverse }} {{ $date := .Date }}
           <li class="cv-entry">
             <div class="cv-entry-row">
               <span class="cv-entry-title">{{ .Title }}</span>

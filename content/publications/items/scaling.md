@@ -2,7 +2,7 @@
 title: "Scaling of Capability and Efficiency at Inference Time in Large Reasoning Models"
 date: 2026-09-23
 publishDate: 2026-09-23
-authors: [Moritz Laber, Zohair Shafi, Germans Savcisens, Brennan Klein, Matteo Chinazzi, Samuel V. Scarpino, Albert-László Barabási, Tina Eliassi-Rad]
+authors: [Moritz Laber, Zohair Shafi, Germans Savcisens, Brennan Klein, Matteo Chinazzi, Samuel V. Scarpino, Albert-László Barabási, Alessandro Vespignani, Tina Eliassi-Rad]
 publication_type: preprint
 hidden: true
 highlight: false

@@ -1,0 +1,19 @@
+{{- /* The paper's quick links under its header: the paper itself first, then arXiv (when the paper link is not
+       already arXiv), the resources marked `on-page` (their DOI in a quick tooltip, styled in globals.css; this replaced the sidebar's Resources box), and a jump to the citation. */ -}}
+{{- $pubLink := .Params.pub_link | default "" -}}
+<nav class="paper-links" aria-label="Paper links">
+  {{- with $pubLink }}
+  <a href="{{ . }}" target="_blank" rel="noopener" class="paper-link paper-link-primary">Read the paper<span class="sr-only"> (opens in new tab)</span><span aria-hidden="true"> ↗</span></a>
+  {{- end }}
+  {{- with .Params.arxiv }}{{ if not (in $pubLink "arxiv.org") }}
+  <a href="https://arxiv.org/abs/{{ . }}" target="_blank" rel="noopener" class="paper-link">arXiv<span class="sr-only"> (opens in new tab)</span></a>
+  {{- end }}{{ end }}
+  {{- with .Params.resources }}{{ range where . "on-page" true }}
+    {{- $name := .name }}{{ $doi := .doi -}}
+    {{- $href := .link }}{{ if and (not $href) .doi }}{{ $href = printf "https://doi.org/%s" .doi }}{{ end }}
+    {{- if $href }}
+  <a href="{{ $href }}" target="_blank" rel="noopener" class="paper-link"{{ with $doi }} data-doi="DOI {{ . }}"{{ end }}>{{ $name }}<span class="sr-only">{{ with $doi }}, DOI {{ . }}{{ end }} (opens in new tab)</span></a>
+    {{- end }}
+  {{- end }}{{ end }}
+  <a href="#cite" class="paper-link">Cite</a>
+</nav>

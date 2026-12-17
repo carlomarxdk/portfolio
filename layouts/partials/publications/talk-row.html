@@ -1,0 +1,40 @@
+{{- /* One related talk on a paper page, in the year-grouped compact style of Teaching & Services.
+       Called with (dict "item" <own|extra item from publications/single.html> "year" "2026" or "").
+       own: a talk page from content/talks (plus the paper's optional entry.link, e.g. its poster);
+       extra: a talk given by someone else, straight from the paper's `extra_talks`. */ -}}
+{{- $it := .item -}}
+{{- $year := .year -}}
+{{- $title := "" }}{{ $href := "" }}{{ $date := time $it.date }}{{ $kind := "" }}{{ $where := "" }}{{ $by := "" }}{{ $links := slice -}}
+{{- if eq $it.kind "own" -}}
+  {{- $p := $it.page -}}
+  {{- $title = $p.Title }}{{ $href = $p.Params.event_url -}}
+  {{- with $p.Params.event_type }}{{ range $i, $t := partial "elements/event-types.html" . }}{{ $kind = printf "%s%s%s" $kind (cond (gt $i 0) " · " "") (partial "elements/label.html" (dict "group" "event_type" "key" $t) | plainify | strings.TrimSpace) }}{{ end }}{{ end -}}
+  {{- $where = $p.Params.subtitle | default $p.Params.venue -}}
+  {{- with $p.Params.location }}{{ $where = cond (ne $where "") (printf "%s, %s" $where .) . }}{{ end -}}
+  {{- range $p.Params.misc }}{{ if in (slice "Slides" "Recording" "Poster") .name }}{{ $links = $links | append (dict "name" .name "link" .link) }}{{ end }}{{ end -}}
+  {{- with $it.entry.link }}{{ $links = $links | append (dict "name" ($it.entry.label | default "Poster") "link" .) }}{{ end -}}
+{{- else -}}
+  {{- $e := $it.entry -}}
+  {{- $title = $e.title }}{{ $href = $e.link }}{{ $where = $e.venue | default "" }}{{ $by = $e.author | default "" -}}
+{{- end -}}
+<article class="card card-past card-grouped{{ if $year }} card-year-start{{ end }}{{ if eq $it.kind "extra" }} talk-by-other{{ end }}">
+  <div class="card-date">{{- with $year }}<p class="card-year">{{ . }}</p>{{ end -}}</div>
+  <div class="card-content">
+    <h3 class="card-title text-stone-600">
+      {{- with $href }}<a href="{{ . }}" target="_blank" rel="noopener" class="a-hov text-stone-600">{{ $title }}<span class="sr-only"> (opens in new tab)</span></a>{{ else }}{{ $title }}{{ end -}}
+    </h3>
+    <p class="card-meta text-stone-500">
+      <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "2 Jan" }}</time>
+      {{- with $kind }} · {{ . }}{{ end }}
+      {{- with $where }} · {{ . }}{{ end }}
+      {{- with $by }} · <em>presented by {{ . }}</em>{{ end }}
+    </p>
+    {{- with $links }}
+    <div class="card-tags">
+      {{- range . }}
+      <a href="{{ .link }}" target="_blank" rel="noopener" class="card-tag text-stone-600 hover:border-amber-400 hover:text-amber-700 transition-colors duration-150" aria-label="{{ .name }} for {{ $title }}">{{ .name }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</article>

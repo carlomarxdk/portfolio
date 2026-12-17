@@ -135,5 +135,4 @@ resources:
     link: https://arxiv.org/abs/2609.01194
     on-card: true
     on-page: false
-allow_fact: false
 ---

@@ -41,7 +41,4 @@ resources:
 
 talks:
   - talk: 202609_icsc2
-
-allow_fact: false
-fact_id: "3"
 ---

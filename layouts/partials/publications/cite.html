@@ -26,7 +26,7 @@
   {{- with .Params.pub_link -}}{{- $lines = $lines | append (printf "  url = {%s}" .) -}}{{- end -}}
   {{- $bib = printf "@%s{%s,\n%s\n}" $type $info.citekey (delimit $lines ",\n") -}}
 {{- end }}
-<section class="mt-8">
+<section id="cite" class="mt-8">
   <h2 class="section-heading">Cite</h2>
   <div class="cite-block">
     <button type="button" class="cite-copy" data-copy-target="bibtex-{{ .File.ContentBaseName }}">Copy BibTeX</button>

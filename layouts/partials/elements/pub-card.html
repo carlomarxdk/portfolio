@@ -1,4 +1,4 @@
-<article class="card {{ if .Params.highlight }}bg-amber-50{{ end }}">
+<article class="card card-past{{ if .Params.highlight }} bg-amber-50{{ end }}">
   <div class="card-date">
     {{ if .Params.publishDate }}
       <p>{{ .Params.publishDate.Format "Jan 2006" }}</p>
@@ -28,36 +28,20 @@
 
     {{ $cardResources := slice }}
     {{ with .Params.resources }}{{ $cardResources = where . "on-card" true }}{{ end }}
-    {{ if or $cardResources .Params.allow_fact }}
+    {{ if or $cardResources .Params.mixtape }}
       <div class="card-tags">
         {{ range $cardResources }}
           <a href="{{ .link | default (printf "https://doi.org/%s" (.doi | default "")) }}" target="_blank" rel="noopener"
              class="card-tag hover:border-amber-400 hover:text-amber-700 transition-colors duration-150"
              aria-label="{{ .name }} for {{ $.Title }}">{{ .name }}</a>
         {{ end }}
-        {{ if .Params.allow_fact }}
-          <button
-            data-popover-target="{{ printf "popover-%s" .Params.fact_id }}"
-            type="button"
-            class="card-tag bg-stone-700 text-white border-stone-700 hover:bg-amber-700 hover:border-amber-700 transition-colors duration-150"
-            aria-label="Show the mixtape for this publication"
-            aria-describedby="{{ printf "popover-%s" .Params.fact_id }}">
-            Mixtape
-          </button>
-    <div data-popover id="{{ printf "popover-%s" .Params.fact_id }}"
-        role="tooltip"
-        class="absolute z-10 invisible inline-block w-64 text-sm transition-opacity duration-300 bg-white border border-stone-200 rounded-sm shadow-lg opacity-0">
-      <div class="px-3 py-2 bg-white border-b border-stone-200 rounded-t-sm">
-        <h4 class="font-cabin font-bold text-xs tracking-widest uppercase text-amber-700">Mixtape</h4>
-      </div>
-      <div class="px-3 py-2 pt-0.5 font-merriweather text-stone-700 text-sm leading-relaxed">
-        <p>{{ .Content }}</p>
-      </div>
-      <div data-popper-arrow></div>
-    </div>
+        {{ with .Params.mixtape }}
+          <button type="button" data-mixtape-toggle aria-expanded="false" aria-controls="mixtape-{{ $.File.ContentBaseName }}"
+            class="card-tag mixtape-toggle">Mixtape <span class="mixtape-toggle-n">{{ len . }}</span></button>
         {{ end }}
       </div>
     {{ end }}
+    {{ with .Params.mixtape }}{{ partial "publications/mixtape.html" (dict "page" $ "id" (printf "mixtape-%s" $.File.ContentBaseName) "open" false) }}{{ end }}
 
   </div>
 </article>

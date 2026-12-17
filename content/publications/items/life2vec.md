@@ -86,32 +86,19 @@ talks:
 
 hidden: true
 highlight: true
-allow_fact: true
-fact_id: "1"
+
+mixtape_note: "Here are some tracks that kept me rocking while I finished the paper"
+mixtape:
+  - title: "Posterity"
+    artist: "Ludwig Göransson"
+    url: https://youtu.be/ZE5zXLOyEOQ
+  - title: "Everyone is Special"
+    artist: "Lorne Balfe"
+    url: https://youtu.be/qlQMBZxkIW0
+  - title: "Succession - Andante Resoluto"
+    artist: "Nicholas Britel"
+    url: https://youtu.be/K2l-GKWBbtw
+  - title: "Perfect Day"
+    artist: "Ramin Djawadi"
+    url: https://youtu.be/1dhzT0-R8B0
 ---
-
-Here are some tracks that kept me rocking while I finished the paper:
-
-<p>(1)
-  <a href="https://youtu.be/ZE5zXLOyEOQ?si=_ZbDwbo4FaLIlwtO" target="_blank" rel="noreferrer">
-    <u><strong>Posterity</strong></u>
-  </a> by Ludwig Göransson
-</p>
-
-<p>(2)
-  <a href="https://youtu.be/qlQMBZxkIW0?si=Db4O6JBNsWUIu4-6" target="_blank" rel="noreferrer">
-    <u><strong>Everyone is Special</strong></u>
-  </a> by Lorne Balfe
-</p>
-
-<p>(3)
-  <a href="https://youtu.be/K2l-GKWBbtw?si=4qlKbPOBYaD2OgHm" target="_blank" rel="noreferrer">
-    <u><strong>Succession - Andante Resoluto</strong></u>
-  </a> by Nicholas Britel
-</p>
-
-<p>(4)
-  <a href="https://youtu.be/1dhzT0-R8B0?si=KNjxDS3eQk1OyWOw" target="_blank" rel="noreferrer">
-    <u><strong>Perfect Day</strong></u>
-  </a> by Ramin Djawadi
-</p>

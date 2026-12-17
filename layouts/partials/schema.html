@@ -139,7 +139,9 @@
     {{- if eq . $me -}}
       {{- $authors = $authors | append (dict "@id" $personID) -}}
     {{- else -}}
-      {{- $authors = $authors | append (dict "@type" "Person" "name" .) -}}
+      {{- $person := dict "@type" "Person" "name" . -}}
+      {{- with index (hugo.Data.authors | default dict) . }}{{ with .orcid }}{{ $person = merge $person (dict "sameAs" (printf "https://orcid.org/%s" .)) }}{{ end }}{{ end -}}
+      {{- $authors = $authors | append $person -}}
     {{- end -}}
   {{- end -}}
   {{- if eq (len $authors) 0 -}}

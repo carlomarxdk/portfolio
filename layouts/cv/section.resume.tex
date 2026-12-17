@@ -238,10 +238,14 @@ Postdoctoral researcher (PhD, Applied Mathematics and Computer Science) speciali
 {\color{masthead}\textbf{BLOG POSTS}}
 
 {{ range .ByDate.Reverse -}}
-  {{- $title := partial "cv/esc.tex" (trim (printf "%s %s" .Title (.Params.subtitle | default "")) " ") -}}
+  {{- /* "Title: subtitle"; "Title? Subtitle" when the title ends in punctuation; "Title — subtitle" when the subtitle has its own colon */ -}}
+  {{- $sep := ": " -}}
+  {{- if findRE `[?!.:]$` .Title }}{{ $sep = " " }}{{ else if in (.Params.subtitle | default "") ":" }}{{ $sep = " — " }}{{ end -}}
+  {{- $title := partial "cv/esc.tex" (cond (isset .Params "subtitle") (printf "%s%s%s" .Title $sep .Params.subtitle) .Title) -}}
+  {{- $url := .Permalink }}{{ with .Params.externalURL }}{{ $url = . | absURL }}{{ end -}}
 \pubentry{ {{- partial "cv/authors.tex" (slice site.Params.author) -}} }
   { {{- .Date.Year -}} }{ {{- $title -}} }{savcisens.com}
-  { {{- partial "cv/link.tex" (dict "url" .Permalink "label" "Source") -}} }
+  { {{- partial "cv/link.tex" (dict "url" $url "label" "Source") -}} }
 
 {{ end }}
 {{- end }}
@@ -293,7 +297,7 @@ Co-supervised {{ len . }} student projects ({{ delimit $kinds ", " }}), {{ parti
 % ================= TALKS (generated; only items with `cv: true`) =================
 \needspace{3\baselineskip}
 \cvsection{Selected Talks \& Presentations}
-{{ range sort (where (site.GetPage "/talks").Pages "Params.cv" true) "Params.event_date" "desc" -}}
+{{ range sort (where (site.GetPage "/talks").Pages "Params.cv" true) "Date" "desc" -}}
   {{- $title := partial "cv/esc.tex" .Title }}
   {{- range .Params.misc }}{{ if index . "on-cv" }}{{ $title = printf "%s %s" $title (partial "cv/link.tex" (dict "url" .link "label" .name)) }}{{ end }}{{ end }}
   {{- $event := .Params.cv_event }}
@@ -308,7 +312,7 @@ Co-supervised {{ len . }} student projects ({{ delimit $kinds ", " }}), {{ parti
   {{- if .Params.remote }}{{ $where = trim (printf "%s (Remote)" $where) " " }}{{ end }}
   {{- $event = partial "cv/esc.tex" $event }}
   {{- with $roles }}{{ $event = trim (printf "%s (%s)" $event (partial "cv/esc.tex" (delimit . " & "))) " " }}{{ end }}
-\entry{ {{- $title -}} }{ {{- $event -}} }{ {{- (time .Params.event_date).Format "Jan 2006" -}} }{ {{- partial "cv/esc.tex" $where -}} }
+\entry{ {{- $title -}} }{ {{- $event -}} }{ {{- .Date.Format "Jan 2006" -}} }{ {{- partial "cv/esc.tex" $where -}} }
 
 {{ end }}
 % ================= PROFESSIONAL SERVICE (generated) =================

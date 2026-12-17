@@ -86,33 +86,20 @@ extra_talks: #mentions and talks by others
     author: Tina Eliassi-Rad
     link: https://econcs.seas.harvard.edu/event/trilemma-truth-large-language-models
 
-allow_fact: true
 create_page: true
-fact_id: "3"
+
+mixtape_note: "Here are some tracks that kept me up"
+mixtape:
+  - title: "Full Moon Party"
+    artist: "Cristobal Tapia de Veer"
+    url: https://youtu.be/oOjNnOKDutY
+  - title: "Corridor of Love"
+    artist: "Jung Jaeil"
+    url: https://youtu.be/mTGN4WHpwK0
+  - title: "Niamos!"
+    artist: "Nicholas Britel"
+    url: https://youtu.be/WxLBOwdTKjI
+  - title: "Dustland (Live)"
+    artist: "The Killers and Bruce Springsteen"
+    url: https://youtu.be/YaMzhFzrV10
 ---
-
-Here are some tracks that kept me up:
-
-<p>(1)
-  <a href="https://youtu.be/oOjNnOKDutY?si=Yy4iZhhCOQ1Rg5g_" target="_blank" rel="noreferrer">
-    <u><strong>Full Moon Party</strong></u>
-  </a> by Cristobal Tapia de Veer
-</p>
-
-<p>(2)
-  <a href="https://youtu.be/mTGN4WHpwK0?si=yZjT9cL9CfBudQRd" target="_blank" rel="noreferrer">
-    <u><strong>Corridor of Love</strong></u>
-  </a> by Jung Jaeil
-</p>
-
-<p>(3)
-  <a href="https://youtu.be/WxLBOwdTKjI?si=8IFNYtippBXNW6GB" target="_blank" rel="noreferrer">
-    <u><strong>Niamos!</strong></u>
-  </a> by Nicholas Britel
-</p>
-
-<p>(4)
-  <a href="https://youtu.be/YaMzhFzrV10?si=f771QLsudi7-9it1" target="_blank" rel="noreferrer">
-    <u><strong>Dustland (Live)</strong></u>
-  </a> by The Killers and Bruce Springsteen
-</p>

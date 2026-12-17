@@ -1,15 +1,20 @@
-<article class="card">
-  <div class="card-date">
-    <p>{{ with .Params.run_date }}{{ . }}{{ else }}{{ .Date.Format "2006" }}{{ end }}</p>
-  </div>
+{{- /* One service row, in the compact past-entry style. Called with
+       (dict "page" . "year" "2026" or "" "count" n "series" name): the year prints only on a year's first row. */ -}}
+{{- $p := .page -}}
+{{- $label := "" -}}
+{{- with $p.Params.service_kind }}{{ $label = partial "elements/label.html" (dict "group" "service_kind" "key" .) | plainify | strings.TrimSpace }}{{ end -}}
+<article class="card card-past card-grouped{{ if .year }} card-year-start{{ end }}">
+  <div class="card-date">{{- with .year }}<p class="card-year">{{ . }}</p>{{ end -}}</div>
   <div class="card-content">
-    <h3 class="card-title">
-      {{ if .Params.course_url }}
-        <a href="{{ .Params.course_url }}" target="_blank" rel="noopener" class="a-hov">{{ .Title }}</a>
-      {{ else }}
-        {{ .Title }}
-      {{ end }}
+    <h3 class="card-title text-stone-600">
+      {{- if $p.Params.course_url -}}
+        <a href="{{ $p.Params.course_url }}" target="_blank" rel="noopener" class="a-hov text-stone-600">{{ .series }}</a>
+      {{- else -}}
+        {{ .series }}
+      {{- end -}}
+      {{- if gt .count 1 }} <span class="card-count" title="{{ .count }} times in {{ $p.Date.Format "2006" }}">×{{ .count }}</span>{{ end -}}
     </h3>
-    <p class="card-subtitle">{{ .Params.role }}</p>
+    {{- /* the role ("Session Chair (Machine Learning & AI)") when given, else the service kind ("Reviewer") */ -}}
+    {{ with or $p.Params.role $label }}<p class="card-subtitle">{{ . }}</p>{{ end }}
   </div>
 </article>

@@ -1,8 +1,6 @@
 <!-- <script src="https://code.jquery.com/jquery-3.4.0.min.js"
     integrity="sha256-BJeo0qm959uMBGb65z40ejJYGSgR7REI4+CW1fNKwOg=" crossorigin="anonymous"></script> -->
 
-<!-- <script src="{{ .Site.BaseURL }}js/main.js"></script> -->
-
 {{ range .Site.Params.customJS }}
   <script src="{{ $.Site.BaseURL }}{{ . }}"></script>
 {{ end }}
@@ -12,6 +10,39 @@ document.querySelectorAll("li > input[type=checkbox][disabled]").forEach((cb) =>
   const text = cb.parentElement.textContent.trim();
   if (text) cb.setAttribute("aria-label", text);
 });
+</script>
+
+<script>
+/* Mixtapes (partials/publications/mixtape.html): the card button opens the cassette insert; pointing at or
+   focusing a track winds the tape to it (--p, 0 = first track, 1 = last). */
+if (document.querySelector(".mixtape")) {
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-mixtape-toggle]");
+    const panel = btn && document.getElementById(btn.getAttribute("aria-controls"));
+    if (!panel) return;
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+  });
+  const wind = (e) => {
+    const li = e.target.closest && e.target.closest(".mixtape-tracks li");
+    if (!li) return;
+    const tape = li.closest(".mixtape");
+    tape.style.setProperty("--p", li.dataset.p);
+    tape.dataset.side = li.dataset.side;   /* the cassette's label shows the side being played */
+  };
+  document.addEventListener("keydown", (e) => {   /* Escape closes an open insert and returns to its button */
+    if (e.key !== "Escape") return;
+    const tape = e.target.closest && e.target.closest(".mixtape");
+    const btn = tape && document.querySelector(`[data-mixtape-toggle][aria-controls="${tape.id}"]`);
+    if (!btn) return;
+    btn.setAttribute("aria-expanded", "false");
+    tape.hidden = true;
+    btn.focus();
+  });
+  document.addEventListener("pointerover", wind);
+  document.addEventListener("focusin", wind);
+}
 </script>
 
 {{ if .Site.Params.enablePlausible }}

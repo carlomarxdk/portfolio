@@ -29,65 +29,42 @@
           {{ end }}
           {{ if .Params.authors }}
             <p class="card-meta text-center">
-              {{ partial "elements/author-list.html" (dict "authors" .Params.authors "max" 25 "lead" 6 "tail" 3) }}
+              {{ partial "elements/author-list.html" (dict "authors" .Params.authors "max" 25 "lead" 6 "tail" 3 "orcid" true) }}
             </p>
           {{ end }}
+          {{ partial "publications/paper-links.html" . }}
         </header>
 
         <div class="pub-columns mt-8">
           <div class="pub-main">
             {{ if .Params.abstract }}
-              <section>
+              <section class="pub-abstract">
                 <h2 class="section-heading">Abstract</h2>
                 <p class="prose-abstract">{{ .Params.abstract }}</p>
               </section>
             {{ end }}
 
-            {{ partial "publications/cite.html" . }}
+            <div class="pub-cite">{{ partial "publications/cite.html" . }}</div>
 
             {{ if or .Params.talks .Params.extra_talks }}
-              <section class="mt-8">
+              <section class="pub-talks mt-8">
                 <h2 class="section-heading">Related Talks</h2>
                 {{ $items := slice }}
                 {{ range .Params.talks }}
                   {{ $entry := . }}
                   {{ with $.Site.GetPage (printf "/talks/items/%s" $entry.talk) }}
-                    {{ $items = $items | append (dict "kind" "own" "page" . "entry" $entry "date" (time .Params.event_date).Unix) }}
+                    {{ $items = $items | append (dict "kind" "own" "page" . "entry" $entry "date" .Date "unix" .Date.Unix) }}
                   {{ end }}
                 {{ end }}
                 {{ range .Params.extra_talks }}
-                  {{ $items = $items | append (dict "kind" "extra" "entry" . "date" (time .date).Unix) }}
+                  {{ $items = $items | append (dict "kind" "extra" "entry" . "date" (time .date) "unix" (time .date).Unix) }}
                 {{ end }}
-                {{ range sort $items "date" "desc" }}
-                  {{ $item := . }}
-                  {{ if eq $item.kind "own" }}
-                    <div>
-                      {{ partial "events/prev-event.html" $item.page }}
-                      {{ with $item.entry.link }}
-                        <p class="mt-1 mb-4 pl-2 text-sm">
-                          <a href="{{ . }}" target="_blank" rel="noopener" class="link-row-title">{{ $item.entry.label | default "Poster" }}<span class="sr-only"> (opens in new tab)</span><span aria-hidden="true"> ↗</span></a>
-                        </p>
-                      {{ end }}
-                    </div>
-                  {{ else }}
-                    {{ $e := $item.entry }}
-                    <article class="card card-past">
-                      <div class="card-date">
-                        {{ with $e.date }}<time datetime="{{ (time .).Format "2006-01-02" }}">{{ (time .).Format "2 Jan 2006" }}</time>{{ end }}
-                      </div>
-                      <div class="card-content">
-                        <h3 class="card-title text-stone-500">
-                          <a href="{{ $e.link }}" target="_blank" rel="noopener" class="a-hov text-stone-500">{{ $e.title }}<span class="sr-only"> (opens in new tab)</span></a>
-                        </h3>
-                        {{ if $e.venue }}
-                          <p class="card-subtitle text-stone-500">{{ $e.venue }}</p>
-                        {{ end }}
-                        {{ with $e.author }}
-                          <p class="card-meta text-stone-500">Presented by {{ . }}</p>
-                        {{ end }}
-                      </div>
-                    </article>
-                  {{ end }}
+                {{- /* newest first; the year prints once, on its first row */ -}}
+                {{ $lastYear := "" }}
+                {{ range sort $items "unix" "desc" }}
+                  {{ $y := .date.Format "2006" }}
+                  {{ partial "publications/talk-row.html" (dict "item" . "year" (cond (ne $y $lastYear) $y "")) }}
+                  {{ $lastYear = $y }}
                 {{ end }}
               </section>
             {{ end }}
@@ -112,23 +89,6 @@
               </section>
             {{ end }}
 
-            {{ $pageResources := slice }}
-            {{ with .Params.resources }}{{ $pageResources = where . "on-page" true }}{{ end }}
-            {{ if $pageResources }}
-              <section class="mt-8">
-                <h2 class="section-heading">Resources</h2>
-                <ul class="link-list">
-                  {{ range $pageResources }}
-                    {{ $href := .link }}{{ if and (not $href) .doi }}{{ $href = printf "https://doi.org/%s" .doi }}{{ end }}
-                    <li class="link-row">
-                      <a href="{{ $href }}" target="_blank" rel="noopener" class="link-row-title">{{ .name }}<span class="sr-only"> (opens in new tab)</span><span aria-hidden="true"> ↗</span></a>
-                      {{ with .doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener" class="link-row-meta">DOI: {{ . }}<span class="sr-only"> (opens in new tab)</span></a>{{ end }}
-                    </li>
-                  {{ end }}
-                </ul>
-              </section>
-            {{ end }}
-
             {{ if .Params.media }}
               <section class="mt-8">
                 <h2 class="section-heading">Media Coverage</h2>
@@ -145,10 +105,10 @@
               </section>
             {{ end }}
 
-            {{ if .Params.allow_fact }}
+            {{ with .Params.mixtape }}
               <section class="mt-8">
                 <h2 class="section-heading">Mixtape</h2>
-                <div class="prose-abstract">{{ .Content }}</div>
+                {{ partial "publications/mixtape.html" (dict "page" $ "id" "mixtape" "open" true) }}
               </section>
             {{ end }}
           </aside>

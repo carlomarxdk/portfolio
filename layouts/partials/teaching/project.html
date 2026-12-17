@@ -1,11 +1,12 @@
-<article class="card">
-  <div class="card-date">
-    <p>{{ .Params.date.Format "Jan 2006" }}</p>
-  </div>
+{{- /* One row; called with (dict "page" . "year" "2026" or ""): the year prints only on a year's first row. */ -}}
+{{- $year := .year -}}
+{{- with .page -}}
+<article class="card card-past card-grouped{{ if $year }} card-year-start{{ end }}">
+  <div class="card-date">{{- with $year }}<p class="card-year">{{ . }}</p>{{ end -}}</div>
   <div class="card-content">
-    <h3 class="card-title">
+    <h3 class="card-title text-stone-600">
       {{ if .Params.course_url }}
-        <a href="{{ .Params.course_url }}" target="_blank" rel="noopener" class="a-hov">{{ .Title }}</a>
+        <a href="{{ .Params.course_url }}" target="_blank" rel="noopener" class="a-hov text-stone-600">{{ .Title }}</a>
       {{ else }}
         {{ .Title }}
       {{ end }}
@@ -22,3 +23,4 @@
     {{ end }}
   </div>
 </article>
+{{- end -}}

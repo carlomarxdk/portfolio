@@ -1,0 +1,52 @@
+{{- /* A paper's mixtape as a cassette insert (J-card): a dark spine with the year, a drawn cassette whose
+       tape winds forward as you point at later tracks, and the tracklist split into side A and side B.
+       Called with (dict "page" . "id" "mixtape-x" "open" bool): closed on publication cards, open on the paper's page.
+       Data: `mixtape: [{title, artist, url}]` and an optional `mixtape_note` in the paper's front matter. */ -}}
+{{- $p := .page -}}
+{{- $tracks := $p.Params.mixtape -}}
+{{- $n := len $tracks -}}
+{{- $sideA := math.Ceil (div (float $n) 2) -}}
+<div class="mixtape" id="{{ .id }}"{{ if not .open }} hidden{{ end }} data-side="A" style="--p: 0">
+  <div class="mixtape-card">
+    <div class="mixtape-spine" aria-hidden="true">
+      <span class="mixtape-spine-year">{{ $p.Date.Format "2006" }}</span>
+    </div>
+    <div class="mixtape-face">
+      <div class="mixtape-head">
+        {{- /* under the paper page's own "Mixtape" heading, the count alone */ -}}
+        <p class="mixtape-label">{{ if not .open }}Mixtape {{ end }}<span>{{ $n }} tracks</span></p>
+        {{ with $p.Params.mixtape_note }}<p class="mixtape-note">{{ . }}</p>{{ end }}
+      </div>
+      <svg class="mixtape-cassette" viewBox="0 0 200 128" aria-hidden="true" focusable="false">
+        <rect class="mc-body" x="1.5" y="1.5" width="197" height="125" rx="7" />
+        <rect class="mc-label" x="12" y="10" width="176" height="74" rx="3" />
+        <line class="mc-rule" x1="22" y1="24" x2="178" y2="24" />
+        <text class="mc-side mc-side-a" x="22" y="20">A</text>
+        <text class="mc-side mc-side-b" x="22" y="20">B</text>
+        <rect class="mc-window" x="50" y="34" width="100" height="36" rx="18" />
+        <g transform="translate(72 52)">
+          <circle class="mc-tape mc-tape-l" r="16" />
+          <g class="mc-reel"><circle class="mc-hub" r="7.5" /><path class="mc-teeth" d="M0 -7.5V-4.5M6.5 3.75L3.9 2.25M-6.5 3.75L-3.9 2.25" /></g>
+        </g>
+        <g transform="translate(128 52)">
+          <circle class="mc-tape mc-tape-r" r="16" />
+          <g class="mc-reel"><circle class="mc-hub" r="7.5" /><path class="mc-teeth" d="M0 -7.5V-4.5M6.5 3.75L3.9 2.25M-6.5 3.75L-3.9 2.25" /></g>
+        </g>
+        <path class="mc-foot" d="M42 126.5L52 102H148L158 126.5" />
+        <circle class="mc-hole" cx="70" cy="114" r="3.5" />
+        <circle class="mc-hole" cx="130" cy="114" r="3.5" />
+      </svg>
+      <ol class="mixtape-tracks">
+        {{- range $i, $t := $tracks }}
+        {{- $side := cond (lt $i (int $sideA)) "A" "B" }}
+        {{- $num := cond (eq $side "A") (add $i 1) (add (sub $i (int $sideA)) 1) }}
+        <li data-side="{{ $side }}" data-p="{{ if gt $n 1 }}{{ div (float $i) (sub $n 1) }}{{ else }}0{{ end }}"{{ if and (eq $side "B") (eq $num 1) }} class="mixtape-side-b"{{ end }}>
+          <span class="mixtape-n">{{ $side }}{{ $num }}</span>
+          <a href="{{ $t.url }}" target="_blank" rel="noopener" class="mixtape-title">{{ $t.title }}<span class="sr-only"> (opens in a new tab)</span></a>
+          <span class="mixtape-artist">{{ $t.artist }}</span>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </div>
+</div>

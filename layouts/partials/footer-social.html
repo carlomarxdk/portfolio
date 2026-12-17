@@ -1,13 +1,10 @@
-<div>
-  <ul class="flex flex-wrap gap-y-3  gap-x-1.5 my-2 justify-center">
+<nav aria-label="Profiles and contact">
+  <ul class="footer-links">
+    {{- /* ResearchGate, OpenReview and ORCID stay in hugo.toml (they feed the JSON-LD sameAs list) but are not shown here */ -}}
+    {{ $hidden := slice "researchgate" "openreview" "orcid" }}
     {{ range $key, $val := .Site.Params.footer_social }}
-      <li>
-        <a href="{{ $val }}"
-      aria-label="Visit {{ $key }} profile"
-      target="_blank"
-      rel="noopener"
-      class="social-pill">{{ $key }}</a>
-      </li>
+      {{ if in $hidden (lower $key) }}{{ continue }}{{ end }}
+      <li><a href="{{ $val }}"{{ if eq (lower $key) "resume" }} class="is-resume"{{ end }}{{ if not (hasPrefix $val "mailto:") }} target="_blank" rel="noopener"{{ end }}>{{ $key }}</a></li>
     {{ end }}
   </ul>
-</div>
+</nav>

@@ -2,10 +2,9 @@
 baseURL = "https://savcisens.com/"
 title = "Scholar | Germans Savcisens"
 publishDir = "public"
-enableRSS = true
 enableRobotsTXT = true
 
-disableKinds = [ 'taxonomy', 'term']
+disableKinds = [ 'taxonomy', 'term', 'rss']   # no RSS feeds
 
 defaultContentLanguage = "en"
 
@@ -98,6 +97,7 @@ defaultContentLanguage = "en"
   ORCID = "https://orcid.org/0000-0002-5811-3230"
   Email = "mailto:germans@savcisens.com"
   "OpenReview" = "https://openreview.net/profile?id=%7EGermans_Savcisens1"
+  Resume = "/docs/Resume.pdf"
 
 [params.footer_address]
   institute = "Network Science Institute"

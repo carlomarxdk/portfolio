@@ -1,35 +1,28 @@
-<nav class="mx-auto max-w-screen-lg px-4 z-50" role="navigation" aria-label="Main navigation">
+<nav class="site-nav mx-auto max-w-screen-lg px-4 z-50" role="navigation" aria-label="Main navigation">
+  {{- $current := .RelPermalink -}}
+  <div class="site-nav-bar">
+    <a href="/" class="site-name">{{ .Site.Params.author | default "Germans Savcisens" }}</a>
 
-  <!-- Desktop -->
-  <div class="hidden md:flex items-center justify-center py-3">
-    <ul class="flex items-center gap-0">
-      {{ $current := .RelPermalink }}
-      {{ range .Site.Menus.main.ByWeight }}
-        {{ $target := .URL }}
-        {{ with .Page }}
-          {{ $target = .RelPermalink }}
+    {{- /* One list for every width: a right-aligned row on desktop, a single row that scrolls sideways on phones */ -}}
+    <div class="site-nav-scroll">
+      <ul class="site-nav-links">
+        {{ range .Site.Menus.main.ByWeight }}
+          {{ $target := .URL }}
+          {{ with .Page }}{{ $target = .RelPermalink }}{{ end }}
+          {{ $active := or (eq $current $target) (and (ne $target "/") (hasPrefix $current $target)) }}
+          <li>
+            <a href="{{ $target }}" class="nav-item {{ if $active }}nav-item-active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          </li>
         {{ end }}
-        <li>
-          <a href="{{ $target }}" class="nav-item {{ if eq $current $target }}nav-item-active{{ end }}">{{ .Name }}</a>
-        </li>
-      {{ end }}
-    </ul>
+      </ul>
+    </div>
   </div>
-
-  <!-- Mobile -->
-  <div class="md:hidden flex items-center justify-center py-2">
-    <ul class="flex flex-wrap justify-center gap-y-1">
-      {{ $current := .RelPermalink }}
-      {{ range .Site.Menus.main.ByWeight }}
-        {{ $target := .URL }}
-        {{ with .Page }}
-          {{ $target = .RelPermalink }}
-        {{ end }}
-        <li>
-          <a href="{{ $target }}" class="nav-item {{ if eq $current $target }}nav-item-active{{ end }}">{{ .Name }}</a>
-        </li>
-      {{ end }}
-    </ul>
-  </div>
-
 </nav>
+<script>
+  /* phones: bring the current section into view in the scrolling row */
+  (() => {
+    const a = document.querySelector(".site-nav-links [aria-current]");
+    const row = document.querySelector(".site-nav-scroll");
+    if (a && row && row.scrollWidth > row.clientWidth) row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2;
+  })();
+</script>
